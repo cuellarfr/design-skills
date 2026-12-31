@@ -1,0 +1,47 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "page": {
+        "$value": "{color.gray.50}",
+        "$description": "Behind everything"
+      },
+      "card": {
+        "$value": "{color.gray.0}",
+        "$description": "Cards and panels"
+      }
+    },
+    "text": {
+      "default": { "$value": "{color.gray.900}" },
+      "muted": {
+        "$value": "{color.gray.600}",
+        "$description": "Less important text. Still 4.5:1 on page and card"
+      },
+      "on-action": {
+        "$value": "{color.gray.0}",
+        "$description": "Text on color.action"
+      }
+    },
+    "action": {
+      "default": {
+        "$value": "{color.green.700}",
+        "$description": "Links and main buttons"
+      },
+      "hover": { "$value": "{color.green.800}" }
+    },
+    "border": {
+      "divider": {
+        "$value": "{color.gray.200}",
+        "$description": "Lines between things. Never the only edge of a control"
+      },
+      "control": {
+        "$value": "{color.gray.500}",
+        "$description": "Edge of fields and buttons. 3:1 on page and card"
+      },
+      "focus": { "$value": "{color.green.700}" }
+    },
+    "feedback": {
+      "error": { "$value": "{color.red.700}" }
+    }
+  }
+}

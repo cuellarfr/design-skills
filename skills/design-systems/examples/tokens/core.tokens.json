@@ -1,0 +1,58 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Every color there is. Components never use these directly.",
+    "green": {
+      "300": { "$value": { "colorSpace": "srgb", "components": [0.5608, 0.8118, 0.6392], "hex": "#8fcfa3" } },
+      "400": { "$value": { "colorSpace": "srgb", "components": [0.4275, 0.7333, 0.5255], "hex": "#6dbb86" } },
+      "700": { "$value": { "colorSpace": "srgb", "components": [0.1216, 0.4196, 0.2275], "hex": "#1f6b3a" } },
+      "800": { "$value": { "colorSpace": "srgb", "components": [0.0902, 0.3137, 0.1608], "hex": "#175029" } }
+    },
+    "gray": {
+      "0": { "$value": { "colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff" } },
+      "50": { "$value": { "colorSpace": "srgb", "components": [0.9647, 0.9686, 0.9569], "hex": "#f6f7f4" } },
+      "200": { "$value": { "colorSpace": "srgb", "components": [0.851, 0.8667, 0.8275], "hex": "#d9ddd3" } },
+      "400": { "$value": { "colorSpace": "srgb", "components": [0.6392, 0.6706, 0.6078], "hex": "#a3ab9b" } },
+      "500": { "$value": { "colorSpace": "srgb", "components": [0.4863, 0.5216, 0.4549], "hex": "#7c8574" } },
+      "600": { "$value": { "colorSpace": "srgb", "components": [0.3529, 0.3843, 0.3255], "hex": "#5a6253" } },
+      "800": { "$value": { "colorSpace": "srgb", "components": [0.1647, 0.1843, 0.149], "hex": "#2a2f26" } },
+      "900": { "$value": { "colorSpace": "srgb", "components": [0.0902, 0.102, 0.0824], "hex": "#171a15" } }
+    },
+    "red": {
+      "300": { "$value": { "colorSpace": "srgb", "components": [0.949, 0.6549, 0.6078], "hex": "#f2a79b" } },
+      "700": { "$value": { "colorSpace": "srgb", "components": [0.6392, 0.1647, 0.1098], "hex": "#a32a1c" } }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": { "$value": { "value": 4, "unit": "px" } },
+    "2": { "$value": { "value": 8, "unit": "px" } },
+    "3": { "$value": { "value": 12, "unit": "px" } },
+    "4": { "$value": { "value": 16, "unit": "px" } },
+    "6": { "$value": { "value": 24, "unit": "px" } },
+    "8": { "$value": { "value": 32, "unit": "px" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "card": { "$value": { "value": 8, "unit": "px" } },
+    "control": { "$value": { "value": 4, "unit": "px" } }
+  },
+  "font": {
+    "size": {
+      "$type": "dimension",
+      "small": { "$value": { "value": 0.875, "unit": "rem" } },
+      "body": { "$value": { "value": 1, "unit": "rem" } },
+      "title": { "$value": { "value": 1.25, "unit": "rem" } }
+    },
+    "family": {
+      "body": {
+        "$type": "fontFamily",
+        "$value": ["system-ui", "sans-serif"]
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "quick": { "$value": { "value": 150, "unit": "ms" } }
+  }
+}
