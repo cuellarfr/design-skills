@@ -57,6 +57,7 @@ Skills that rate problems share one scale:
 - `site/`: the landing page, in plain HTML and CSS, with nothing to build. `site/theme.css` is a copy from [puchero](https://puchero.cuellar.fr), so don't edit it here. `netlify.toml` publishes this folder.
 - `index.html`: only sends visitors from the old GitHub Pages address to the new one. Keep it, because old links still use it.
 - `.claude-plugin/`: `plugin.json` and `marketplace.json`, and nothing else. `skills/` stays at the root of the repo. When you publish, change `version` in both files, or people won't get the update.
+- `scripts/build-directory.py`: builds the smaller copy for Anthropic's plugin directory, which only takes some file types and up to 500 KiB. When you publish a release, a GitHub Action puts it on the `directory` branch with `scripts/publish-directory.sh`. Never edit that branch: change `main`.
 - `CHANGELOG.md`: what changed in each version. Add to it when you publish.
 - `CLAUDE.md`: only imports this file. Make your changes here.
 
@@ -65,6 +66,7 @@ Skills that rate problems share one scale:
 ```bash
 npx skills add . --list      # has to find the seven skills
 claude plugin validate .     # has to pass; needs Claude Code
+python3 scripts/build-directory.py   # has to say OK
 ```
 
 Check that the links work, that every file a skill mentions exists, and that code examples run.

@@ -17,9 +17,9 @@ With more than five stages, a Markdown table gets hard to read. Split it into tw
 
 ## The HTML Page
 
-`templates/map-template.html` is one file with no scripts, fonts or images to load. It opens in any browser, works offline, and prints with each table on its own landscape page.
+The page in `templates/map-template.html` is one file with no scripts, fonts or images to load. It opens in any browser, works offline, and prints with each table on its own landscape page.
 
-1. Copy the file, and give it a clear name with the date
+1. Copy the page into a new `.html` file, and give it a clear name with the date
 2. Replace everything in [square brackets]
 3. Add or remove columns. Each stage needs one `<th scope="col">`, and one `<td>` in every row
 4. For a blueprint, use the second table, with the three lines. Delete the table you don't need

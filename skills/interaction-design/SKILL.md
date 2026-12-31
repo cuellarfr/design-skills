@@ -37,7 +37,7 @@ A screen shows one moment. Most problems are in the moments between: waiting, fa
 | The request | Do | Use |
 |---|---|---|
 | "Design this feature" | Objects and actions, flow, then spec | `templates/feature-spec-template.md` |
-| "It feels clunky" | An audit | `examples/interaction-audit-walkthrough.md` |
+| "It feels clunky" | An audit | The steps in "Auditing What Exists" |
 | "What states are missing?" | A state inventory | `templates/state-inventory-template.md` |
 | One control or a small moment | A microinteraction spec | `templates/microinteraction-spec-template.md` |
 | Several screens with choices | A user flow | `references/user-flows.md` |
