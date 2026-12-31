@@ -101,13 +101,13 @@ a:hover { text-decoration-color: var(--marker); text-decoration-thickness: 2px; 
 .section > * { min-width: 0; }
 .intro > * + * { margin-top: 0.75rem; }
 
-/* Rows, apart by space alone: only sections have a line */
+/* Rows, apart by space alone: only sections and groups have a line */
 .rows p { font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .rows p.small { font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 .rows > li + li { margin-top: 1.75rem; }
 
 
-.group + .group { margin-top: 3.25rem; }
+.group + .group { margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
 .group > h3 { font-family: var(--font-heading); font-size: var(--text-base); font-weight: 700; line-height: 1.4; margin-bottom: 1rem; }
 .skill h4 { margin: 0; font-size: inherit; font-weight: 600; }
 .skill p + p { margin-top: 0.5rem; }
