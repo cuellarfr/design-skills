@@ -20,7 +20,7 @@
 
 ## Layer 2: Opportunity Space
 
-Map customer needs, pain points, and desires discovered through interviews. Organize by moments in the customer journey.
+List what people need, struggle with or wish for, using your interviews. Group them by step of the journey.
 
 ### Branch A: [Moment/Theme — e.g., "When I first try the product"]
 

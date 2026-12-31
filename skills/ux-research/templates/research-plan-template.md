@@ -1,106 +1,72 @@
-# Research Plan
+# Research Plan: [Study name]
 
-## Study Details
+> For a small study, fill in the first five sections and stop there. Delete the notes in quotes when you finish.
 
-- **Title:** [Study name]
-- **Authors:** [Researcher names]
-- **Stakeholders:** [Who will use these findings]
-- **Date:** [Start date]
-- **Status:** Planning / In Progress / Complete
+**Owner:** [Name] · **Date:** [YYYY-MM-DD] · **Status:** Draft / Approved / Running / Done
 
-## Background
+## 1. Decision
 
-> Why is this research needed? What history is relevant? What decisions will this research inform?
+- **What we'll decide:** [For example, which part of onboarding to fix first]
+- **Who decides, and when:** [Name, date]
+- **What would change our mind:** [For example, if people stop because of price, we won't touch onboarding]
 
-[1-2 paragraphs]
+## 2. What We Know
 
-## Research Goals
+| | Source |
+|---|---|
+| **Known:** [For example, 55% of new users don't finish setup] | [Analytics, date] |
+| **Assumed:** [For example, setup is too long] | [Who believes it] |
+| **Unknown:** [For example, why they stop] | — |
 
-> One clear statement. Research is best when it satisfies a single objective.
+## 3. Questions
 
-[Goal statement]
-
-## Research Questions
-
-> 3-5 questions, no more than 10. Each should be answerable through the chosen methodology.
+> Three to five. These are what you want to learn, not what you'll ask.
 
 1. [Question]
 2. [Question]
 3. [Question]
 
-## Methodology
+## 4. Method
 
-> What will you do, where will you do it, and how long do you need?
+- **Method:** [Interviews / usability test / ...]
+- **Why this one:** [What it can answer]
+- **What it can't tell us:** [For example, how common the problem is]
+- **Sessions:** [Number] of [length], [remote or in person]
 
-- **Type:** Generative / Evaluative / Descriptive / Causal
-- **Method:** [e.g., Semi-structured interviews, Usability testing, Contextual inquiry]
-- **Setting:** Remote / In-person / Hybrid
-- **Duration per session:** [e.g., 45-60 minutes]
-- **Number of sessions:** [e.g., 6-8 interviews]
-- **Recording:** Audio / Video / Screen recording / Notes only
+## 5. Participants
 
-## Participants
-
-- **Target profile:** [Who are we talking to? Key characteristics]
-- **Number:** [How many participants]
-- **Recruiting method:** [Panel, in-product, referral, agency]
-- **Screener:** [Link to screener survey or see templates/screener-template.md]
-- **Incentive:** [Amount and form]
-
-## Participant Criteria
-
-| Criterion | Include | Exclude |
+| Group | What they've done | How many |
 |---|---|---|
-| Role | [e.g., Product managers] | [e.g., UX designers — too close to the problem] |
-| Experience | [e.g., 1+ years using the product] | [e.g., Brand new users] |
-| Tech comfort | [e.g., Daily computer users] | [e.g., Infrequent tech users] |
-| Other | [e.g., Decision-maker for purchases] | [e.g., Company employees] |
+| [For example, finished setup] | [Signed up in the last 30 days and finished] | [4] |
+| [For example, left] | [Signed up in the last 30 days and stopped] | [4] |
 
-## Timeline
+- **Including disabled people:** [How we'll reach them, and what the sessions need]
+- **Who we won't include, and why:** [...]
+- **How we'll find them:** [In the product, email, agency]
+- **Payment:** [Amount and form]
 
-| Phase | Dates | Owner |
+## 6. Consent and Privacy
+
+- [ ] The consent text says what we record, who sees it and when we delete it
+- [ ] Files use participant IDs. The list of names is in [separate place]
+- [ ] Only [names] can open the recordings
+- [ ] We delete everything on [date]. [Name] is responsible
+- [ ] AI tools we'll use on the data: [names, or none]. The consent text and company rules allow it
+- [ ] Specialist review needed? [No / Yes, because...]
+
+## 7. Schedule
+
+| Step | Date | Who |
 |---|---|---|
-| Planning & prep | [Dates] | [Name] |
-| Recruiting | [Dates] | [Name] |
-| Data collection | [Dates] | [Name] |
-| Analysis | [Dates] | [Name] |
-| Report & share | [Dates] | [Name] |
+| Recruit | [Dates] | [Name] |
+| Pilot | [Date] | [Name] |
+| Sessions | [Dates] | [Names] |
+| Analysis | [Dates] | [Names] |
+| Share | [Date] | [Name] |
 
-## Team Roles
+## 8. Risks
 
-- **Lead researcher:** [Name — plans, facilitates, analyzes]
-- **Observer/notetaker:** [Name — captures observations during sessions]
-- **Recruiting coordinator:** [Name — manages screener and scheduling]
-- **Stakeholder reviewers:** [Names — review findings and recommendations]
-
-## Materials Needed
-
-- [ ] Interview guide / discussion guide / test script
-- [ ] Prototype or product access
-- [ ] Recording equipment / software
-- [ ] Consent forms
-- [ ] Participant incentives
-- [ ] Note-taking templates
-- [ ] Shared drive folder for data storage
-
-## Success Metrics
-
-> How will you know if this research was successful?
-
-- [ ] All research questions are answered with evidence
-- [ ] Findings are actionable (specific enough to inform design decisions)
-- [ ] Stakeholders can articulate the key insights
-- [ ] Recommendations are prioritized by severity and effort
-
-## Risks and Considerations
-
-- [e.g., Recruiting timeline may be tight — start early]
-- [e.g., Remote sessions may miss environmental context]
-- [e.g., Stakeholder availability for analysis session]
-
-## Data Management
-
-- **Naming convention:** `[Study]-[Participant]-[YYYY-MM-DD]`
-- **Storage location:** [Shared drive path]
-- **Consent:** [How consent is obtained and stored]
-- **Anonymization:** [How participant identity is protected in reports]
+| Risk | What we'll do |
+|---|---|
+| [People who left don't answer] | [Raise the payment, or write to a larger group] |
+| [Someone doesn't show up] | [Invite one extra person per group] |

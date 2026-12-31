@@ -1,145 +1,76 @@
-# Research Findings Report
+# [The main finding, as a sentence]
 
-## Study Overview
+**Study:** [Name] · **Dates:** [Dates] · **By:** [Names]
 
-- **Study:** [Name]
-- **Date:** [Date range]
-- **Researcher(s):** [Names]
-- **Method:** [e.g., Moderated usability testing]
-- **Participants:** [Number and brief profile]
+## The Answer
 
-## Executive Summary
+> Two or three sentences. What you learned about the decision, and what to do. Someone who reads only this should know enough to act.
 
-> 3-5 bullet points that a stakeholder can read in 30 seconds and understand what happened and what to do.
+[...]
 
-- [Key finding 1 + recommended action]
-- [Key finding 2 + recommended action]
-- [Key finding 3 + recommended action]
+## Findings
 
-## Research Goals
+> Three to five, most important first. Put the others in a list at the end.
 
-> What questions did this research answer?
+### 1. [What people do, in one sentence]
 
-1. [Question] → **Answer:** [Brief answer]
-2. [Question] → **Answer:** [Brief answer]
-3. [Question] → **Answer:** [Brief answer]
+- **Evidence:** [_ of _ people (IDs)]. "[Exact quote]" ([ID])
+- **Meaning:** [Why it probably happens]
+- **Doesn't fit:** [Who was different, or "Nobody in this study"]
+- **Recommendation:** [What to do, or what to find out]
+- **Confidence:** [High / Medium / Low, and why]
+- **Severity and priority** (usability problems only): [0–4] · [Now / Next / Later]
 
-## Methodology
+### 2. [...]
 
-- **Method:** [Description of approach]
-- **Participants:** [Number], recruited via [method]
-- **Profile:** [Key characteristics]
-- **Sessions:** [Duration], [setting — remote/in-person]
-- **Data captured:** [Recording type, notes, artifacts]
+- **Evidence:** [...]
+- **Meaning:** [...]
+- **Doesn't fit:** [...]
+- **Recommendation:** [...]
+- **Confidence:** [...]
 
-## Participant Summary
+## What Works
 
-| ID | Role | Experience | Key characteristic |
-|---|---|---|---|
-| P1 | [Role] | [Years] | [Notable trait] |
-| P2 | [Role] | [Years] | [Notable trait] |
-| P3 | [Role] | [Years] | [Notable trait] |
+> Things to keep when you make changes.
 
-## Key Findings
+- [What worked, and who for]
 
-### Finding 1: [Insight statement]
+## What We Can't Say
 
-**Severity:** Critical / High / Moderate / Low
-**Frequency:** [X of Y participants]
+- **Who wasn't included:** [For example, nobody who uses a screen reader]
+- **What the method can't show:** [For example, how common this is]
+- **What went wrong:** [For example, two people used an older version]
 
-**What we observed:**
-[Description of the pattern — what happened, when, and how participants reacted]
+## Next Steps
 
-**Supporting evidence:**
-- P1: "[Direct quote]"
-- P3: "[Direct quote]"
-- [Behavior observed in X of Y sessions]
+| What | Who | When |
+|---|---|---|
+| [...] | [...] | [...] |
 
-**Why it matters:**
-[Impact on user goals, business metrics, or product success]
+## Task Results (usability tests only)
 
-**Recommendation:**
-[Specific, actionable recommendation]
+| Task | Without help | With help | Not completed | Middle SEQ (1–7) |
+|---|---|---|---|---|
+| [...] | [_ of _] | [_ of _] | [_ of _] | [...] |
 
-**Effort estimate:** Small / Medium / Large
+## Method
 
----
+- **What we did:** [Method, length and place]
+- **Who took part:** [Number, and what they had done. No names or employers]
+- **How we analyzed it:** [Method, and who did it]
+- **Use of AI:** [What it did, and what a person checked. Or "None"]
+- **Data:** [Where it is, who can open it, and when it's deleted]
 
-### Finding 2: [Insight statement]
+## Smaller Findings
 
-**Severity:** Critical / High / Moderate / Low
-**Frequency:** [X of Y participants]
-
-**What we observed:**
-[Description]
-
-**Supporting evidence:**
-- [Quote or observation]
-- [Quote or observation]
-
-**Why it matters:**
-[Impact]
-
-**Recommendation:**
-[Action]
-
-**Effort estimate:** Small / Medium / Large
+- [...]
 
 ---
 
-### Finding 3: [Insight statement]
+## Before Sharing
 
-[Same structure as above]
-
----
-
-## Task Results (for usability testing)
-
-| Task | Description | Completion Rate | Avg Time | Avg Ease (1-5) | Key Issues |
-|---|---|---|---|---|---|
-| 1 | [Task] | _/_ (_%_) | _:__ | _/5 | [Issue] |
-| 2 | [Task] | _/_ (_%_) | _:__ | _/5 | [Issue] |
-| 3 | [Task] | _/_ (_%_) | _:__ | _/5 | [Issue] |
-
-## Prioritized Recommendations
-
-| Priority | Finding | Recommendation | Severity | Effort | Tier |
-|---|---|---|---|---|---|
-| 1 | [Finding] | [Action] | Critical | Small | 1 |
-| 2 | [Finding] | [Action] | High | Medium | 1 |
-| 3 | [Finding] | [Action] | Moderate | Small | 2 |
-| 4 | [Finding] | [Action] | Low | Large | 3 |
-
-**Tier definitions:**
-- **Tier 1:** Must address before release / in current cycle
-- **Tier 2:** Plan for next cycle
-- **Tier 3:** Add to backlog
-
-## What Worked Well
-
-> Don't only report problems — highlight what users responded positively to.
-
-- [Positive finding 1]
-- [Positive finding 2]
-
-## Suggested Next Steps
-
-- [ ] [Immediate action — e.g., Fix Tier 1 issues]
-- [ ] [Follow-up research — e.g., Card sort to validate new navigation]
-- [ ] [Longer-term — e.g., Re-test after fixes are implemented]
-
-## Appendix
-
-### Raw Data Location
-[Link to shared drive folder with recordings, notes, and transcripts]
-
-### Study Materials
-- Research plan: [Link]
-- Interview guide / test script: [Link]
-- Screener: [Link]
-
-### Highlight Clips
-> 2-minute video clips are the most persuasive artifact you can share.
-
-- [Clip 1: Description — timestamp or link]
-- [Clip 2: Description — timestamp or link]
+- [ ] Every finding names participants
+- [ ] Every quote matches the source
+- [ ] Counts instead of percentages for small groups
+- [ ] Nothing identifies a participant, including in clips and screenshots
+- [ ] Consent covers sharing the clips

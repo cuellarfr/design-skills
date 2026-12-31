@@ -1,294 +1,146 @@
-# Accessibility Audit Walkthrough
+# Auditing a Checkout Page
 
-This example walks through auditing a fictional e-commerce checkout page for "GreenLeaf," an organic grocery delivery service. We'll run the 5-layer audit process and produce prioritized findings.
+A complete audit of a small page, by an agent with a browser. The shop is made up, but the page is real: `checkout-before.html`. The results come from testing it with axe-core 4.14.1 and Chromium 161. Open the page and try each step yourself.
 
----
+## 1. Scope
 
-## Context
+**The request:** "Is our checkout accessible?"
 
-**Page:** GreenLeaf checkout (cart → shipping → payment → confirmation)
-**Target:** WCAG 2.2 Level AA
-**Tools:** axe DevTools, VoiceOver (macOS), Chrome DevTools
-**Date:** March 2026
+**The task:** change the address and pay, from the cart to the thank-you message.
 
----
+**States:** as it loads, with the address box open, with an error, after removing an item, and after paying.
 
-## Layer 1: Automated Scan (axe DevTools)
+**Can't test here:** screen readers, a real phone, or what it's like for disabled people.
 
-Running axe DevTools on the checkout page returns:
+## 2. The Five Layers
 
-| # | Issue | WCAG | Impact | Elements |
-|---|---|---|---|---|
-| 1 | Color contrast insufficient | 1.4.3 | Serious | 7 elements (subtotal labels, help text, placeholder text) |
-| 2 | Form elements do not have associated labels | 1.3.1 | Critical | 3 elements (card number, expiry, CVV) |
-| 3 | Images do not have alt attributes | 1.1.1 | Critical | 2 elements (product thumbnails in cart) |
-| 4 | Links do not have discernible text | 2.4.4 | Serious | 1 element (social login icon) |
-| 5 | Document does not have a main landmark | 1.3.1 | Moderate | Page |
-| 6 | Page does not contain a level-one heading | 1.3.1 | Moderate | Page |
+### Scan
 
-**Lighthouse accessibility score:** 62/100
-
----
-
-## Layer 2: Keyboard Navigation
-
-| Step | Result | Issue? |
+| Result from axe | Elements | Criterion |
 |---|---|---|
-| Tab from page top | Focus starts at logo link | OK |
-| Skip link? | No skip link present | **Issue: Missing skip link** |
-| Tab through header nav | 8 nav links, all reachable | OK |
-| Tab to cart items | Can reach "Remove" buttons | OK |
-| Tab to quantity fields | Focus visible but low contrast | **Issue: Low-contrast focus ring** |
-| Tab to promo code field | Reachable | OK |
-| Tab to shipping form | Address fields reachable | OK |
-| Tab to payment fields | Card fields inside iframe, focus works | OK |
-| Tab to "Place Order" button | Reachable, Enter activates | OK |
-| Tab past "Place Order" | Focus goes to footer, logical | OK |
-| Open "Edit address" modal | Focus does NOT move to modal | **Issue: Focus not managed on modal open** |
-| Tab inside modal | Focus escapes to page behind modal | **Issue: Focus not trapped in modal** |
-| Press Escape in modal | Nothing happens | **Issue: Modal doesn't close on Escape** |
-| Close modal via X button | Focus does not return to trigger | **Issue: Focus not restored on close** |
+| Fields without a label | 2 | 4.1.2 (A) |
+| Images without alt text | 2 | 1.1.1 (A) |
+| Low contrast | 1 | 1.4.3 (AA) |
+| No page language | 1 | 3.1.1 (A) |
 
----
+It also marked four elements for review, and said that the page has no `<main>` and no `<h1>`. Both are best practices, not WCAG failures.
 
-## Layer 3: Screen Reader Testing (VoiceOver)
+The results were **exactly the same** with the address box open and with an error on the screen. Neither state is right, as the next layers show.
 
-| Check | Result | Issue? |
+### Keyboard
+
+Where `Tab` goes, from the script in `references/testing-tools-and-techniques.md`:
+
+| Stop | Size | Outline |
 |---|---|---|
-| Headings (Rotor) | No h1 found. Section headings are styled `<div>`s, not `<h2>`s | **Issue: No semantic headings** |
-| Landmarks (Rotor) | `<nav>` present, no `<main>`, no `<footer>` | **Issue: Missing landmarks** |
-| Cart product images | "Image" announced with no description | **Confirmed: Missing alt text** |
-| Quantity input | "Stepper" — no label announced | **Issue: Unlabeled quantity input** |
-| "Remove" button | "Button: Remove" — which item? Ambiguous | **Issue: Ambiguous button label** |
-| Shipping address fields | Labels announced correctly | OK |
-| Payment card fields | "Edit text" — no label announced | **Confirmed: Missing card field labels** |
-| "Place Order" button | "Button: Place Order" | OK |
-| Order summary prices | Read correctly | OK |
-| Error on empty required field | Red border appears, no announcement | **Issue: Errors not announced** |
-| Promo code success message | "Promo applied" toast appears visually, not announced | **Issue: Status message not announced** |
+| Quantity (tomatoes) | 64 × 42 | None |
+| ✕ | 16 × 16 | None |
+| ♡ | 16 × 16 | None |
+| Quantity (bread) | 64 × 42 | None |
+| ✕ | 16 × 16 | None |
+| ♡ | 16 × 16 | None |
+| Email | 193 × 42 | None |
 
----
+**"Edit address" and "Pay $10" aren't in the list.** Someone without a mouse can fill in their email, and never pay.
 
-## Layer 4: Visual Review
+With a mouse, the address box opens, but focus stays on the page. `Tab` goes to the email field behind it first, and `Escape` does nothing. After removing an item, focus is lost.
 
-| Check | Result | Issue? |
-|---|---|---|
-| Text contrast (body text) | #333 on #fff = 12.6:1 | OK |
-| Text contrast (help text) | #aaa on #fff = 2.3:1 | **Confirmed: Fails 4.5:1** |
-| Text contrast (placeholder) | #ccc on #fff = 1.6:1 | **Confirmed: Fails 4.5:1** |
-| Subtotal labels | #888 on #f5f5f5 = 3.5:1 | **Fails 4.5:1 for normal text** |
-| Focus indicator | 1px light blue outline on white background | **Issue: Low contrast focus ring (~2:1)** |
-| Color as sole indicator | Error fields: red border only, no icon or text | **Issue: Color-only error indication** |
-| Touch targets (mobile) | "Remove" links are 12×16px | **Issue: Fails 24×24px minimum** |
-| 200% zoom | Layout reflows, some overlap in payment section | **Issue: Overlap at 200% zoom** |
-| 320px reflow | Cart table requires horizontal scroll | OK (tables exempt) |
-| Text spacing test | Promo code button text gets clipped | **Issue: Text clipped with increased spacing** |
+### Names, Roles and States
 
----
+From the accessibility tree:
 
-## Layer 5: Flow Testing
-
-| Check | Result | Issue? |
-|---|---|---|
-| Complete checkout (keyboard only) | Possible but modal issues block address editing | **Blocked by modal issues** |
-| Form errors (submit empty) | Red borders appear, no error summary, no field-level messages | **Issue: Inadequate error handling** |
-| Authentication | Guest checkout available, no CAPTCHA | OK |
-| Help location | Help link in footer, consistent with other pages | OK |
-| Redundant entry | Billing address defaults to shipping (can uncheck) | OK |
-
----
-
-## Compiled Findings
-
-### Finding 1: Payment Card Fields Missing Labels
-
-**Severity:** Critical
-**WCAG:** 1.3.1 (A), 1.1.1 (A)
-**Affects:** Screen reader users — cannot determine which field is for card number, expiry, or CVV
-
-**Current:**
-```html
-<input type="text" class="card-number" placeholder="Card number">
-<input type="text" class="expiry" placeholder="MM/YY">
-<input type="text" class="cvv" placeholder="CVV">
+```text
+- text: Your cart
+- img
+- text: Vine tomatoes, $4
+- textbox: "1"
+- button "✕"
+- button "♡"
+...
+- text: Pay $10
 ```
 
-**Fix:**
-```html
-<label for="card-number">Card number</label>
-<input type="text" id="card-number" autocomplete="cc-number" inputmode="numeric">
+"Your cart" is text, not a heading. The quantity field has a value and no name. "Pay $10" is text, not a button.
 
-<label for="card-expiry">Expiration date (MM/YY)</label>
-<input type="text" id="card-expiry" autocomplete="cc-exp">
+### Look
 
-<label for="card-cvv">Security code (CVV)</label>
-<input type="text" id="card-cvv" autocomplete="cc-csc" inputmode="numeric">
-```
+| Check | Result |
+|---|---|
+| Help text, `#999` on white | 2.85:1. Fails |
+| 320px wide | No scrolling sideways |
+| The ✕ and ♡ buttons, 16px | **They pass.** There are 28px between their centers, so the 24px circles don't touch |
+| Email with an error | Only the border changes color |
 
-**Effort:** Small
+### The Whole Task
 
----
+Pressing "Pay" without an email turns the border red. There's no text, and focus doesn't move. When an item is removed, "Removed" appears in a corner for two seconds, outside any live region.
 
-### Finding 2: Edit Address Modal Not Accessible
+## 3. The Answer
 
-**Severity:** Critical
-**WCAG:** 2.1.2 (A), 2.4.3 (A), 4.1.2 (A)
-**Affects:** Keyboard users — cannot use the modal properly; may get trapped or lose their place
+> **People who don't use a mouse can't pay.** "Pay $10" and "Edit address" don't work with a keyboard. For screen reader users, the quantity fields have no name, and errors and messages aren't announced. The page fails WCAG 2.2 AA.
+>
+> **Fix first:** turn "Pay" and "Edit address" into real buttons.
 
-**Issues:**
-- Focus doesn't move to modal on open
-- Focus isn't trapped within modal
-- Escape doesn't close modal
-- Focus doesn't return to trigger on close
-- Modal not announced as dialog
+## 4. Findings
 
-**Fix:**
-```html
-<dialog id="edit-address" aria-labelledby="modal-title">
-  <h2 id="modal-title">Edit shipping address</h2>
-  <!-- form fields -->
-  <button>Save</button>
-  <button>Cancel</button>
-</dialog>
-```
-
-Using the native `<dialog>` element with `showModal()` handles focus trapping, Escape, and backdrop automatically. If using a custom implementation, all four focus behaviors must be manually coded.
-
-**Effort:** Medium
-
----
-
-### Finding 3: Low Contrast Text Throughout
-
-**Severity:** High
-**WCAG:** 1.4.3 (AA)
-**Affects:** Low vision users, users in bright environments — 7 elements fail minimum contrast
-
-| Element | Current | Ratio | Required | Fix |
-|---|---|---|---|---|
-| Help text | #aaa on #fff | 2.3:1 | 4.5:1 | Change to #595959 |
-| Placeholder text | #ccc on #fff | 1.6:1 | 4.5:1 | Change to #767676 |
-| Subtotal labels | #888 on #f5f5f5 | 3.5:1 | 4.5:1 | Change to #595959 or darken bg |
-
-**Effort:** Small
-
----
-
-### Finding 4: No Semantic Structure
-
-**Severity:** High
-**WCAG:** 1.3.1 (A)
-**Affects:** Screen reader users — cannot navigate by headings or landmarks
-
-**Issues:**
-- No `<h1>` on the page
-- Section titles ("Your Cart," "Shipping," "Payment") are `<div>`s, not headings
-- No `<main>` landmark
-- No `<footer>` landmark
-
-**Fix:**
-```html
-<main>
-  <h1>Checkout</h1>
-  <section aria-labelledby="cart-heading">
-    <h2 id="cart-heading">Your Cart</h2>
-    <!-- cart items -->
-  </section>
-  <section aria-labelledby="shipping-heading">
-    <h2 id="shipping-heading">Shipping</h2>
-    <!-- shipping form -->
-  </section>
-  <section aria-labelledby="payment-heading">
-    <h2 id="payment-heading">Payment</h2>
-    <!-- payment form -->
-  </section>
-</main>
-```
-
-**Effort:** Small
-
----
-
-### Finding 5: Form Errors Not Accessible
-
-**Severity:** High
-**WCAG:** 3.3.1 (A), 3.3.3 (AA)
-**Affects:** Screen reader users — errors not announced; all users — no guidance on how to fix
-
-**Current behavior:** Red border on invalid fields, no text message, no announcement.
-
-**Fix:**
-```html
-<!-- Error summary at top of form -->
-<div role="alert" aria-labelledby="error-heading">
-  <h3 id="error-heading">Please fix 2 errors:</h3>
-  <ul>
-    <li><a href="#card-number">Card number is required</a></li>
-    <li><a href="#card-expiry">Enter a valid expiration date (MM/YY)</a></li>
-  </ul>
-</div>
-
-<!-- Per-field error -->
-<label for="card-number">Card number</label>
-<input type="text" id="card-number" aria-invalid="true" aria-describedby="card-error">
-<span id="card-error" class="error">Card number is required</span>
-```
-
-**Effort:** Medium
-
----
-
-### Finding 6: Missing Product Image Alt Text
-
-**Severity:** Moderate
-**WCAG:** 1.1.1 (A)
-**Affects:** Screen reader users — can't identify items in cart
-
-**Fix:** `<img src="tomatoes.jpg" alt="Organic vine tomatoes, 1 lb">`
-
-**Effort:** Small
-
----
-
-### Finding 7: Ambiguous "Remove" Buttons
-
-**Severity:** Moderate
-**WCAG:** 2.4.4 (A)
-**Affects:** Screen reader users — all buttons say "Remove" with no context
-
-**Fix:** `<button aria-label="Remove Organic vine tomatoes from cart">Remove</button>`
-
-**Effort:** Small
-
----
-
-## Prioritized Remediation Plan
-
-| # | Finding | WCAG | Severity | Effort | Tier |
+| # | What's wrong | Criterion | Severity | Priority | Found by axe? |
 |---|---|---|---|---|---|
-| 1 | Payment fields missing labels | 1.3.1 (A) | Critical | Small | 1 |
-| 2 | Modal not accessible | 2.1.2 (A) | Critical | Medium | 1 |
-| 3 | Low contrast text | 1.4.3 (AA) | High | Small | 1 |
-| 4 | No semantic structure | 1.3.1 (A) | High | Small | 1 |
-| 5 | Errors not accessible | 3.3.1 (A) | High | Medium | 1 |
-| 6 | Missing image alt text | 1.1.1 (A) | Moderate | Small | 2 |
-| 7 | Ambiguous button labels | 2.4.4 (A) | Moderate | Small | 2 |
-| 8 | Missing skip link | 2.4.1 (A) | Moderate | Small | 2 |
-| 9 | Low contrast focus ring | 2.4.7 (AA) | Moderate | Small | 2 |
-| 10 | Small touch targets | 2.5.8 (AA) | Moderate | Small | 2 |
-| 11 | Status messages not announced | 4.1.3 (AA) | Moderate | Small | 2 |
-| 12 | Color-only error indication | 1.4.1 (A) | Moderate | Small | 2 |
-| 13 | Text clipped with spacing | 1.4.12 (AA) | Low | Small | 3 |
-| 14 | Overlap at 200% zoom | 1.4.4 (AA) | Low | Medium | 3 |
+| 1 | "Pay" only works with a mouse | 2.1.1, 4.1.2 (A) | 4 | Now | No |
+| 2 | The address can't be changed with a keyboard, and the box doesn't take focus | 2.1.1, 2.4.3, 4.1.2 (A) | 4 | Now | No |
+| 3 | You can't see where the focus is | 2.4.7 (AA) | 3 | Now | No |
+| 4 | The quantity fields have no name | 1.3.1, 4.1.2 (A) | 3 | Now | Yes |
+| 5 | The email error is only a red border | 1.4.1, 3.3.1 (A), 3.3.3 (AA) | 3 | Now | No |
+| 6 | ✕ and ♡ don't say what they do, or to which item | 2.4.6 (AA) | 3 | Now | No |
+| 7 | Help text at 2.85:1 | 1.4.3 (AA) | 3 | Now | Yes |
+| 8 | Titles aren't headings | 1.3.1 (A) | 2 | Later | No |
+| 9 | Focus is lost after removing an item | 2.4.3 (A) | 2 | Later | No |
+| 10 | "Removed" and "Saved" aren't announced | 4.1.3 (AA) | 2 | Later | No |
+| 11 | The email label is a placeholder, and there's no `autocomplete` | 3.3.2 (A), 1.3.5 (AA) | 2 | Later | No |
+| 12 | No page language | 3.1.1 (A) | 2 | Later | Yes |
+| 13 | Product images have no `alt` | 1.1.1 (A) | 1 | Later | Yes |
 
-**Estimated remediation time:** Tier 1 fixes: ~2 days. Tier 2: ~1 day. Tier 3: ~0.5 day.
+**The scan found 4 of 13,** and neither of the two that stop people. This is one small page, broken on purpose, so it isn't a statistic about scans.
 
----
+**Look at 1 and 13.** Both fail a level A criterion. One stops people from buying, and the other makes no difference to most, because the product's name is right next to the image. That's why the level isn't the severity.
 
-## What This Audit Demonstrated
+### One Finding in Full
 
-1. **5-layer approach catches what single-method testing misses** — Automated found 6 issues; the full audit found 14
-2. **Automated tools are necessary but not sufficient** — axe missed the modal issues, ambiguous labels, error handling, and focus management problems
-3. **Keyboard testing reveals interaction failures** — The modal issues are critical blockers that only Tab testing exposed
-4. **Screen reader testing reveals content failures** — Missing headings and ambiguous labels only surface when you hear the page announced
-5. **Every finding has a specific code fix** — Not "improve accessibility," but "add `<label for='card-number'>` to the card number input"
+> **"Pay $10" only works with a mouse** · Severity 4 · Now · Tested
+>
+> **Where:** checkout, at the bottom
+> **Who it affects:** people who use a keyboard, a switch or voice control, and screen reader users, who hear text and not a button
+> **What happens:** press `Tab` until the end of the page. Focus never reaches "Pay $10". The order can't be finished
+> **WCAG:** 2.1.1 Keyboard (A), 4.1.2 Name, Role, Value (A)
+>
+> **Now:** `<div class="pay" onclick="pay()">Pay $10</div>`
+> **Fix:** `<button class="pay">Pay $10</button>`, inside a `<form>`
+> **Check:** `Tab` reaches it, and `Enter` and `Space` press it
+
+### Good Practice
+
+- Make ✕ and ♡ 44px. They pass, but they're hard to tap
+- Add `<main>` and an `<h1>`
+- Keep messages on the screen longer than two seconds
+
+## 5. After the Fixes
+
+`checkout-after.html` has all 13 fixes. The same tests again:
+
+| Test | Result |
+|---|---|
+| axe, in five states | No violations, and nothing to review |
+| Keyboard | Nine stops, all with a visible outline, including "Edit address" and "Pay $10" |
+| Address box | Focus goes to "Street". `Escape` closes it, and focus goes back to "Edit address" |
+| Error | Focus goes to the email field, and the text says "Enter an email address, such as ana@example.com" |
+| Removing an item | Focus goes to "Your cart", and the live region says "Vine tomatoes removed" |
+| Paying | Done with the keyboard alone. Focus goes to "Thank you", and the page title changes |
+
+**What this doesn't say:** that the page is accessible. Nobody has listened to it with a screen reader, tried it with voice control, or used it on a phone. Those go in the report as "Not tested", with someone's name and a date.
+
+## What Made the Difference
+
+- It tested a task, not a page
+- It opened every state before scanning
+- It checked the rule before reporting the small buttons
+- It put the effect on people before the criterion
+- It ran the same tests again after the fixes

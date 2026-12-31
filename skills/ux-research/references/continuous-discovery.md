@@ -1,231 +1,102 @@
 # Continuous Discovery
 
-A framework for integrating research into weekly product development practice, based on established continuous discovery and Lean UX principles.
+How to talk to customers every week and keep doing it. Based on Teresa Torres (Continuous Discovery Habits).
 
-## Why Continuous Discovery?
+This file covers the interviews. Setting an outcome, building an opportunity tree, coming up with solutions and testing assumptions belong to the `ux-strategy` skill, if it's installed. A short version is at the end.
 
-Digital products are never finished. Customer needs and market conditions change continuously. Research cannot be a phase — it must be a habit. The goal: weekly touchpoints with customers by the team building the product, conducting small research activities in pursuit of a desired outcome.
+## What It Is
 
-## The Product Trio
+The team that builds the product talks to customers at least once a week, in small sessions, while working toward one outcome.
 
-Continuous discovery is driven by a **product trio**: product manager + designer + engineer. All three participate in:
-- Customer interviews
-- Opportunity mapping
-- Solution ideation
-- Assumption testing
+It doesn't replace larger studies. A new market, a sensitive topic or a big redesign still deserves its own plan.
 
-This isn't optional. Cross-functional participation ensures solutions are desirable, viable, and feasible from the start.
+## Who Does It
 
-## Six Prerequisite Mindsets
+The product manager, designer and engineer, together. When only one person hears customers, the others get a summary, and decisions turn into an argument about whose summary is right.
 
-1. **Outcome-oriented:** Define success by impact on customers and business, not by features shipped
-2. **Customer-centric:** Place the customer at the center; prioritize their needs alongside business needs
-3. **Collaborative:** Reject siloed work; leverage collective expertise
-4. **Visual:** Use drawings, maps, and diagrams to externalize thinking
-5. **Experimental:** Adopt a scientific approach — identify assumptions and test them
-6. **Continuous:** Move away from project mindset; integrate discovery throughout development
+- One person asks, one takes notes, and roles rotate
+- With a small team or no time, two people is fine
+- If there's a researcher, they coach the team and run the bigger studies
 
-## The Weekly Cadence
+## The Weekly Routine
 
-### Minimum Viable Discovery
-
-| Activity | Frequency | Time |
+| Activity | When | Time |
 |---|---|---|
-| Customer interview | Weekly | 30-60 min |
-| Interview snapshot synthesis | After each interview | 15 min |
-| Opportunity Solution Tree update | Weekly | 30 min |
-| Assumption identification | Per solution idea | 30 min |
-| Assumption test (small experiment) | 2-3 per week | Varies |
+| One customer interview | Every week | 30–45 min |
+| One-page summary | Right after | 15 min |
+| Update the map of customer needs | Every week | 15–30 min |
+| Look for patterns | Every three to five interviews | 1 hour |
 
-### Automating Recruiting
+**Keep the time slot fixed.** If nobody books it, use it to fix recruiting.
 
-The biggest barrier to weekly interviews is recruiting. Automate it:
-- **In-product prompts:** "Help us improve — chat with our team for 15 min"
-- **Post-interaction surveys** with opt-in for follow-up
-- **Customer success team** referrals
-- **Maintain a participant panel** with a simple sign-up form
-- **Incentivize participation** with gift cards, early access, or product credits
+## Make Recruiting Automatic
 
-## The Opportunity Solution Tree (OST)
+Most teams stop because finding people takes too long. Set it up once:
 
-The central visual framework for continuous discovery. It maps the path from a desired outcome to testable assumptions.
+1. **Ask inside the product,** at a moment that fits: "Do you have 20 minutes to tell us about how you plan projects? We'll pay you $40"
+2. **Filter with one question** about what they did recently
+3. **Let them book** a time from the team's calendar
+4. **Send** the consent information, call link and payment automatically
 
-### Structure
+If you can't ask in the product:
+- Ask support and sales to pass on people with a specific experience
+- Email people who signed up, left or changed plans last week
+- Work with an advisory group, and replace members regularly so you don't always hear the same voices
 
-```
-Desired Outcome
-├── Opportunity A (customer need/pain/desire)
-│   ├── Sub-opportunity A1
-│   │   ├── Solution 1
-│   │   │   ├── Assumption test
-│   │   │   └── Assumption test
-│   │   └── Solution 2
-│   └── Sub-opportunity A2
-│       └── Solution 3
-├── Opportunity B
-│   ├── Solution 4
-│   └── Solution 5
-└── Opportunity C
-    └── Solution 6
-```
+**Check who's missing.** A prompt inside the product only reaches people who are still using it. Once a month, talk to someone who left or decided against it. Make sure the prompt and booking page work with a keyboard and a screen reader.
 
-### Building the OST
+## The Interview
 
-**Step 1 — Set the desired outcome:**
-- Must be a product outcome (metric the team can directly influence)
-- Not a business outcome (lagging indicator like revenue)
-- Example: "Increase weekly active users who complete onboarding from 40% to 65%"
+Ask for one story related to your outcome: "Tell me about the last time you...". How to follow it is in `interviewing-guide.md`, with the one-page summary.
 
-**Step 2 — Map the opportunity space:**
-- Opportunities come from customer interviews — they are needs, pain points, and desires
-- Structure opportunities hierarchically (big problems → sub-problems)
-- Break down until opportunities are specific enough to address with a single solution
-- Target "leaf nodes" — opportunities with no children
+Don't use the session to show designs and ask for opinions. If you want to test something, do it in a separate part, after the story.
 
-**Step 3 — Ideate solutions:**
-- Generate 15-20 ideas per target opportunity (volume drives quality)
-- Use group evaluation (dot-voting) to select ~3 diverse solutions for further exploration
-- Don't converge too early — diversity of solutions is important
+## Look for Patterns
 
-**Step 4 — Identify assumptions:**
-- For each solution, enumerate what must be true for it to work
-- Categories: desirability, viability, feasibility, usability, ethical
-- Use story mapping and pre-mortems to surface hidden assumptions
+After three to five interviews:
 
-**Step 5 — Test assumptions:**
-- Prioritize "leap of faith" assumptions (riskiest ones)
-- Use assumption mapping: plot assumptions on importance vs. certainty
-- Test the riskiest, most important assumptions first
+1. Read the summaries together
+2. List the needs, problems and wishes that came up, with participant IDs
+3. Add them to your map, and join the ones that are the same
+4. Mark which are getting stronger, and which came from only one person
+5. Decide what to ask about in the next few interviews
 
-## Story-Based Interviewing
+**One interview is one story.** It can show that something happens, not how often.
 
-The backbone of continuous discovery. Collect stories about actual past behavior, not opinions about hypothetical futures.
+## From Needs to Decisions
 
-### Why Stories?
+A short version for teams without the `ux-strategy` skill:
 
-- People don't accurately predict their own future behavior
-- Stories reveal actual behavior, context, emotions, and workarounds
-- Stories surface opportunities you wouldn't think to ask about
-- Stories are harder to fabricate than opinions
+1. **Outcome:** choose one change in customer behavior that you want to see
+2. **Needs:** arrange what you heard under it, large needs above smaller ones
+3. **Choose one** small need, comparing how many people have it and how much it hurts
+4. **Find three different solutions** for it
+5. **List what has to be true** for each solution to work, and test the riskiest part first. Set the pass mark before the test
 
-### Interview Structure for Continuous Discovery
+One or two useful tests a week is a good pace for one team.
 
-**Opening (5 min):**
-> "Tell me about the last time you [did relevant activity]."
+## Share It
 
-**Story collection (20-30 min):**
-- Follow the story chronologically: "What happened next?"
-- Dig into key moments: "Tell me more about that."
-- Capture emotions: "How did that make you feel?"
-- Understand motivation: "Why was that important to you?"
-- Explore alternatives: "What did you try before that?"
+- Keep the summaries in one place where anyone can read them, without personal details
+- Show the needs and the evidence, not only the solution you chose
+- Invite one person from outside the team to listen each month
 
-**Closing (5 min):**
-- "Is there anything else about this experience you'd like to share?"
-- Thank them and explain how their input will be used
+## Start in Four Weeks
 
-### Interview Snapshot
+| Week | Goal |
+|---|---|
+| 1 | Do one interview with anyone you can reach. Write the summary |
+| 2 | Do another. Write the in-product question and the booking page |
+| 3 | Interview the first person who booked on their own |
+| 4 | Look for patterns across the interviews, and decide what to ask next |
 
-After each interview, create a quick-reference summary:
+## Common Problems
 
-- **Participant:** Name/ID, role, key demographics
-- **Date:** Date of interview
-- **Stories collected:** 1-2 sentence summary of each story shared
-- **Opportunities identified:** Needs, pain points, desires surfaced
-- **Memorable quotes:** 2-3 verbatim quotes
-- **Surprises:** Anything unexpected or that challenged assumptions
-
-### Synthesizing Across Interviews
-
-After every 3-5 interviews:
-1. Review all interview snapshots
-2. Look for patterns across stories
-3. Add new opportunities to the OST
-4. Refine or restructure existing opportunities
-5. Identify which opportunities are growing in evidence
-
-## Assumption Testing
-
-### Types of Assumptions
-
-| Type | Question it answers | Example |
-|---|---|---|
-| **Desirability** | Do customers want this? | "Users will prefer self-service onboarding over guided setup" |
-| **Viability** | Can the business sustain this? | "This feature won't increase support costs beyond $X/month" |
-| **Feasibility** | Can we build this? | "We can integrate with the payment API within one sprint" |
-| **Usability** | Can users figure it out? | "Users can complete checkout in under 3 minutes" |
-| **Ethical** | Should we build this? | "This feature won't create dark patterns or manipulate users" |
-
-### Assumption Mapping
-
-Plot assumptions on a 2x2:
-
-```
-         Important
-            │
-    Test     │    Test
-    these    │    these
-    SECOND   │    FIRST
-            │
-  ──────────┼──────────
-            │
-    Don't    │    Test
-    test     │    these
-    these    │    THIRD
-            │
-         Unimportant
-
-   Known ◄──┼──► Unknown
-```
-
-### Designing Tests
-
-**Principles:**
-- Test assumptions, not whole ideas
-- Define success criteria BEFORE running the test
-- Design the smallest possible experiment
-- Simulate an experience to evaluate actual behavior (not stated preference)
-- Aim for 10-20 iterations per week
-
-**Test types (from fastest to most rigorous):**
-
-| Test | Speed | Fidelity | Best for |
-|---|---|---|---|
-| Smoke test (fake door) | Hours | Low | Desirability — would users click? |
-| Concierge test | Days | Medium | Process — can we deliver value manually? |
-| Wizard of Oz | Days | Medium | Feasibility — does the concept work? |
-| Prototype test | Days | Medium-High | Usability — can users complete the task? |
-| A/B test | Weeks | High | Optimization — which version performs better? |
-| Pilot / Beta | Weeks | High | Full validation before broad rollout |
-
-## Integrating with Agile
-
-### Dual-Track Agile
-
-- **Discovery track:** Testing hypotheses, talking to users, mapping opportunities
-- **Delivery track:** Building the ideas that survive discovery
-- Some team members participate in both tracks
-- Discovery feeds the delivery backlog with validated ideas
-
-### Sprint Integration
-
-1. **Start of sprint:** Review OST, select target opportunity
-2. **During sprint:** Run 1-2 interviews + 2-3 assumption tests
-3. **End of sprint:** Update OST with new evidence, share findings at retro
-4. **Continuous:** Discovery data informs delivery priorities
-
-### Communicating with Stakeholders
-
-- **Show the OST:** It makes your decision logic visible
-- **Share interview snapshots:** Quick, digestible evidence
-- **Present assumption test results:** "We tested X, here's what we learned"
-- **Frame everything in outcomes:** "This will move [metric] because [evidence]"
-
-## Common Pitfalls
-
-- **Interviewing without a desired outcome:** You'll collect interesting but unfocused data
-- **Jumping to solutions before mapping opportunities:** You'll solve the wrong problem
-- **Testing whole ideas instead of assumptions:** Too slow, too expensive
-- **Skipping the weekly cadence:** Discovery debt accumulates like technical debt
-- **Only the PM does interviews:** The whole trio needs direct customer contact
-- **Treating the OST as static:** It should evolve weekly as you learn
+| Problem | Fix |
+|---|---|
+| Interesting stories that lead nowhere | Connect them to one outcome |
+| The same friendly customers each week | Rotate, and invite people who left |
+| Interviews turn into product demos | Ask for the story first |
+| Nobody reads the notes | One page, one quote, same day |
+| The habit stops in busy weeks | Shorten the interview, but keep the slot |
+| The team builds what the last customer asked for | Wait for the pattern |

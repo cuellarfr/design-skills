@@ -1,164 +1,95 @@
-# Usability Test Plan
+# Usability Test Plan: [Product or flow]
 
-## Study Details
+**Version:** [Prototype, test site or live] · **Dates:** [Dates] · **Runs it:** [Name] · **Takes notes:** [Name]
 
-- **Product/Feature:** [What you're testing]
-- **Version:** [Prototype / Beta / Live product]
-- **Date:** [Test dates]
-- **Facilitator:** [Name]
-- **Observer:** [Name]
+## What We'll Decide
 
-## Objectives
+- **Decision:** [For example, whether the new checkout is ready to build]
+- **Questions:**
+  1. [For example, can people pay without help?]
+  2. [...]
 
-> What questions will this test answer?
+## Sessions
 
-1. [e.g., Can users complete the checkout process without assistance?]
-2. [e.g., Do users understand the navigation categories?]
-3. [e.g., Where do users get stuck in the onboarding flow?]
-
-## Methodology
-
-- **Type:** Moderated / Unmoderated
-- **Setting:** Remote / In-person
-- **Session length:** [e.g., 45 minutes]
-- **Number of participants:** [e.g., 5]
-- **Recording:** Screen + audio / Video + screen / Notes only
-
-## Participants
-
-- **Profile:** [Target user description]
-- **Recruiting method:** [Panel, in-product, referral]
-- **Screener:** [Link or see screener-template.md]
-- **Incentive:** [Amount and form]
-
-### Participant Criteria
-
-| Must have | Nice to have | Exclude |
-|---|---|---|
-| [e.g., Uses competitor product] | [e.g., Mobile-first user] | [e.g., Company employee] |
-| [e.g., Makes purchase decisions] | [e.g., 25-45 age range] | [e.g., UX professional] |
+- **People:** [5 in this round], who have [done what, and when]
+- **Assistive technology:** [What participants use, and whether the prototype works with it]
+- **Length and place:** [60 min, video call]
+- **Consent:** [Link] · **Recordings deleted on:** [Date]
 
 ## Tasks
 
-### Task 1: [Get-It Test]
+> Four to six for an hour. Avoid the words on the screen.
 
-> Start with a "get it" test to see if participants understand the product.
+### First Look
 
-**Scenario:** "Take a look at this page. Without clicking anything, tell me: What is this? What can you do here? Who is it for?"
+"Take a look at this without clicking. What is it? Who is it for? What would you do first?"
 
-**Success criteria:** Participant correctly identifies purpose and primary actions.
+- **Understood if:** [They mention...]
 
-**Metrics:** Accuracy of description (qualitative)
+### Task 1: [Short name]
 
----
+- **Situation:** "[Context and goal]"
+- **Starts at:** [Screen]
+- **Success:** [What they have to reach or do]
+- **Not a success:** [For example, they get there but think it didn't work]
 
-### Task 2: [Primary Task]
+### Task 2: [Short name]
 
-**Scenario:** "[Realistic context]. [Goal the user wants to achieve]. Show me how you'd do that."
+- **Situation:** "[...]"
+- **Starts at:** [Screen]
+- **Success:** [...]
 
-> Example: "You just moved to a new city and want to find a doctor near your new address. Show me how you'd do that."
+### Task 3: When Something Goes Wrong
 
-**Success criteria:**
-- [ ] Participant completes the task without assistance
-- [ ] Participant completes within [X] minutes
-- [ ] Participant takes the expected path (or a reasonable alternative)
+- **Situation:** "[For example, you typed the wrong address and just noticed]"
+- **Starts at:** [Screen]
+- **Success:** [...]
 
-**Metrics:**
-- Completion: Yes / No / Partial (with assistance)
-- Time on task: ___
-- Errors: ___
-- Path taken: ___
-- Ease rating (1-5): ___
+**After each task:** "Overall, how difficult or easy was this task?" from 1 (very difficult) to 7 (very easy). "What made you choose that number?"
 
----
+**At the end:** [SUS, optional], then "What was the hardest part?"
 
-### Task 3: [Secondary Task]
+## What Counts as Good Enough
 
-**Scenario:** "[Context]. [Goal]. Show me how you'd do that."
+> With five people, use counts. For percentages, test at least 20.
 
-**Success criteria:**
-- [ ] [Criterion]
-- [ ] [Criterion]
-
-**Metrics:**
-- Completion: Yes / No / Partial
-- Time on task: ___
-- Errors: ___
-- Ease rating (1-5): ___
-
----
-
-### Task 4: [Edge Case or Recovery Task]
-
-**Scenario:** "[Context that involves an error or unusual situation]."
-
-> Example: "You just realized you entered the wrong shipping address after placing your order. What would you do?"
-
-**Success criteria:**
-- [ ] [Criterion]
-
-**Metrics:**
-- Completion: Yes / No / Partial
-- Recovery path taken: ___
-
----
-
-## Post-Task Questions
-
-Ask after each task:
-1. On a scale of 1-5, how easy was that? (1 = very difficult, 5 = very easy)
-2. What, if anything, was confusing?
-3. What did you expect to happen when you [specific action]?
-
-## Post-Test Questions
-
-Ask at the end of the session:
-1. What was the hardest part of what you just did?
-2. What was the easiest?
-3. Is there anything else you noticed that you'd like to mention?
-4. [Optional: Administer SUS questionnaire — see `references/usability-testing-guide.md` for the 10 questions and scoring formula]
-
-## Usability Goals
-
-| Metric | Target | Minimum acceptable |
-|---|---|---|
-| Task completion rate | 90%+ | 80% |
-| Error-free completion | 80%+ | 70% |
-| Average SEQ (per task) | 5.5+ / 7 | 5.0 / 7 |
-| SUS score (post-test) | 75+ (B grade) | 68 (C grade, average) |
-
-## Observer Note-Taking Sheet
-
-Use one per participant per task:
-
-| Field | Notes |
+| Measure | Goal |
 |---|---|
-| **Participant** | [ID] |
-| **Task** | [#] |
-| **Outcome** | Success / Failure / Partial |
-| **Time** | [mm:ss] |
-| **Path taken** | [What they clicked/tapped] |
-| **Errors** | [Wrong turns, misclicks] |
-| **Quotes** | [Verbatim — especially confusion or frustration] |
-| **Body language** | [Sighs, squinting, leaning in] |
-| **Assist needed?** | Yes / No — [What was said] |
-| **Ease rating** | [1-5] |
+| Finished without help | [For example, 5 of 5 on payment, and at least 4 of 5 on the others] |
+| Problems with severity 4 | None |
+| Problems with severity 3 | [None that two or more people have] |
+| SEQ | [Higher than the last round. The average elsewhere is about 5.5 of 7] |
 
-## Results Summary (complete after testing)
+---
 
-### Task Results
+## Notes (one per person and task)
 
-| Task | Completion Rate | Avg Time | Avg Ease | Key Issues |
+| | |
+|---|---|
+| **Person / task** | [P1 / Task 1] |
+| **Result** | Completed / Completed with help / Not completed |
+| **Knew the result?** | Yes / No |
+| **First click** | [...] |
+| **What they did** | [...] |
+| **Exact words** | "[...]" |
+| **SEQ (1–7)** | [...] |
+
+## Results
+
+| Task | Without help | With help | Not completed | Middle SEQ (1–7) |
 |---|---|---|---|---|
-| 1 | _/_ (_%_) | _:__ | _/5 | |
-| 2 | _/_ (_%_) | _:__ | _/5 | |
-| 3 | _/_ (_%_) | _:__ | _/5 | |
-| 4 | _/_ (_%_) | _:__ | _/5 | |
+| 1 | [_ of 5] | [_ of 5] | [_ of 5] | [...] |
+| 2 | [_ of 5] | [_ of 5] | [_ of 5] | [...] |
+| 3 | [_ of 5] | [_ of 5] | [_ of 5] | [...] |
 
-### Prioritized Issues
+## Problems
 
-| # | Issue | Severity | Frequency | Tier | Recommendation |
-|---|---|---|---|---|---|
-| 1 | | Critical/High/Moderate/Low | High/Moderate/Low | 1/2/3 | |
-| 2 | | | | | |
-| 3 | | | | | |
+> **Severity:** 4 can't complete the task, or loses data or money · 3 struggles or gives up · 2 slowed down · 1 cosmetic · 0 not a problem
+> **Priority:** *Now* for any 4, or a 3 that two or more had. *Next* for a 3 that one had, or a 2 that two or more had. *Later* for the rest.
+
+| Problem | People | Severity | Priority | Fix |
+|---|---|---|---|---|
+| [What happened, and where] | [P1, P3] | [3] | [Now] | [...] |
+| [...] | [...] | [...] | [...] | [...] |
+
+**Next round:** [Date, and what we'll have changed]

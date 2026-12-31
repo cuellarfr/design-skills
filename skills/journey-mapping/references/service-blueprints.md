@@ -1,392 +1,110 @@
-# Service Blueprints: Complete Reference
+# Service Blueprints
 
-## What a Service Blueprint Is
+How to show what an organization does behind a customer's experience, and find what causes the problems. G. Lynn Shostack introduced blueprints in "Designing Services That Deliver" (Harvard Business Review, 1984). The advice on slices, prototypes and measuring follows Andy Polaine, Lavrans Løvlie and Ben Reason (Service Design).
 
-A service blueprint is a diagram that visualizes the relationships between different service components — people, props, and processes — that are directly tied to touchpoints in a customer journey. It extends a journey map by showing what the organization does behind the scenes to deliver the experience.
+## Before You Start
 
-**A journey map shows:** What the customer experiences
-**A blueprint adds:** How the organization delivers that experience
+You need the customer's steps, from a journey map or a short version of one. You also need **people who do the work**. Without them, everything below the line of visibility is a guess, so mark it as one.
 
-Blueprints are the most operationally useful alignment diagram. They expose coordination failures, redundant processes, and the root causes of customer pain points.
+**Keep it small.** Blueprint the part where the problem is, usually four to eight steps. A blueprint of a whole company can't be read.
 
----
+## The Lanes
 
-## The Five Swimlanes
-
-A service blueprint is organized into horizontal lanes separated by three critical lines.
-
-### 1. Physical Evidence
-
-The tangible artifacts the customer encounters at each step. These are the "props" of the service performance.
-
-**Examples:**
-- Website landing page
-- Email confirmation
-- Paper invoice
-- Mobile app notification
-- Physical storefront signage
-- Printed receipt
-- Product packaging
-
-**Why it matters:** Physical evidence is how customers assess service quality before, during, and after the experience. A broken link, a poorly designed email, or a confusing form IS the service in the customer's eyes.
-
-### 2. Customer Actions
-
-What the customer does at each step. This lane mirrors the "Actions" row of a journey map.
-
-**Syntax:** Start each with a verb.
-- "Searches for product online"
-- "Enters shipping address"
-- "Calls customer support"
-- "Opens package"
-
----
-
-#### Line of Interaction
-*Separates customer from frontstage. This is the interface — what the customer directly interacts with.*
-
----
-
-### 3. Frontstage (Onstage) Actions
-
-Actions by employees or systems that are **visible** to the customer.
-
-**Examples:**
-- Chatbot responds to question
-- Support agent answers phone call
-- Cashier scans items
-- App displays order confirmation
-- Sales rep sends follow-up email
-
-**Key question:** Can the customer see or perceive this happening? If yes → frontstage.
-
----
-
-#### Line of Visibility
-*Separates what the customer can see from what they cannot. This is the most important line in the blueprint — it defines the boundary of the customer's experience.*
-
----
-
-### 4. Backstage Actions
-
-Internal actions that **directly support** the frontstage experience but are invisible to the customer.
-
-**Examples:**
-- Database query retrieves customer order history
-- Support agent looks up internal knowledge base
-- Warehouse staff picks and packs order
-- Algorithm calculates personalized recommendation
-- Manager approves refund request
-
-**Key question:** Does this directly enable a frontstage action? If yes → backstage.
-
----
-
-#### Line of Internal Interaction
-*Separates direct service delivery from support infrastructure.*
-
----
-
-### 5. Support Processes
-
-Infrastructure, systems, and third-party services that enable everything above.
-
-**Examples:**
-- Payment processing system (Stripe, PayPal)
-- CRM database
-- Inventory management system
-- HR/training processes for staff
-- Third-party shipping provider
-- Cloud infrastructure
-- Internal communication tools
-
-**Key question:** Would this action/system exist even without this specific customer interaction? If yes → support process.
-
----
-
-## Building a Service Blueprint: Step-by-Step
-
-### Step 1: Start with the Customer Journey
-
-A blueprint is built on top of a journey map. You need:
-- A defined persona
-- A defined scenario (specific journey, not the entire relationship)
-- Phases with customer actions already mapped
-
-**If you don't have a journey map yet:** Create a simplified one first. Even a 5-phase, actions-only map works as a starting point.
-
-### Step 2: Map Physical Evidence
-
-For each customer action, ask: "What does the customer see, touch, or receive at this step?"
-
-Walk through the journey yourself (or conduct a service safari) and document:
-- Every screen/page
-- Every email/notification
-- Every physical artifact
-- Every environmental element
-
-Take screenshots and photos — these become the physical evidence row.
-
-### Step 3: Map Frontstage Actions
-
-For each customer action, ask: "What does the organization do that the customer can see?"
-
-Sources:
-- Shadow customer-facing employees
-- Review automated responses and system messages
-- Walk through the customer experience yourself
-- Check chatbot/IVR scripts
-
-### Step 4: Draw the Line of Visibility
-
-This is a deliberate design decision, not just a description:
-- **What should the customer see?** Transparency builds trust
-- **What should stay hidden?** Internal complexity should be invisible
-- **Where does the line need to move?** Sometimes exposing backstage actions (like showing order fulfillment progress) improves the experience
-
-### Step 5: Map Backstage Actions
-
-For each frontstage action, ask: "What has to happen internally to make this possible?"
-
-Sources:
-- Interview frontline staff: "Walk me through what happens after a customer does X"
-- Review internal process documentation
-- Shadow operations teams
-- Check system logs and workflows
-
-### Step 6: Map Support Processes
-
-For each backstage action, ask: "What systems, tools, or partners enable this?"
-
-This is often where coordination failures hide. Common findings:
-- Team A uses System X; Team B uses System Y; they don't sync
-- A manual handoff between departments causes 24-hour delays
-- A third-party API is the bottleneck for a critical customer-facing feature
-
-### Step 7: Add Annotations
-
-Enhance the blueprint with:
-
-| Annotation | Symbol | Purpose |
+| Lane | Ask | Example |
 |---|---|---|
-| **Pain point** | ⚠️ or red highlight | Where the service breaks down |
-| **Wait time** | ⏱ | Where customers or internal teams wait |
-| **Failure point** | ❌ | Known points of failure |
-| **Decision point** | ◆ | Where the flow branches |
-| **Metric** | 📊 | Data point associated with this step |
-| **Opportunity** | 💡 | Potential improvement |
+| **What they see** | What do people see, hear, touch or receive? | Text message, receipt, sign on the door |
+| **What they do** | What's their step? | Goes to the shop to collect the bike |
+| **What we do in front of them** | Who or what do they deal with? | Counter staff look for the bike |
+| **What we do out of sight** | What has to happen so that step works? | A mechanic marks the job as done |
+| **What it depends on** | Which systems, suppliers or rules? | Booking system, parts supplier, opening hours |
 
----
+The first lane is often called *physical evidence*, and the next ones *customer actions*, *frontstage*, *backstage* and *support processes*. Use those names if the team already does.
 
-## Blueprint Variations
+**Three lines separate them:**
+- **Line of interaction:** where the customer and the organization meet
+- **Line of visibility:** what the customer can see, and what they can't
+- **Line of internal interaction:** the people serving this customer, and everything that supports them
 
-### Current State Blueprint
+**The line of visibility is a choice.** Showing more can help: a message that says "waiting for a part" turns silence into news. Showing too much makes customers do your organizing for you.
 
-Maps the service as it exists today. Used for:
-- Diagnosing problems
-- Identifying coordination failures
-- Understanding operational cost
-- Finding automation opportunities
+## Build It
 
-### Future State Blueprint
+1. **Write the customer's steps** across the top
+2. **Add what they see** at each one. Go through it yourself, and collect screenshots, messages and photos
+3. **Interview staff,** one at a time: "Tell me about the last time this went wrong. What did you do?"
+4. **Add what happens in front** of the customer, then out of sight, then what it depends on
+5. **Draw the handoffs:** each time work moves between people or systems
+6. **Add times:** how long the work takes, and how long it waits
+7. **Add what happens when it fails,** and who notices first
+8. **Walk through it with staff.** Ask what's missing, and what only happens on busy days
 
-Maps the intended service experience. Used for:
-- Communicating design vision
-- Planning implementation
-- Aligning teams on the target experience
-- Identifying what needs to change (people, process, technology)
+**Two versions of the truth are normal.** If the manager says one thing and the counter another, write both, with IDs. The difference is often the finding.
 
-**Process:** Current state → identify pain points → ideate solutions → future state → prototype → implement
+Staff may worry that they'll be blamed. Say that you're looking at the process, use IDs, and don't share a comment that points to one person.
 
-### Focused (Micro) Blueprint
+## Find the Cause
 
-Zooms into one specific part of the journey. Used when:
-- The full blueprint is too complex
-- You need to redesign one specific interaction
-- A critical failure point needs detailed analysis
+Start from a problem the customer had, and go down the lanes. Ask what allowed it at each one, and stop when you reach something the team can change.
 
-**Example:** Blueprint just the "returns" flow, from customer initiating a return to receiving their refund.
+| Lane | What happened | Source |
+|---|---|---|
+| Customer | Waited two more days for a bike that was ready | P1 |
+| In front | No message was sent | P1 |
+| Out of sight | The mechanic sends it by hand, when there's time | S2 |
+| Depends on | The booking system doesn't know when a job is done | S1, S2 |
 
----
+**The cause isn't "the mechanic forgot".** People forget. The process depends on nobody ever forgetting.
 
-## Using Blueprints Organizationally
+**Look for:**
+- the same information written down twice
+- a step that only one person knows how to do
+- work waiting for an answer or an approval
+- a promise made by one team and kept by another
+- customers doing the work of connecting two departments
 
-### For Cross-Functional Alignment
+## Look at One Slice
 
-Blueprints make visible what each team owns and how their work connects to the customer experience.
+A full blueprint is a lot to take in. For a discussion, show one part:
 
-**Workshop exercise:** Print the blueprint at wall size. Have each team claim their lanes with different colored dots. Then trace a single customer interaction from start to finish. The moment the dots change color is a handoff — and handoffs are where service breaks down.
-
-### For Identifying Root Causes
-
-When a customer pain point appears in the journey map, the blueprint reveals the operational root cause.
-
-**Example chain:**
-- Customer pain point: "My order took 5 days instead of the promised 2"
-- Frontstage: Confirmation email said "2-day delivery"
-- Backstage: Warehouse flagged item as out-of-stock and triggered reorder
-- Support process: Inventory system wasn't synced with e-commerce platform
-- **Root cause:** System integration failure, not a shipping problem
-
-### For Measuring Service Performance
-
-Use the blueprint to identify measurement points:
-
-| Lane | What to Measure |
+| Slice | Use it to |
 |---|---|
-| Physical evidence | Quality scores, error rates in communications |
-| Customer actions | Completion rates, time on task, abandonment |
-| Frontstage | Response time, resolution rate, customer satisfaction |
-| Backstage | Processing time, error rates, handoff delays |
-| Support processes | System uptime, API latency, third-party SLA compliance |
+| **One step, all lanes** | Redesign a moment that matters |
+| **One channel** | Check that the phone line makes sense on its own, and hands over well |
+| **One lane** | Talk with a team about its own work |
+| **One customer** | Follow a real case from start to finish |
 
-### Blueprint as Measurement Framework
+## Test Before You Launch
 
-The blueprint helps you see connections between frontstage and backstage metrics:
-- **Touchpoint-level:** What happens at each interaction? How well does it work?
-- **Journey-level:** How long does the complete journey take? Where do people drop off?
-- **System-level:** How do all touchpoints work together? Where are the bottlenecks?
+Services can be tried out before they're built. Match the effort to the question.
 
-### SERVQUAL / RATER Framework
-
-A structured way to measure service quality by comparing user expectations against actual experience across five dimensions. Use this to evaluate the service your blueprint describes.
-
-| Dimension | What It Measures | Blueprint Application |
+| To learn if people | Try | Takes |
 |---|---|---|
-| **Reliability** | Delivering the promised service dependably and accurately | Are frontstage promises matched by backstage delivery? Where do handoffs drop the ball? |
-| **Assurance** | Knowledge and courtesy that inspires trust and confidence | Do customer-facing actions convey competence? Where do users lose confidence? |
-| **Tangibles** | Quality of physical evidence, interfaces, and communications | Is the physical evidence lane well-designed at every touchpoint? |
-| **Empathy** | Caring, individualized attention to customer needs | Does the service adapt to individual situations, or treat everyone identically? |
-| **Responsiveness** | Willingness and speed in helping customers | Where are wait times? Where does the backstage create delays the customer feels? |
+| Understand it and want it | A storyboard, or acting it out | Hours |
+| Can use it | Paper screens, with staff playing the system | Days |
+| Come back, and staff can keep it up | A small real version, in one place | Weeks |
 
-**How to use:** Survey users on expectations (1-7 scale) and actual experience (1-7 scale) for each dimension. The gap between the two reveals where to focus improvement efforts. Map findings back to specific blueprint touchpoints.
+Three questions to answer, in this order: do people understand what it is, does it matter to them, and can they work out how to use it?
 
----
+Test over time as well. A service that's pleasant once may be tiring every week.
 
-## Service Design Principles for Blueprints
+## Measure It
 
-### Co-Production
+**Get the starting number before you change anything.** Measure the outcome for the customer and the process that drives it:
 
-Services are co-produced by providers and customers. The blueprint should show:
-- Where the customer contributes effort (data entry, self-service, providing feedback)
-- Where the organization contributes effort (processing, responding, delivering)
-- The balance — is the customer doing too much work? (Effort asymmetry = pain point)
-
-### Making the Invisible Visible
-
-Services are largely intangible. The blueprint makes abstract processes concrete by:
-- Showing the full chain of cause and effect
-- Revealing dependencies that no single team can see
-- Exposing where "it just works" actually requires 12 steps and 3 handoffs
-
-### The Service Ecology
-
-A blueprint focuses on one journey through one service. But services exist in ecosystems:
-
-**Three core components of a service ecology:**
-1. **Enterprise** — Makes a promise to customers
-2. **Agents** — Deliver the promise through various channels
-3. **Customers** — Return value (payment, data, participation)
-
-When a blueprint reveals problems that can't be solved within the current service boundary, zoom out to the ecology level.
-
----
-
-## Taking Slices Through the Blueprint
-
-A full blueprint can be overwhelming. Use "slices" to examine specific aspects of the service — each slice is a lens through the same diagram.
-
-| Slice | What You Examine | When to Use |
-|---|---|---|
-| **Customer journey slice** | One persona's complete experience across all lanes | Understanding end-to-end experience for a specific user |
-| **Channel slice** | All interactions in one channel (e.g., mobile app, phone, in-person) | Ensuring channel-appropriate design and cross-channel coordination |
-| **Touchpoint slice** | Deep dive into one specific interaction moment | Redesigning a critical touchpoint |
-| **Backstage slice** | Operations and systems only — ignore the customer for a moment | Identifying enablers, bottlenecks, and operational improvements |
-| **Time slice** | A vertical cut at one moment — what's happening in all lanes simultaneously | Understanding coordination requirements at critical moments |
-
-**How to slice:**
-1. Start with the full blueprint for orientation
-2. Choose the slice that answers your current question
-3. Trace through that lens, noting pain points and dependencies
-4. Present slices to different audiences — engineering sees the backstage slice, customer success sees the journey slice, leadership sees the full picture
-
----
-
-## Service Propositions: Three Essential Questions
-
-When using a blueprint to design or evaluate a service, every touchpoint and flow must pass three tests. If users can't answer these questions, the service will fail regardless of operational quality.
-
-| # | Question | What It Tests | Warning Signs |
-|---|---|---|---|
-| 1 | **Do people understand what the service is or does?** | Comprehension — can users explain it in their own words? | Jargon-heavy descriptions, unclear value, "What does this do?" in user tests |
-| 2 | **Do people see the value of it in their life?** | Relevance — is it worth the effort to switch or adopt? | Users say "nice" but don't act, low activation rates, "I already do this with [workaround]" |
-| 3 | **Do people understand how to use it?** | Usability — are the next steps obvious? | Confusion at first use, support tickets about basic tasks, low completion rates |
-
-These questions apply at every level — from the full service proposition down to individual touchpoints on the blueprint.
-
----
-
-## Experience Prototyping for Services
-
-Services can't be held, inspected, or tested before purchase the way products can. Experience prototyping simulates the service so you can test it before committing to full implementation.
-
-### Prototype Fidelity Levels
-
-| Level | What It Is | Best For | Cost |
-|---|---|---|---|
-| **Discussion prototype** | Verbal description, storyboard, concept sketch, role-play | Getting initial reactions, testing comprehension | Very low — hours |
-| **Working prototype** | Simulated touchpoints, paper prototypes, Wizard of Oz (humans simulate systems) | Testing usability, value perception, flow | Low-medium — days |
-| **Live prototype** | Real or near-real implementation, limited pilot, beta | Testing full service in context, operational feasibility | Medium-high — weeks |
-
-**Rules:**
-1. **Match fidelity to the question.** Testing comprehension? Discussion prototype is enough. Testing operational feasibility? You need a live prototype
-2. **Start low, increase as needed.** Don't build a pilot when a storyboard would answer the question
-3. **Test the three essential questions** at every fidelity level — comprehension, value, usability
-4. **Include the time dimension.** Service prototypes should unfold over time (even simulated), not just show a single screen
-
-### What to Observe During Service Prototypes
-
-| Dimension | What to Watch For |
+| Customer | Process |
 |---|---|
-| **Comprehension** | Can they explain what the service does? Do they understand what to do next? |
-| **Value perception** | Would they actually use this? Would they recommend it? |
-| **Behavior** | Do they do what you expect? Where do they get confused or create workarounds? |
-| **Emotional response** | What moments cause frustration or delight? Does reality match expectations? |
+| Repairs collected within a day of being ready | Time between "done" and the message |
+| Final price the same as the price they agreed to | Extra work approved before it starts |
 
----
+**Watch for a number that gets better while the service gets worse.** Shorter calls can mean faster answers, or people being cut off. Pair each process number with one for the customer.
 
-## Common Blueprint Mistakes
+**To measure quality as people see it,** SERVQUAL (Parasuraman, Zeithaml and Berry) asks what they expected and what they got, on reliability, assurance, tangibles, empathy and responsiveness. It's long, so use it when you'll compare over time. For a quick look, ask what they expected, what happened, and what they'd change.
 
-| Mistake | Why It Fails | Instead |
-|---|---|---|
-| Starting with backstage | Produces an operations diagram, not a blueprint | Always start with customer actions |
-| Too granular | Unreadable wall of text | Start high-level, zoom in only where problems exist |
-| Missing the line of visibility | Can't distinguish customer experience from operations | Draw the lines first, then fill in the lanes |
-| No annotations | All steps look equally important | Flag pain points, wait times, and failure points |
-| Only showing happy path | Misses the most important problems | Include error states, edge cases, and recovery flows |
-| Treating it as documentation | Becomes stale immediately | Use it as a living tool — update it, workshop with it |
-| Building alone | One person's perspective, not shared understanding | Blueprint in a workshop, not at your desk |
+## Checklist
 
----
-
-## Blueprint Quick-Start Checklist
-
-Before starting:
-- [ ] Journey map exists (even a rough one)
-- [ ] Persona and scenario are defined
-- [ ] Frontline staff available for interviews
-- [ ] Access to internal process documentation or system owners
-
-While building:
-- [ ] Customer actions mapped first
-- [ ] Physical evidence documented (screenshots/photos)
-- [ ] Three lines drawn (interaction, visibility, internal interaction)
-- [ ] All five lanes populated
-- [ ] Pain points, wait times, and failure points annotated
-- [ ] Handoffs between teams identified
-
-After building:
-- [ ] Walked through with frontline staff ("Is this accurate?")
-- [ ] Presented to stakeholders
-- [ ] Top 3 operational improvements identified
-- [ ] Connected to roadmap or backlog
+- [ ] It starts from customers' steps
+- [ ] The lanes out of sight come from people who do the work
+- [ ] The three lines are drawn and labeled
+- [ ] Handoffs, waiting times and failures are visible
+- [ ] Every problem has a cause the team can change, or a question to answer
+- [ ] Each change has an owner, and a starting number

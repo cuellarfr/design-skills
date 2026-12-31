@@ -1,159 +1,101 @@
-# Component Specification: [Component Name]
+# [Component name]
 
-## Header
+**Status:** Draft / Ready / Old, use [name] · **Looked after by:** [Name] · **Updated:** [Date]
 
-| Field | Value |
-|-------|-------|
-| **Name** | [Context-agnostic name] |
-| **Purpose** | [One sentence: what user need does this serve?] |
-| **Status** | [Draft / Beta / Stable / Deprecated] |
-| **Version** | [1.0.0] |
-| **Owner** | [Person or team] |
-| **Last updated** | [Date] |
+**Helps people** [do what, in one sentence].
 
----
+**Use it for** [situations].
+**Don't use it for** [situation]: use [component].
 
-## Description
+Delete what doesn't apply. Write what someone couldn't guess.
 
-[2-3 sentences: What is this component? When should it be used? What makes it distinct from similar patterns?]
+## Parts
 
----
-
-## Anatomy
-
-[Numbered diagram or description of sub-parts]
-
-```
-┌─────────────────────────┐
-│  1. [Sub-part name]     │
-│  2. [Sub-part name]     │
-│  3. [Sub-part name]     │
-│  4. [Sub-part name]     │
-└─────────────────────────┘
-```
-
-| # | Sub-part | Required | Maps to |
-|---|----------|----------|---------|
-| 1 | [Name] | Yes / No | [Atom or molecule in the system] |
-| 2 | [Name] | Yes / No | [Atom or molecule in the system] |
-| 3 | [Name] | Yes / No | [Atom or molecule in the system] |
-| 4 | [Name] | Yes / No | [Atom or molecule in the system] |
-
----
+| Part | Required | Content, and what happens if it's long or missing |
+|---|---|---|
+| [Title] | Yes | [Wraps] |
+| [Image] | No | [Leaves no gap] |
 
 ## Variants
 
-| Variant | When to Use | When NOT to Use |
-|---------|-------------|-----------------|
-| **Default** | [Context] | [Context] |
-| **[Variant 2]** | [Context] | [Context] |
-| **[Variant 3]** | [Context] | [Context] |
-
-Maximum 5 variants. If more are needed, consider splitting into separate patterns.
-
----
+| Variant | Choose it when |
+|---|---|
+| [Default] | |
+| [Name] | [A reason, not a look] |
 
 ## States
 
-| State | Appearance | Trigger | ARIA |
-|-------|-----------|---------|------|
-| **Default** | [Description] | Page load | — |
-| **Hover** | [Description] | Mouse enter | — |
-| **Active** | [Description] | Mouse down | — |
-| **Focus** | [Focus ring spec] | Keyboard tab | — |
-| **Disabled** | [Description] | Programmatic | `aria-disabled="true"` |
-| **Loading** | [Skeleton or spinner] | Data fetch | `aria-busy="true"` |
-| **Empty** | [Empty state design] | Zero data | — |
-| **Error** | [Error treatment] | Validation / server | `aria-invalid="true"` |
+| State | What people see | What starts it |
+|---|---|---|
+| Default | | |
+| Hover | | |
+| Focus | | |
+| [Pressed, selected, loading, empty, wrong, not available] | | |
 
----
-
-## Content Guidelines
-
-| Element | Min | Max | Truncation | Rules |
-|---------|-----|-----|------------|-------|
-| [Element 1] | [Min length] | [Max length] | [Behavior] | [Case, punctuation, etc.] |
-| [Element 2] | [Min length] | [Max length] | [Behavior] | [Case, punctuation, etc.] |
-| [Element 3] | [Min length] | [Max length] | [Behavior] | [Case, punctuation, etc.] |
-
----
+**Shown by something else:** [For example, the list shows when it's empty]
 
 ## Behavior
 
-### Interaction Rules
-- [What happens on click/tap]
-- [What happens on keyboard interaction (Enter, Space, Escape, Arrow keys)]
-- [Animation details: duration, easing, what moves]
+- **Press:** [What happens]
+- **If it fails:** [What people see, and what they can do]
+- **Two options at once:** [Which one wins]
+- **Motion:** [What moves, and what happens with less motion]
 
-### Responsive Behavior
+## Access
 
-| Breakpoint | Layout Change |
-|-----------|---------------|
-| Desktop (>1024px) | [Description] |
-| Tablet (768-1024px) | [Description] |
-| Mobile (<768px) | [Description] |
+| | |
+|---|---|
+| **HTML** | [Element, and why if it isn't the obvious one] |
+| **Name** | [Where it comes from] |
+| **Keys** | [Key: what it does] |
+| **Focus** | [Order, and where it goes after an action] |
+| **Announced** | [Changes that people have to hear] |
+| **Contrast** | [Lowest pair, in each theme] |
+| **Target** | [At least 24 × 24px. Better 44 × 44px] |
 
----
+## Sizes
 
-## Accessibility
+[How it adapts to its space. The smallest width where it works]
 
-| Requirement | Implementation | WCAG |
-|-------------|---------------|------|
-| Semantic role | [Element or ARIA role] | 1.3.1 |
-| Keyboard navigation | [Tab order, key bindings] | 2.1.1 |
-| Focus visible | [Focus ring spec] | 2.4.7 |
-| Screen reader | [What is announced] | 4.1.2 |
-| Color independence | [How meaning is conveyed without color] | 1.4.1 |
-| Text contrast | [Ratio against background] | 1.4.3 |
-| Touch target | [Minimum size] | 2.5.8 |
-| Reduced motion | [Alternative for prefers-reduced-motion] | 2.3.3 |
+## Tokens
 
----
+| Part | Token |
+|---|---|
+| [Background] | `[color.background.card]` |
 
-## Design Tokens
+**New tokens it needs:** [None, or the name and why none of the existing ones works]
 
-```
-[Category]:    [token-name]
-[Category]:    [token-name]
-[Category]:    [token-name]
-[Category]:    [token-name]
-```
-
-No raw hex codes, pixel values, or magic numbers. Every value must reference a token.
-
----
-
-## Code Example
+## Code
 
 ```jsx
-// Default usage
-<[ComponentName]
-  [prop]="[value]"
-  [prop]="[value]"
-/>
-
-// With optional props
-<[ComponentName]
-  [prop]="[value]"
-  [optionalProp]="[value]"
-  [optionalProp]="[value]"
-/>
+[The most common use, ready to copy]
 ```
 
----
+**Not like this:**
 
-## Related Patterns
+```jsx
+[The mistake people make most, and what to do instead]
+```
 
-| Pattern | Relationship |
-|---------|-------------|
-| [Pattern name] | [Use instead when...] |
-| [Pattern name] | [Often used together with...] |
-| [Pattern name] | [Easily confused with — key difference is...] |
+## Connections
 
----
+**Made of:** [Components] · **Used in:** [Screens or components to check when this changes]
 
-## Changelog
+## Tested
 
-| Version | Date | Change |
-|---------|------|--------|
-| 1.0.0 | [Date] | Initial release |
+| Check | Result |
+|---|---|
+| Every state, in every theme | |
+| Longest and shortest content | |
+| Only the keyboard | |
+| 320px, and 200% zoom | |
+| Automated accessibility check | |
+| Screen reader | [Which one] |
+
+**Not tested:** [What, and why]
+
+## Decisions
+
+| Decision | Why | What we said no to |
+|---|---|---|
+| | | |

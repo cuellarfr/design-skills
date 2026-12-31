@@ -1,116 +1,92 @@
-# Interview Guide
+# Interview Guide: [Study name]
 
-## Study Info
+**Participant:** [ID, never the name] · **Date:** [YYYY-MM-DD] · **Asks:** [Name] · **Takes notes:** [Name]
 
-- **Study:** [Name]
-- **Interviewer:** [Name]
-- **Date:** [Date]
-- **Participant:** [ID/Name]
+**We want to learn:**
+1. [Research question]
+2. [Research question]
+3. [Research question]
 
-## Study Goal
+**We expect to hear:** [The team's guesses, written before the first interview]
 
-> [One sentence describing what you want to learn]
-
----
-
-## Introduction (5 min)
-
-> Read this to the participant:
-
-"Thanks for taking the time to talk with me today. I'm [name], a [role] working on [project]. I'm here to learn about your experience with [topic].
-
-A few things before we start:
-- There are no right or wrong answers — I'm genuinely interested in how you see things
-- I may ask follow-up questions to understand better; it's not because you said something wrong
-- Everything you share will be used to improve our product
-- Your name won't be attached to specific quotes unless you give permission
-- Do you mind if I record this so I can focus on our conversation instead of notes?
-
-Do you have any questions before we start?"
+> Use this as a map. Follow the person's story, and check at the end that you've covered the questions.
 
 ---
 
-## Warmup Questions (5 min)
+## Welcome (5 min)
 
-> Easy factual questions to build rapport.
+> "Thanks for making time. I'm [name], and I'm trying to understand how people [topic]. There are no right answers. I'd like to record this so I don't miss anything. Only [who] will see it, and we'll delete it on [date]. You can skip any question or stop whenever you like, and you'll be paid either way. Is it OK if I record?"
 
-1. Tell me a bit about your role. What does a typical day look like?
-2. [Context question relevant to the study topic]
+- [ ] They agreed
+- [ ] Recording is on
+- [ ] You asked if they need anything
 
----
+## Warm-Up (5 min)
 
-## Core Questions (30-40 min)
+- "What have you been working on this week?"
+- "[An easy question about their context]"
 
-> Story-based questions about actual past behavior. Use "Tell me more about that" liberally.
+## Story 1 (20 min)
 
-### Topic 1: [Theme]
+> **"Tell me about the last time you [activity]. Start with what made you do it."**
 
-3. Tell me about the last time you [relevant activity].
-   - Walk me through what happened from the beginning.
-   - What happened next?
-   - How did that make you feel?
+Make sure you hear about:
+- [ ] What set it off
+- [ ] What they did first
+- [ ] Who else was involved
+- [ ] What got in the way, and what they did about it
+- [ ] How it ended
 
-4. [Follow-up question about this topic]
+## Story 2 (20 min)
 
-### Topic 2: [Theme]
+> **"[Another request for a story]"**
 
-5. Can you think of a specific time when [relevant situation]?
-   - What did you try first?
-   - What were you hoping would happen?
-   - What actually happened?
+- [ ] [What you need to hear]
+- [ ] [What you need to hear]
 
-6. [Follow-up question about this topic]
+## Show Me (optional, taken from a story's time)
 
-### Topic 3: [Theme]
+- "Could you do it now, the way you normally would?"
+- "Pretend I'm starting tomorrow. How would you teach me?"
+- [ ] Personal details are hidden before they share
 
-7. Tell me about a time when [relevant challenge or pain point].
-   - What did you try before that?
-   - Why was that important to you?
+## To Go Deeper
 
-8. [Follow-up question about this topic]
+- "What happened next?"
+- "Can you show me?"
+- "You said '[their words]'. What did that look like?"
+- "What led you to do that?"
+- "What were you hoping for?"
 
----
+## Close (10 min)
 
-## Probing Questions (use as needed)
-
-Keep these ready to deepen any response:
-
-- "Tell me more about that."
-- "What do you mean by [their word]?"
-- "Can you give me a specific example?"
-- "Why was that important to you?"
-- "What were you expecting to happen?"
-- "What did you try before/after that?"
-- "How did that make you feel?"
-- "Who else was involved?"
-- "What would have made that easier?"
+- "What should I have asked you about?"
+- "Is there anything you'd like to ask me?"
+- "Can we contact you again?"
+- Explain when and how they'll be paid
+- [ ] You kept listening until you said goodbye, and told them before you stopped recording
 
 ---
 
-## Closing (5 min)
+## Right After (15 min)
 
-9. Is there anything about [topic] that I didn't ask about but you think is important?
-10. Is there anything you'd like to ask me?
+**A quote to remember:** "[Exact words]"
 
-> Thank them sincerely. Explain next steps if applicable. Provide incentive.
+**The story in five lines**
+1. [...]
+2. [...]
+3. [...]
+4. [...]
+5. [...]
 
----
+**Needs, problems and wishes**
+- [...]
 
-## Post-Interview (complete within 1 hour)
+**What surprised us**
+- [...]
 
-### Quick Debrief
+**Which of our guesses looks wrong**
+- [...]
 
-- **Top 3 observations:**
-  1. [Observation]
-  2. [Observation]
-  3. [Observation]
-
-- **Surprising findings:** [What challenged your assumptions?]
-
-- **Key quotes:**
-  1. "[Quote]"
-  2. "[Quote]"
-
-- **Opportunities identified:** [Needs, pain points, desires surfaced]
-
-- **Questions for next interview:** [Anything to add or adjust?]
+**To change in the next interview**
+- [...]

@@ -1,544 +1,305 @@
-# Common Accessibility Issues and Fixes
+# Common Issues and Fixes
 
-The 15 most frequent accessibility failures with before/after code examples. Ordered by prevalence (based on WebAIM Million analysis).
+Fourteen problems, with code before and after. The percentages are from [WebAIM's report](https://webaim.org/projects/million/) of a million home pages in February 2026.
 
----
+Severity depends on where the problem is and who it affects, so rate it in its context.
 
-## 1. Low Text Contrast
+## 1. Low Contrast Text
 
-**WCAG:** 1.4.3 (AA) | **Prevalence:** 83% of pages | **Severity:** High
+**1.4.3 (AA)** · 83.9% of pages
 
-The #1 accessibility issue on the web. Usually caused by light gray text on white, or colored text on colored backgrounds.
-
-**Before (fails):**
 ```css
-/* Gray text on white — ratio 2.7:1 */
-.subtitle {
-  color: #999999;
-  background: #ffffff;
-}
+/* Before: 2.85:1 on white */
+.help { color: #999999; }
+
+/* After: 7:1 on white */
+.help { color: #595959; }
 ```
 
-**After (passes):**
-```css
-/* Darkened gray — ratio 4.6:1 */
-.subtitle {
-  color: #595959;
-  background: #ffffff;
-}
-```
-
-**Quick reference:**
-
-| Text Size | AA Minimum | AAA Minimum |
+| On white | Ratio | Use for |
 |---|---|---|
-| Normal text (<18pt) | 4.5:1 | 7:1 |
-| Large text (≥18pt or ≥14pt bold) | 3:1 | 4.5:1 |
-| UI components and graphical objects | 3:1 | 3:1 |
+| `#595959` | 7.0:1 | Any text, also at AAA |
+| `#767676` | 4.54:1 | Any text at AA. It fails on a light gray background |
+| `#949494` | 3.03:1 | Large text and control borders only |
 
-**Tools:** WebAIM Contrast Checker, Chrome DevTools (inspect → color picker shows ratio), axe DevTools.
+Check placeholders, text over images, links, hover states and dark mode. Change the color token, not each place that uses it.
 
----
+## 2. Images Without Alt Text
 
-## 2. Missing Image Alt Text
+**1.1.1 (A)** · 53.1% of pages
 
-**WCAG:** 1.1.1 (A) | **Prevalence:** 55% of pages | **Severity:** Critical (functional images) / Low (decorative)
-
-**Before (fails):**
 ```html
-<!-- No alt attribute at all -->
-<img src="product-photo.jpg">
-
-<!-- Empty alt on a functional image -->
-<img src="search-icon.svg" alt="">
+<!-- Before -->
+<img src="tomatoes.jpg">
+<a href="/"><img src="logo.svg"></a>
 ```
 
-**After (passes):**
 ```html
-<!-- Descriptive alt for functional image -->
-<img src="product-photo.jpg" alt="Blue wireless headphones, side view">
+<!-- After -->
+<img src="tomatoes.jpg" alt="Vine tomatoes, still on the stem">
+<a href="/"><img src="logo.svg" alt="Corner Grocery, home"></a>
+<img src="wave.svg" alt="">
+```
 
-<!-- Empty alt for decorative image -->
-<img src="decorative-swoosh.svg" alt="">
+| The image | Alt text |
+|---|---|
+| Adds nothing, or repeats the text next to it | `alt=""` |
+| Is a link or a button | Where it goes, or what it does |
+| Shows something | What matters about it here |
+| Contains text | The same text |
+| Is a chart or diagram | The main point. Put the data in a table nearby |
 
-<!-- Functional icon with alt describing action -->
-<button>
-  <img src="search-icon.svg" alt="Search">
+Don't start with "Image of". Without an `alt` attribute, some screen readers read the file name. An agent can draft alt text, but someone who knows why the image is there should check it.
+
+## 3. Fields Without a Label
+
+**1.3.1, 4.1.2 (A)** · 51% of pages
+
+```html
+<!-- Before: the label isn't connected, and the placeholder disappears -->
+<span>Email</span>
+<input type="email" placeholder="you@example.com">
+```
+
+```html
+<!-- After -->
+<label for="email">Email</label>
+<input type="email" id="email" name="email" autocomplete="email">
+
+<!-- For a group -->
+<fieldset>
+  <legend>Delivery time</legend>
+  <label><input type="radio" name="time" value="am"> Morning</label>
+  <label><input type="radio" name="time" value="pm"> Afternoon</label>
+</fieldset>
+```
+
+A placeholder can give a field a name in the code, but it's not a good label: it disappears when people type.
+
+## 4. Links and Buttons Without a Name
+
+**4.1.2, 2.4.4 (A)** · Empty links on 46.3% of pages, empty buttons on 30.6%
+
+```html
+<!-- Before -->
+<button><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+```
+
+```html
+<!-- After: visible text is best -->
+<button type="button">Close</button>
+
+<!-- After: an icon alone -->
+<button type="button" aria-label="Close">
+  <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg>
 </button>
 ```
 
-**Alt text decision tree:**
+## 5. The Same Name Many Times
 
-1. Is the image decorative (adds no information)? → `alt=""`
-2. Is it a functional image (link, button)? → Describe the action/destination
-3. Is it informational? → Describe the content
-4. Is it complex (chart, diagram)? → Brief alt + longer description nearby or on linked page
-5. Is it an image of text? → Alt text = the text in the image
+**Often good practice.** It fails 2.4.4 (A) if a link's context doesn't make it clear either.
 
-**Common mistakes:**
-- `alt="image"` or `alt="photo"` — tells the user nothing
-- `alt="IMG_2847.jpg"` — filename as alt
-- Long alt text on decorative images — adds noise for screen reader users
-- Missing alt on linked images — link becomes "unlabeled" for screen readers
-
----
-
-## 3. Missing Form Labels
-
-**WCAG:** 1.1.1, 1.3.1 (A) | **Prevalence:** 46% of pages | **Severity:** Critical
-
-Screen reader users hear "edit text" with no indication of what to type.
-
-**Before (fails):**
 ```html
-<!-- Placeholder is not a label -->
-<input type="email" placeholder="Enter your email">
-
-<!-- Label not programmatically associated -->
-<span>Email</span>
-<input type="email">
-
-<!-- Wrapping div breaks association -->
-<label>Email</label>
-<div>
-  <input type="email">
-</div>
+<!-- Before: six buttons that say "Remove" -->
+<button type="button">Remove</button>
 ```
 
-**After (passes):**
 ```html
-<!-- Explicit label with for/id -->
-<label for="email">Email address</label>
-<input type="email" id="email" autocomplete="email">
-
-<!-- Implicit label (wrapping) -->
-<label>
-  Email address
-  <input type="email" autocomplete="email">
-</label>
-
-<!-- Visually hidden label when design doesn't allow visible label -->
-<label for="search" class="visually-hidden">Search</label>
-<input type="search" id="search" placeholder="Search...">
+<!-- After -->
+<button type="button">Remove <span class="visually-hidden">vine tomatoes</span></button>
 ```
 
-**The visually-hidden class** (use this instead of `display: none` or `visibility: hidden`, which hide from screen readers too):
 ```css
 .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
 ```
 
----
+**Keep the visible words in the name, in the same order** (2.5.3). If the button says "Remove" and its `aria-label` says "Delete tomatoes", people using voice control say "click Remove" and nothing happens.
 
-## 4. Empty Links
+## 6. No Page Language
 
-**WCAG:** 2.4.4 (A) | **Prevalence:** 44% of pages | **Severity:** High
+**3.1.1 (A)** · 13.5% of pages
 
-Links with no text are announced as "link" with no destination — useless for screen reader users.
-
-**Before (fails):**
-```html
-<!-- Icon-only link with no accessible name -->
-<a href="/settings">
-  <i class="icon-gear"></i>
-</a>
-
-<!-- Image link with no alt -->
-<a href="/home">
-  <img src="logo.png">
-</a>
-```
-
-**After (passes):**
-```html
-<!-- aria-label provides the accessible name -->
-<a href="/settings" aria-label="Settings">
-  <i class="icon-gear" aria-hidden="true"></i>
-</a>
-
-<!-- Visually hidden text -->
-<a href="/settings">
-  <i class="icon-gear" aria-hidden="true"></i>
-  <span class="visually-hidden">Settings</span>
-</a>
-
-<!-- Image link with descriptive alt -->
-<a href="/home">
-  <img src="logo.png" alt="Acme Co — Home">
-</a>
-```
-
----
-
-## 5. Empty Buttons
-
-**WCAG:** 2.4.4 (A) | **Prevalence:** 27% of pages | **Severity:** High
-
-Same problem as empty links — buttons with no text are announced as "button" with no purpose.
-
-**Before (fails):**
-```html
-<!-- Icon button with no accessible name -->
-<button>
-  <svg><!-- close icon --></svg>
-</button>
-
-<!-- Value-less button -->
-<button type="submit"></button>
-```
-
-**After (passes):**
-```html
-<!-- aria-label on button -->
-<button aria-label="Close dialog">
-  <svg aria-hidden="true"><!-- close icon --></svg>
-</button>
-
-<!-- Visible text is always best -->
-<button type="submit">Submit application</button>
-```
-
----
-
-## 6. Missing Document Language
-
-**WCAG:** 3.1.1 (A) | **Prevalence:** 18% of pages | **Severity:** Moderate
-
-Without `lang`, screen readers may use wrong pronunciation rules for the entire page.
-
-**Before (fails):**
-```html
-<html>
-```
-
-**After (passes):**
 ```html
 <html lang="en">
-
-<!-- For inline language changes (3.1.2 — AA) -->
-<p>The French word <span lang="fr">bonjour</span> means hello.</p>
 ```
 
----
+Without it, a screen reader may read English with Spanish pronunciation. Check that it changes on translated pages.
 
-## 7. Missing Skip Navigation
+## 7. Things That Look Like Something Else
 
-**WCAG:** 2.4.1 (A) | **Severity:** High
+**1.3.1, 2.1.1, 4.1.2 (A)**
 
-Keyboard users must Tab through the entire navigation on every page without a skip link.
-
-**Before (fails):**
 ```html
-<body>
-  <nav><!-- 20+ navigation links --></nav>
-  <main><!-- content --></main>
-</body>
+<!-- Before -->
+<div class="title">Your cart</div>
+<div class="btn" onclick="pay()">Pay now</div>
 ```
 
-**After (passes):**
 ```html
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <nav><!-- navigation --></nav>
-  <main id="main-content"><!-- content --></main>
-</body>
+<!-- After -->
+<h2>Your cart</h2>
+<button type="button" onclick="pay()">Pay now</button>
 ```
+
+| It does this | Use |
+|---|---|
+| Goes to another page | `<a href>` |
+| Does something here | `<button>` |
+| Titles a section | `<h1>` to `<h6>`, chosen by structure and not by size |
+| Lists things | `<ul>` or `<ol>` |
+| Compares data | `<table>`, with `<th scope>` |
+| Marks an area | `<header>`, `<nav>`, `<main>`, `<footer>` |
+
+## 8. Focus You Can't See
+
+**2.4.7 (AA)**, and **2.4.11 (AA)** when something covers it
 
 ```css
-.skip-link {
-  position: absolute;
-  top: -40px;
-  left: 0;
-  padding: 8px 16px;
-  background: #000;
-  color: #fff;
-  z-index: 100;
-  transition: top 0.2s;
-}
+/* Before */
+*:focus { outline: none; }
 
-.skip-link:focus {
-  top: 0;
-}
+/* After */
+:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+
+/* Leave room for a header that stays on screen */
+html { scroll-padding-top: 6rem; }
 ```
 
----
+The outline needs 3:1 against what's around it, on every background you use. Also check cookie banners and chat buttons, which can cover the focused element at the bottom.
 
-## 8. No Visible Focus Indicator
+## 9. Dialogs
 
-**WCAG:** 2.4.7 (AA) | **Severity:** High
+**2.4.3, 4.1.2 (A)**
 
-Keyboard users lose track of where they are on the page.
+Use the native element. With `showModal()`, the browser blocks the page behind, closes with Escape, and puts focus back.
 
-**Before (fails):**
-```css
-/* Common CSS reset that kills accessibility */
-*:focus {
-  outline: none;
-}
-
-/* Or more targeted but still bad */
-button:focus,
-a:focus {
-  outline: none;
-}
-```
-
-**After (passes):**
-```css
-/* Custom focus style that's visible and attractive */
-:focus-visible {
-  outline: 2px solid #1a73e8;
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
-/* Remove focus ring for mouse clicks, keep for keyboard */
-:focus:not(:focus-visible) {
-  outline: none;
-}
-```
-
-**Focus indicator requirements (2.4.13 — AAA):**
-- At least 2px thick perimeter
-- At least 3:1 contrast between focused and unfocused states
-- Area: (width × 4) + (height × 4) minimum pixels of change
-
----
-
-## 9. Incorrect Heading Hierarchy
-
-**WCAG:** 1.3.1 (A) | **Severity:** Moderate
-
-Screen reader users navigate by headings. Skipped levels create confusion.
-
-**Before (fails):**
 ```html
-<h1>Product Page</h1>
-<h3>Features</h3>        <!-- Skipped h2 -->
-<h5>Pricing</h5>          <!-- Skipped h4 -->
-<h2>Reviews</h2>          <!-- Back to h2 — confusing -->
-```
+<!-- After -->
+<button type="button" id="edit">Edit address</button>
 
-**After (passes):**
-```html
-<h1>Product Page</h1>
-  <h2>Features</h2>
-    <h3>Core Features</h3>
-    <h3>Advanced Features</h3>
-  <h2>Pricing</h2>
-  <h2>Reviews</h2>
-```
+<dialog id="address" aria-labelledby="address-title">
+  <h2 id="address-title">Edit address</h2>
+  <form method="dialog">
+    <label for="street">Street</label>
+    <input id="street" name="street" autocomplete="street-address">
+    <button value="save">Save</button>
+    <button value="cancel" formnovalidate>Cancel</button>
+  </form>
+</dialog>
 
-**Rules:**
-- One `<h1>` per page
-- Never skip levels going down (h1 → h3)
-- Can skip levels going back up (h3 → h2 is fine)
-- Use headings for structure, not for styling (use CSS for visual size)
-
----
-
-## 10. Inaccessible Custom Components
-
-**WCAG:** 4.1.2 (A) | **Severity:** Critical
-
-Custom dropdowns, modals, tabs, and toggles that don't expose role, state, or keyboard support.
-
-**Before (fails) — Custom dropdown:**
-```html
-<div class="dropdown" onclick="toggle()">
-  <div class="selected">Choose an option</div>
-  <div class="options" style="display:none">
-    <div onclick="select('a')">Option A</div>
-    <div onclick="select('b')">Option B</div>
-  </div>
-</div>
-```
-
-**After (passes) — Use native HTML first:**
-```html
-<label for="options">Choose an option</label>
-<select id="options">
-  <option value="a">Option A</option>
-  <option value="b">Option B</option>
-</select>
-```
-
-**If custom is required — ARIA combobox pattern:**
-```html
-<label id="combo-label">Choose an option</label>
-<div role="combobox"
-     aria-expanded="false"
-     aria-haspopup="listbox"
-     aria-labelledby="combo-label"
-     tabindex="0">
-  <span>Choose an option</span>
-</div>
-<ul role="listbox" aria-labelledby="combo-label" hidden>
-  <li role="option" id="opt-a">Option A</li>
-  <li role="option" id="opt-b">Option B</li>
-</ul>
-```
-
----
-
-## 11. Inaccessible Modal Dialogs
-
-**WCAG:** 2.1.2, 2.4.3, 4.1.2 (A) | **Severity:** Critical
-
-Modals that don't trap focus, don't return focus, or aren't announced.
-
-**After (passes):**
-```html
-<div role="dialog"
-     aria-modal="true"
-     aria-labelledby="dialog-title"
-     tabindex="-1">
-  <h2 id="dialog-title">Confirm deletion</h2>
-  <p>Are you sure you want to delete this item?</p>
-  <button>Cancel</button>
-  <button>Delete</button>
-</div>
-```
-
-**Required behaviors:**
-1. Move focus to dialog (or first focusable element) on open
-2. Trap Tab cycling within the dialog
-3. Close on Escape
-4. Return focus to the trigger element on close
-5. Make content behind dialog inert (`aria-hidden="true"` on the rest of the page, or use `<dialog>` element)
-
----
-
-## 12. Missing Status Messages
-
-**WCAG:** 4.1.3 (AA) | **Severity:** High
-
-Success messages, error counts, search results — if focus doesn't move there, screen readers don't know about them.
-
-**Before (fails):**
-```html
-<!-- Visually appears but screen reader doesn't announce it -->
-<div class="toast success">Item saved successfully!</div>
-```
-
-**After (passes):**
-```html
-<!-- Polite announcement (doesn't interrupt) -->
-<div role="status" aria-live="polite">Item saved successfully!</div>
-
-<!-- Assertive announcement (interrupts — use for errors) -->
-<div role="alert" aria-live="assertive">
-  3 errors found. Please fix the highlighted fields.
-</div>
-
-<!-- Live region approach — add region first, then inject content -->
-<div aria-live="polite" id="search-status"></div>
 <script>
-  document.getElementById('search-status').textContent = '42 results found';
+  const dialog = document.getElementById('address');
+  document.getElementById('edit').addEventListener('click', () => dialog.showModal());
 </script>
 ```
 
----
+- Focus goes to the first control. If the dialog starts with a long text, put `tabindex="-1"` and `autofocus` on the title instead
+- If the button that opened it is gone, such as after deleting an item, move focus to something useful
+- `Tab` may leave the dialog for the browser's own buttons. That's expected. It shouldn't reach the page behind
+- `show()` and the `open` attribute don't block the page. Use `showModal()`
 
-## 13. Insufficient Touch Target Size
+## 10. Menus, Tabs and Dropdowns Made by Hand
 
-**WCAG:** 2.5.8 (AA, new in 2.2) | **Severity:** Moderate
+**2.1.1, 4.1.2 (A)**
 
-Small targets cause mis-taps, especially for users with motor impairments.
-
-**Before (fails):**
-```css
-/* 16×16px icon button */
-.icon-btn {
-  width: 16px;
-  height: 16px;
-  padding: 0;
-}
-```
-
-**After (passes):**
-```css
-/* Meets AA minimum of 24×24px */
-.icon-btn {
-  min-width: 24px;
-  min-height: 24px;
-  padding: 4px; /* visual icon can be smaller, tap target is larger */
-}
-
-/* Meets AAA target of 44×44px */
-.icon-btn-large {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 10px;
-}
-```
-
-**Exceptions:** Inline links in text, browser-default controls, targets where size is essential.
-
----
-
-## 14. Focus Hidden Behind Sticky Elements
-
-**WCAG:** 2.4.11 (AA, new in 2.2) | **Severity:** Moderate
-
-Sticky headers, footers, or cookie banners can obscure the focused element.
-
-**Fix approaches:**
-```css
-/* Ensure scroll-padding accounts for sticky header */
-html {
-  scroll-padding-top: 80px; /* height of sticky header */
-}
-
-/* Or use scroll-margin on focusable elements */
-:focus-visible {
-  scroll-margin-top: 80px;
-  scroll-margin-bottom: 60px; /* height of sticky footer */
-}
-```
-
-**Also check:** Cookie consent banners, floating action buttons, chat widgets, notification bars.
-
----
-
-## 15. Drag Without Alternative
-
-**WCAG:** 2.5.7 (AA, new in 2.2) | **Severity:** Moderate
-
-Drag-and-drop must have non-drag alternatives for users who can't perform dragging movements.
-
-**Before (fails):**
 ```html
-<!-- Only drag-and-drop to reorder -->
-<ul class="sortable">
-  <li draggable="true">Item 1</li>
-  <li draggable="true">Item 2</li>
-  <li draggable="true">Item 3</li>
-</ul>
+<!-- Before -->
+<div class="dropdown" onclick="toggle()">Choose a day</div>
 ```
 
-**After (passes):**
 ```html
-<!-- Drag-and-drop PLUS move buttons -->
-<ul class="sortable">
-  <li draggable="true">
-    Item 1
-    <button aria-label="Move Item 1 up" disabled>↑</button>
-    <button aria-label="Move Item 1 down">↓</button>
-  </li>
-  <li draggable="true">
-    Item 2
-    <button aria-label="Move Item 2 up">↑</button>
-    <button aria-label="Move Item 2 down">↓</button>
+<!-- After: a native select -->
+<label for="day">Delivery day</label>
+<select id="day" name="day">
+  <option>Monday</option>
+  <option>Tuesday</option>
+</select>
+
+<!-- After: something that opens and closes -->
+<button type="button" aria-expanded="false" aria-controls="details">Delivery details</button>
+<div id="details" hidden>We deliver between 9 am and noon.</div>
+
+<script>
+  const toggle = document.querySelector('[aria-controls="details"]');
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    document.getElementById('details').hidden = open;
+  });
+</script>
+```
+
+**Adding roles isn't enough.** `role="combobox"` promises arrow keys, Escape and an announced option. If you don't build all of it, the control is worse than before. For a list you can search, tabs or a date picker, use a tested library, or follow the [ARIA patterns](https://www.w3.org/WAI/ARIA/apg/patterns/) completely.
+
+**A site menu isn't `role="menu"`.** That role is for menus like those in a desktop app. Use a list of links inside `<nav>`.
+
+## 11. Errors Only in Red
+
+**1.4.1, 3.3.1 (A), 3.3.3 (AA)**
+
+```html
+<!-- After -->
+<div id="error-summary" tabindex="-1" aria-labelledby="error-title">
+  <h2 id="error-title">There's 1 problem</h2>
+  <ul><li><a href="#postcode">Enter a postcode, such as 94110</a></li></ul>
+</div>
+
+<label for="postcode">Postcode</label>
+<input id="postcode" name="postcode" autocomplete="postal-code"
+       aria-invalid="true" aria-describedby="postcode-error">
+<p id="postcode-error">Enter a postcode, such as 94110</p>
+```
+
+After people submit, move focus to the summary: `document.getElementById('error-summary').focus()`. In a short form, move it to the first field with an error. Keep everything they typed.
+
+## 12. Messages Nobody Hears
+
+**4.1.3 (AA)**
+
+```html
+<!-- After: the empty region is on the page from the start -->
+<div role="status" id="message"></div>
+
+<script>
+  function say(text) { document.getElementById('message').textContent = text; }
+</script>
+```
+
+- **Add the region first, then the text.** If both appear together, some screen readers say nothing
+- `role="status"` waits for a pause. `role="alert"` interrupts, so keep it for urgent problems
+- Don't announce everything. Say "42 results", not each result
+
+## 13. Small Targets
+
+**2.5.8 (AA)**
+
+```css
+/* Before: 16px, side by side */
+.icon-button { width: 16px; height: 16px; padding: 0; }
+
+/* After: the icon stays small, and the target grows */
+.icon-button { min-width: 44px; min-height: 44px; }
+.icon-button svg { width: 16px; height: 16px; }
+```
+
+AA asks for 24px, or enough space. 44px is AAA, and a better default for touch.
+
+## 14. Only Dragging
+
+**2.5.7 (AA)**, and **2.1.1 (A)** if the keyboard doesn't work either
+
+```html
+<!-- After: dragging still works, and so do the buttons -->
+<ul>
+  <li draggable="true">Milk
+    <button type="button" aria-label="Move milk up">↑</button>
+    <button type="button" aria-label="Move milk down">↓</button>
   </li>
 </ul>
+<div role="status" id="moved"></div>
 ```
+
+After a move, keep focus on the button, and say the new position: "Milk, 2 of 6". If the item can't go any further, don't disable the button that has focus.

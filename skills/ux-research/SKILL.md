@@ -1,270 +1,331 @@
 ---
 name: ux-research
-description: Plan, conduct, and analyze UX research using proven methodologies. Use when planning user research, writing interview scripts, creating test plans, recruiting participants, analyzing qualitative data, or synthesizing findings into actionable insights. Covers generative, evaluative, and continuous discovery research with specific frameworks, scoring rubrics, and templates.
+description: Plan user research, write the materials, and turn real data into findings a team can act on. Use when asked to choose a research method, write a research plan, interview guide, screener or usability test, write or review a survey, analyze interview transcripts, survey answers or test results, find out if people want something before it's built, score a SUS questionnaire, create personas from data, or review someone's research. Covers interviews, usability testing, card sorting, tree testing, diary studies, experience sampling, surveys, demand tests, thematic analysis, consent and privacy, and weekly customer interviews.
 ---
 
 # UX Research
 
-Plan, conduct, and analyze user research that produces actionable insights for product design. This skill provides frameworks, methods, and practical guidance for every stage of the research process — from defining the right question to presenting findings that drive decisions.
+Help teams learn from real people before they decide. This skill draws on:
 
-## When to Use This Skill
+- **Erika Hall** (Just Enough Research) for the overall process, from the question to the report
+- **Steve Krug** (Don't Make Me Think, Rocket Surgery Made Easy) for small, frequent usability tests
+- **Teresa Torres** (Continuous Discovery Habits) for story interviews and weekly research
+- **Indi Young** (Practical Empathy, Mental Models) for deep listening and mental models
+- **Steve Portigal** (Interviewing Users) for preparing and running interviews
+- **Caroline Jarrett** (Surveys That Work) for surveys
+- **Tomer Sharon** (Validating Product Ideas) for experience sampling and demand tests
+- **Donna Spencer** (Card Sorting) for card sorts
+- **LUMA Institute** (Innovating for People) for workshop activities
+- **Jakob Nielsen, John Brooke, Jeff Sauro and Jim Lewis** for sample sizes and scoring
 
-Use this skill when:
-- Planning a research study (choosing methods, defining scope, writing a plan)
-- Writing interview scripts or discussion guides
-- Creating usability test plans with tasks and success metrics
-- Recruiting participants and writing screener surveys
-- Analyzing qualitative data (affinity diagrams, thematic analysis)
-- Synthesizing research into personas, journey maps, or opportunity maps
-- Setting up continuous discovery practices (weekly interviews, OSTs)
-- Presenting findings and recommendations to stakeholders
+Each guide names its own sources.
 
-## Core Principle
+Research exists to make a decision better. If no answer could change what the team does, don't run the study.
 
-Research is a tool for reducing risk, not a deliverable. The goal is always to inform decisions — not to produce documents. Research is not asking people what they like, not a political tool, and not science. It's applied inquiry that helps you solve the right problem.
+---
 
-## Research Types
+## What an Agent Can and Can't Do
 
-Choose your research type based on what decisions are in play:
+You can't interview anyone or watch someone use a product. Real people have to be involved, and a person has to talk to them.
 
-### Generative / Exploratory
-**When:** Before you know what you're building. You need to define the problem.
-**Methods:** Interviews, field observation, contextual inquiry, diary studies, literature review
-**Output:** Problem definition, opportunity areas, personas, mental models
-
-### Descriptive
-**When:** You have a design problem and need to fully understand the context.
-**Methods:** Contextual inquiry, fly-on-the-wall observation, journey mapping, card sorting
-**Output:** Current-state maps, workflow diagrams, mental models
-
-### Evaluative
-**When:** You have potential solutions and need to test them.
-**Methods:** Usability testing, heuristic evaluation, A/B testing, click testing, tree testing
-**Output:** Severity-ranked issues, task completion rates, recommendations
-
-### Causal
-**When:** A solution is live and you need to understand actual usage patterns.
-**Methods:** Analytics review, A/B testing, funnel analysis, surveys
-**Output:** Conversion data, behavioral patterns, quantitative validation
-
-## The Research Process
-
-### 1. Define the Problem
-
-Start with a clear problem statement. Base it on a verb that indicates outcome:
-- **Good:** "Identify the barriers preventing users from completing onboarding"
-- **Good:** "Evaluate whether the new checkout flow reduces abandonment"
-- **Bad:** "Understand the user experience" (too vague)
-- **Bad:** "Explore the problem space" (no measurable outcome)
-
-Write 3-5 research questions. More than 10 means your scope is too broad.
-
-### 2. Select the Approach
-
-| You need to... | Use... | Time needed |
-|---|---|---|
-| Discover unmet needs | Generative interviews | 2-3 weeks |
-| Understand context and workflows | Contextual inquiry | 1-2 weeks |
-| Test a design concept | Usability testing | 3-5 days |
-| Validate with numbers | Survey + analytics | 1-2 weeks |
-| Quick expert review | Heuristic evaluation | 1-2 days |
-| Prioritize features | Card sorting, buy-a-feature | 1 week |
-| Understand navigation mental models | Tree testing, card sorting | 1 week |
-| Track ongoing patterns | Continuous discovery (weekly) | Ongoing |
-
-See `references/research-methods-catalog.md` for detailed method descriptions.
-
-### 3. Plan and Prepare
-
-Every study needs a written plan, even if it's brief. Use `templates/research-plan-template.md`.
-
-**Essential plan elements:**
-- Problem statement and research questions
-- Methodology and rationale
-- Participant criteria and recruiting approach
-- Number of participants (see benchmarks below)
-- Timeline and logistics
-- How data will be captured and stored
-- Who will participate from the team
-
-**Participant benchmarks:**
-- Usability testing: 3-5 per round (catch ~85% of issues with 5 users)
-- Generative interviews: 5-8 per persona segment
-- Card sorting: 15-20 for statistical patterns
-- Surveys: 100+ for quantitative significance
-- Continuous discovery: 1 per week minimum
-
-### 4. Recruit Participants
-
-Recruiting is the hardest part. Embrace it — good recruiting puts the quality in your research.
-
-**A good participant:**
-- Shares the goals and concerns of target users
-- Embodies key characteristics (age, role, tech familiarity)
-- Can articulate their thoughts clearly
-- Is familiar with relevant technology at the same level as target users
-
-**Write a screener survey** (see `templates/screener-template.md`):
-- Define specific behaviors you're looking for
-- Determine required tool knowledge and access level
-- Set topic knowledge requirements
-- Don't make it obvious who you're looking for (people will game it)
-
-**Recruiting tips:**
-- The importance of recruiting perfectly representative users is overrated
-- Testing early and often matters more than perfect representation
-- Don't be embarrassed to ask friends and neighbors for initial rounds
-- Offer reasonable incentives ($50-100/hour)
-- Keep the invitation simple
-- Don't discuss the product beforehand
-
-### 5. Collect Data
-
-**Data management:**
-- Use consistent naming: `Study-ParticipantName-YYYY-MM-DD`
-- Get files onto a shared drive immediately
-- Use familiar tools — technical difficulties kill research sessions
-- Keep a research kit ready to go at a moment's notice
-
-**Core collection methods:**
-
-**Interviewing** — The most effective way to see the world as users do. See `references/interviewing-guide.md` for the full technique guide.
-
-Quick checklist:
-- Prepare an interview guide with goals, demographics, icebreakers, and focus questions
-- Ask open-ended questions; follow up with "Tell me more about that"
-- Listen more than you speak — get comfortable with silence
-- Note exact phrases and vocabulary participants use
-- Pay attention after you stop recording — revelations often come then
-
-**Usability Testing** — Observe representative users attempting tasks with your design. See `references/usability-testing-guide.md` for the complete process.
-
-Quick checklist:
-- Create tasks based on scenarios and personas
-- The designer should NOT be the facilitator
-- Have a separate observer taking notes
-- Test early, test often — never right before lunch
-- 3 users per round, debrief over lunch the same day
-
-**Contextual Inquiry** — Interview and observe in the participant's actual environment.
-
-Quick checklist:
-- Plan for travel time
-- Get situated without interrupting routines
-- Ask people to do activities, not give you a tour
-- Observe everything: environment, workarounds, tools, interruptions
-- Use more than one researcher for multiple perspectives
-
-### 6. Analyze Data
-
-Analysis is where patterns become insights. Get everyone involved — include people who will benefit from participating.
-
-**Qualitative analysis process:**
-1. Review all notes and recordings closely
-2. Extract observations: behaviors, emotions, actions, verbatim quotes
-3. Write each observation on a sticky note (coded to the source participant)
-4. Group notes into themes on a whiteboard
-5. Watch patterns emerge; rearrange as you assess
-6. Name each cluster with an insight statement
-7. Derive actionable recommendations from insights
-
-**Analysis session structure:**
-- Summarize research goals and process (what did we want to find out?)
-- Describe participants and circumstances
-- Describe data gathering methods
-- Pull out quotes and observations as a group
-- Group into themes (e.g., "participants rely on pen and paper to aid memory")
-- Summarize findings: patterns → insights → implications for design
-- Document in a shareable format
-
-See `references/analysis-synthesis.md` for detailed techniques including affinity diagrams, opportunity mapping, and persona creation.
-
-### 7. Report Results
-
-A quick sketch of a persona or a photo of sticky notes on a whiteboard is far superior to a lengthy written report that goes ignored.
-
-**Always include:**
-- Research goals and questions
-- Methods and participant summary
-- Key findings (patterns and insights)
-- Severity-ranked recommendations
-- Suggested next steps
-
-**Findings severity scale:**
-
-| Severity | Definition | Action |
-|---|---|---|
-| **Critical** | Prevents users from completing the task entirely | Must fix before release |
-| **High** | Causes significant difficulty; users may abandon | Fix in current cycle |
-| **Moderate** | Causes some difficulty but users can work around it | Plan for next cycle |
-| **Low** | Minor friction; cosmetic or preference-based | Add to backlog |
-
-**Findings frequency scale:**
-
-| Frequency | Definition |
+| You can | You can't |
 |---|---|
-| **High** | 30%+ of participants experienced the problem |
-| **Moderate** | 11-29% of participants experienced the problem |
-| **Low** | 10% or fewer participants experienced the problem |
+| Help choose the question and the method | Know what users think without data |
+| Write plans, screeners, guides, tasks and surveys | Stand in for participants |
+| Analyze transcripts, notes and survey answers | Hear tone or see hesitation in a plain transcript |
+| Check a guide for leading questions | Decide that a finding is true for everyone |
+| Draft the report | Replace the team seeing sessions for themselves |
 
-**Issue triage (3 tiers):**
-- **Tier 1:** High severity + high frequency → immediate action, high risk to product success
-- **Tier 2:** Moderate severity with low frequency, or low severity with moderate frequency
-- **Tier 3:** Low severity + low frequency → low risk, add to backlog
+## Rules for Evidence
 
-Use `templates/findings-report-template.md` for the report structure.
+These matter more than any method here.
 
-## Continuous Discovery
+1. **Never invent participants, quotes, counts or findings.** That includes "typical" quotes and example data that could be mistaken for real data
+2. **Don't play the user and call it research.** AI-generated users can help you prepare questions, but what they say is a guess. Never mix it with real findings
+3. **Trace every finding to people.** Give participant IDs: "P1, P4 and P6". If you can't, take it out
+4. **Quote exactly.** Copy quotes from the source, then search for each one to check it. Mark cuts with [...]
+5. **Count people, not mentions.** One person who says something five times is one person
+6. **Look for the opposite.** For each finding, search for participants who don't fit and report them
+7. **Keep three things apart:** what happened, what you think it means, and what to do about it
 
-For teams practicing continuous discovery (recommended), research is not a phase — it's a weekly habit.
+**No data?** Say so, and still help. Offer a plan for getting some, and list what the team believes as assumptions to check. Don't present them as findings.
 
-**The continuous discovery cadence:**
-- Weekly touchpoints with customers by the team building the product
-- Small research activities in pursuit of a desired outcome
-- Infuse daily product decisions with continuous customer input
+---
 
-**The product trio** (product manager + designer + engineer) should:
-- Conduct story-based interviews weekly (not opinion-based — ask about actual past behavior)
-- Maintain an Opportunity Solution Tree mapping outcomes → opportunities → solutions → assumption tests
-- Generate 15-20 solution ideas per opportunity (volume drives quality)
-- Test 10-20 assumptions per week through small, rapid experiments
-- Define success criteria before running tests
+## Start With the Decision
 
-See `references/continuous-discovery.md` for the full framework.
+Ask what the team will decide with the results. That usually settles the method.
 
-## Common Mistakes to Avoid
+| The team is asking | Use | People | Usual time |
+|---|---|---|---|
+| "What do people need?" | Interviews | 5–8 per group | 2–3 weeks |
+| "How do they really work?" | Contextual inquiry | 4–8 | 2–3 weeks |
+| "Which needs come up most in daily life?" | Experience sampling | 25 or more | 2–3 weeks |
+| "How does this change over time?" | Diary study | 8–15 | 2–5 weeks |
+| "Will people want this?" | Demand test | 5 customers, or enough visitors | 1–4 weeks |
+| "Can people use this?" | Usability test | 5 per round | 1 week |
+| "How would people group this?" | Card sort | 15 or more per group | 1–2 weeks |
+| "Can people find things?" | Tree test | About 50 | 1 week |
+| "How many people have this problem?" | Survey or analytics | 100 or more | 1–2 weeks |
+| "Which version works better?" | A/B test | Calculate it first | 2 weeks or more |
+| "Are there obvious problems?" | Expert review | None | 1 day |
 
-- **Leading questions:** "Don't you think this is easier?" → "How would you describe this experience?"
-- **Confirmation bias:** Seeking evidence that supports your hypothesis instead of genuinely testing it
-- **Testing too late:** Testing right before launch when there's no time to act on findings
-- **Asking opinions instead of observing behavior:** People don't accurately predict their own behavior
-- **Over-documenting, under-acting:** A 50-page report nobody reads vs. a whiteboard photo that drives change
-- **Skipping the screener:** Recruiting anyone available instead of representative participants
-- **The facilitator is the designer:** The person who built it can't objectively watch it fail
-- **Solving during analysis:** Resist the urge to jump to solutions before the patterns are clear
-- **Adding features based on user requests:** "I'd like it if it could do X" — probe deeper; they often already have a source for X
+These are starting points, not guarantees. Groups that behave differently need their own participants. An expert review isn't research with users: use the `design-critique` skill for it if it's installed.
 
-## Quick Reference
+**Two questions sort out most confusion:**
+- **Do you need to know why, or how many?** Interviews and tests explain why. Surveys and analytics count
+- **Do you need what people say, or what they do?** When the two disagree, trust what they do
 
-**Problem statement formula:** `[Verb: identify/evaluate/determine] + [what] + [for whom] + [context]`
-**Interview question format:** Open-ended, behavior-focused, past-tense ("Tell me about the last time you...")
-**Usability task format:** Scenario-based, goal-oriented ("You want to [goal]. Show me how you'd do that.")
-**Screener format:** Behavioral questions that filter without revealing criteria
-**Analysis output:** Pattern → Insight → Recommendation → Severity
+More in `references/research-methods-catalog.md`. Worked choices in `examples/method-selection-scenarios.md`.
 
-## Resources
+---
 
-This skill includes:
-- **references/research-methods-catalog.md**: Detailed guide to 20+ research methods organized by type
-- **references/interviewing-guide.md**: Complete interviewing technique from preparation to debrief
-- **references/usability-testing-guide.md**: Full testing process with scoring rubrics, triage, SUS (full 10-question scale with scoring formula, grade/percentile interpretation, subscales), and alternative questionnaires (UMUX-Lite, SEQ, NASA-TLX)
-- **references/analysis-synthesis.md**: Affinity diagrams, thematic analysis, persona creation, opportunity mapping
-- **references/continuous-discovery.md**: Weekly cadence, Opportunity Solution Trees, assumption testing
-- **references/workshop-methods.md**: Team facilitation techniques — problem framing (HMW, Problem Tree, Abstraction Laddering, Rose/Thorn/Bud), ideation (Thumbnail Sketching, Creative Matrix, Round Robin, Alternative Worlds), prioritization (Importance/Difficulty Matrix, Bull's-Eye, Dot Voting, What's on Your Radar), and modeling (Storyboarding, Concept Poster, Cover Story Mock-Up). Includes half-day workshop template and facilitation anti-patterns.
-- **templates/research-plan-template.md**: Fillable research plan
-- **templates/interview-guide-template.md**: Interview script template
-- **templates/usability-test-plan-template.md**: Test plan with tasks and metrics
-- **templates/screener-template.md**: Participant screener survey
-- **templates/findings-report-template.md**: Research findings report
-- **examples/method-selection-scenarios.md**: "Given X situation, use Y method" decision guide
-- **examples/interview-to-insights.md**: Walkthrough from raw interview data to actionable insights
+## The Process
+
+1. **Frame.** Name the decision, who makes it and when
+2. **Check what's known.** Support tickets, analytics, sales notes and past studies may already answer it
+3. **Plan.** Questions, method, participants, consent and dates on one page
+4. **Recruit.** Find people who've done the thing recently
+5. **Collect.** Run a pilot first, then the sessions
+6. **Analyze.** From notes to patterns to findings
+7. **Share.** Lead with what to do, and bring the evidence
+
+Ask the team only what you can't find out and what would change the plan. Usually that's the decision, the deadline, and how they can reach users.
+
+---
+
+## 1. Frame the Question
+
+Write one goal and three to five research questions. If you have more than that, split the study.
+
+**Before:** "Understand the onboarding experience."
+**After:** "Find out what stops new users from finishing onboarding, so we can choose what to fix in March."
+
+**Research questions aren't interview questions.** "Why do people abandon setup?" is what you want to learn. "Tell me about the day you signed up" is what you ask.
+
+Use `templates/research-plan-template.md`. For a small study, one page is enough.
+
+---
+
+## 2. Recruit the Right People
+
+**Choose people by what they've done,** not by age or job title. "Set up a new tool for a team in the last three months" beats "managers, 30 to 45".
+
+- **Include people who left.** If you ask why people quit, talk to people who quit. Current users can't tell you
+- **Include disabled people** in every study, not only accessibility ones. Ask what they need for the session, and let them use their own devices and assistive technology. Allow up to a month to recruit. Simulating a disability doesn't replace this
+- **Friends and coworkers** are fine for a pilot. Don't use them for findings
+- **Hide what you're looking for** in the screener, or people will guess the right answer
+- **Pay people for their time,** and don't make it depend on what they say
+
+**How many?** Five people in a usability test find about 85% of the problems *on average*, and only for problems that around a third of users have. A problem that affects 1 in 10 people has about a 41% chance of showing up. So run several small rounds, fixing things between them.
+
+Use `templates/screener-template.md`.
+
+---
+
+## 3. Consent and Privacy
+
+Do this before the first session, not after.
+
+- [ ] People know who you are, what you'll record, who will see it, and when it'll be deleted
+- [ ] They agreed before recording started, and can stop at any time and still get paid
+- [ ] Recordings and notes use an ID like `P3`. The list that links IDs to names is stored somewhere else
+- [ ] Reports leave out names, employers and details that identify someone
+- [ ] There's a deletion date, and someone who owns it
+
+**Before giving transcripts to an AI tool,** remove names, contact details, employers and anything sensitive. Check that the consent form and the company's rules allow it. If you receive a transcript with personal details, use IDs in your answer and point it out.
+
+Children, patients, and people in a crisis or in a dependent position need specialist review. Say so, and don't write the study alone.
+
+---
+
+## 4. Run Interviews
+
+**Ask for stories about the past.** People are bad at predicting what they'll do, and polite about ideas.
+
+| Instead of | Ask |
+|---|---|
+| "Would you use this?" | "Tell me about the last time you did this" |
+| "Do you usually check reports?" | "When did you last open a report? What happened?" |
+| "Was that frustrating?" | "What was that like?" |
+| "Do you want more filters?" | "How did you find what you needed?" |
+
+- **Before the first one,** ask each person on the team to write what they expect to hear. Check the list at the end
+- Start with one broad story, then follow it: "What happened next?"
+- Wait a few seconds after an answer. People often add the important part
+- Follow the story, not the order of your questions
+- Ask them to show you or teach you. Memory leaves out steps
+- Keep listening after your last question. The important part often comes then
+- When someone asks for a feature, find out what happened that made them want it
+
+More in `references/interviewing-guide.md`. Use `templates/interview-guide-template.md`.
+
+---
+
+## 5. Run Usability Tests
+
+**Give a goal, not instructions,** and avoid the words on the screen.
+
+**Before:** "Go to Account Settings and change your email."
+**After:** "You have a new email address. Make sure you'll get your receipts there."
+
+- Four to six tasks in an hour, with the most important ones early
+- Ask people to think aloud, except when you're timing them
+- Don't help, explain or defend. If they ask, answer "What would you expect?"
+- Have someone who didn't design it run the session, or be strict about not helping
+- Write down what people **did** before what they said
+- Fix the worst problems, then test again with new people
+
+More in `references/usability-testing-guide.md`, including SUS scoring. Use `templates/usability-test-plan-template.md`.
+
+---
+
+## 6. Write a Survey
+
+Start with one sentence: "We need to ask **[question]**, so we can decide **[decision]**." If no number would change the decision, don't send it.
+
+**Before:** "Would you use scheduled reports?"
+**After:** "In the last month, did you send the same report more than once?"
+
+1. Interview a few people first, so your options are real answers
+2. Ask three to five people to answer it while thinking aloud
+3. Send it to a tenth of the list, fix it, then send the rest
+4. Include one question that shows whether the people who answered are like the whole group
+5. Report how many were invited, how many answered, and who's missing
+
+More in `references/surveys-guide.md`. Use `templates/survey-template.md`.
+
+---
+
+## 7. Analyze
+
+1. **Read everything once** before labeling anything
+2. **Pull out observations.** One per note, each with a participant ID
+3. **Group them from the bottom up.** Don't start with categories
+4. **Name each group with a sentence.** "People don't trust the numbers, so they check them in a spreadsheet", not "Reporting"
+5. **Look for people who don't fit** each group
+6. **Write the finding,** then what it means, then what to do
+
+**With long transcripts:** go through one participant at a time, and save the observations before opening the next. At the end, go back to the source and check every quote and count. Ask a person who was in the sessions to review the groups.
+
+**Personas** come from patterns in behavior, and only from data. If there's no research, call it an assumption and date it.
+
+More in `references/analysis-synthesis.md`. Full walkthrough in `examples/interview-to-insights.md`.
+
+---
+
+## 8. Rate and Prioritize
+
+For usability problems, use this severity scale. It's the same one as `design-critique`.
+
+| Score | Name | Meaning |
+|---|---|---|
+| **4** | Catastrophe | People can't complete the task, or lose data or money |
+| **3** | Major | People struggle, make mistakes or give up |
+| **2** | Minor | People are slowed down but manage |
+| **1** | Cosmetic | Noticed, with no effect on the task |
+| **0** | Not a problem | Reviewed and dismissed |
+
+**Give counts, not percentages:** "3 of 5 people". In a test with five people, one person is 20%, but the real share could be anywhere from about 2% to 64%.
+
+| Priority | What goes here |
+|---|---|
+| **Now** | Any 4, even if one person had it. Any 3 that two or more people had |
+| **Next** | A 3 that one person had. Any 2 that two or more people had |
+| **Later** | A 2 that one person had. Any 1 |
+
+Then adjust for what the test can't show, such as how often people do the task or how cheap the fix is. Say when you've done that.
+
+**This scale is for usability problems.** For interview findings, say how many people it came from, what it led them to do, and how sure you are.
+
+---
+
+## 9. Share the Findings
+
+Put the answer first. Few people read the method section, but everyone should be able to check it.
+
+1. **Answer:** what you learned about the decision, in two or three sentences
+2. **Findings:** three to five, each with evidence, meaning and a recommendation
+3. **What doesn't fit:** people or data that point the other way
+4. **What we can't say:** who wasn't included, and what the method can't show
+5. **Next step:** what to do, and who does it
+6. **Method:** who, how many, when and how
+
+**Before:** "Users found navigation confusing."
+**After:** "4 of 5 people looked for invoices under Account. They're under Documents, and 2 people gave up. Move them to Account, or link to them from there."
+
+Short video clips persuade people better than slides. Check that the consent covers sharing them.
+
+Use `templates/findings-report-template.md`.
+
+---
+
+## Weekly Research
+
+Talking to one customer every week beats a big study twice a year. Torres recommends that the product manager, designer and engineer do it together.
+
+- **Make recruiting automatic.** Ask people inside the product if they'd talk to you, and let them book a time
+- **Ask for one story** each week, and write a one-page summary the same day
+- **Look for patterns every three to five interviews,** and update your map of customer needs
+
+More in `references/continuous-discovery.md`. To choose which need to work on and test ideas, use the `ux-strategy` skill if it's installed.
+
+---
+
+## Reviewing Someone's Research
+
+Check in this order, and stop at the first serious problem:
+
+1. Could the results change a decision?
+2. Were these the right people, including people who left or never started?
+3. Could the questions have led people to the answer?
+4. Does each finding trace back to participants?
+5. Do the claims go further than the method allows, such as percentages from six interviews?
+6. Did they report what doesn't fit?
+
+---
+
+## Common Mistakes
+
+| Mistake | Instead |
+|---|---|
+| Choosing the method first | Start with the decision |
+| Asking what people want | Ask what they did last time |
+| Asking only happy, current users | Include people who left or struggled |
+| Testing just before launch | Test while there's time to change things |
+| Turning five people into percentages | Give counts |
+| Using a survey to find out why | Interview first, then use a survey to count |
+| Sending a survey nobody has tried | Test it with three people, then run a pilot |
+| Moving the target after seeing the result | Write down the number first |
+| Stopping an A/B test when it looks good | Set the sample size first, and wait for it |
+| Building what one person asked for | Find the problem behind the request |
+
+---
+
+## Files
+
+**References**
+- `references/research-methods-catalog.md`: 15 methods with when to use them, how many people, steps and limits, including card sorting in detail
+- `references/interviewing-guide.md`: preparing, asking, showing, listening, deep listening, and one-page summaries
+- `references/surveys-guide.md`: finding the main question, writing, testing, sending and reporting a survey
+- `references/usability-testing-guide.md`: tasks, running sessions, analysis, SUS and other questionnaires
+- `references/analysis-synthesis.md`: affinity mapping, thematic analysis, personas, segments and mental models
+- `references/continuous-discovery.md`: setting up and keeping a weekly habit
+- `references/workshop-methods.md`: short team sessions for making sense of findings
+
+**Templates**
+- `templates/research-plan-template.md`
+- `templates/screener-template.md`
+- `templates/interview-guide-template.md`
+- `templates/survey-template.md`
+- `templates/usability-test-plan-template.md`
+- `templates/findings-report-template.md`
+- `templates/persona-template.md`
+
+**Examples**
+- `examples/method-selection-scenarios.md`: eight situations, with the method for each and why
+- `examples/interview-to-insights.md`: from eight interviews to findings, with every count traceable
+
+## Related Skills
+
+If they're installed, use `ux-strategy` to choose what to work on, `journey-mapping` to map an experience, `design-critique` for an expert review, and `accessibility-audit` to check a page against WCAG.

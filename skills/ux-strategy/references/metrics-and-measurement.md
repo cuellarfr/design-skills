@@ -38,7 +38,7 @@ For each HEART category you choose:
 | **Happiness** | Users find the product easy to use | Post-task satisfaction responses | Average satisfaction score (1-7) after core workflow |
 | **Engagement** | Users integrate product into daily work | Regular return to core features | Average sessions per user per week |
 | **Adoption** | New users discover and try key features | Feature first-use events | % of new users who use [core feature] within 7 days |
-| **Retention** | Users continue finding value over time | Sustained active usage | 30-day retention rate (monthly active / total registered) |
+| **Retention** | Users continue finding value over time | Sustained active usage | 30-day retention: of the people who signed up in a given week, the % still active 30 days later |
 | **Task success** | Users complete core workflow efficiently | Workflow completion without errors | Completion rate of [core workflow], median time-on-task |
 
 ---
@@ -144,8 +144,8 @@ Each input metric connects to a specific product lever the team can pull. This c
 When a solution ships, close the loop:
 
 1. **Instrument the product** for the metrics defined during strategy
-2. **Measure people, not actions**: "500 users completed onboarding" > "1,200 onboarding actions occurred"
-3. **Measure impact on the desired outcome**, not just feature usage: Did the feature actually move the needle?
+2. **Count people, not clicks**: "500 users completed onboarding" tells you more than "1,200 onboarding actions", because one person can click many times
+3. **Check that the outcome changed**, not only that people used the feature. A popular feature can leave the outcome where it was
 4. **Feed learnings back into discovery**: Partial success reveals new opportunities. Failure points back to the opportunity map
 
 ### Anti-patterns
@@ -177,17 +177,11 @@ Before shipping a feature, ensure these are in place:
 
 ## Benchmarks
 
-Use these as starting points — actual targets depend on product, market, and maturity:
+**Compare with your own baseline first.** Conversion, retention and onboarding numbers depend on price, audience and how each company counts them, so an average from other products says little about yours. If someone asks for an industry figure, look up a current one for the same type of product, and give the source, date and definition.
 
-| Metric | Good | Great | Source/Notes |
-|--------|------|-------|-------------|
-| Day-1 retention (mobile app) | 25% | 40%+ | Industry average varies by category |
-| Day-30 retention (SaaS) | 20% | 35%+ | Enterprise tends higher than SMB |
-| Onboarding completion | 40% | 65%+ | Depends on onboarding length |
-| Trial-to-paid conversion | 3-5% | 10%+ | Freemium model benchmarks |
-| NPS (SaaS) | 30 | 50+ | Above 0 is "good," above 50 is "excellent" |
-| Task completion rate | 78% | 90%+ | Nielsen Norman Group usability benchmarks |
-| SUS score | 68 (above average) | 80+ (excellent) | Scale: 0-100, average ~68 |
-| Time-on-task | — | — | Baseline-relative. 20% improvement is meaningful |
+Two usability averages hold up well as reference points, both from MeasuringU:
 
-These benchmarks are reference points, not goals. Your goals should come from your outcome and baseline measurements.
+| Metric | Average | Read it as |
+|---|---|---|
+| [Task completion rate](https://measuringu.com/?p=62) | 78% | The middle, not a goal. Tasks where failing costs money or health need much more |
+| SUS score | 68 out of 100 | The middle. It isn't a percentage |

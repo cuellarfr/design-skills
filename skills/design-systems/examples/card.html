@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card, from the Greenstall design system</title>
+<!-- A working example for component-spec-walkthrough.md. Greenstall is made up.
+     The values come from examples/tokens, built with Style Dictionary.
+     Only the semantic tokens that the card uses are here. -->
+<style>
+:root {
+  --color-background-page: #f6f7f4;
+  --color-background-card: #ffffff;
+  --color-text-default: #171a15;
+  --color-text-muted: #5a6253;
+  --color-action-default: #1f6b3a;
+  --color-border-divider: #d9ddd3;
+  --color-border-control: #7c8574;
+  --color-border-focus: #1f6b3a;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-card: 8px;
+  --radius-control: 4px;
+  --font-size-small: 0.875rem;
+  --font-size-body: 1rem;
+  --font-size-title: 1.25rem;
+  --font-family-body: system-ui, sans-serif;
+  --duration-quick: 0.15s;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background-page: #171a15;
+  --color-background-card: #2a2f26;
+  --color-text-default: #f6f7f4;
+  --color-text-muted: #a3ab9b;
+  --color-action-default: #6dbb86;
+  --color-border-divider: #5a6253;
+  --color-border-control: #a3ab9b;
+  --color-border-focus: #8fcfa3;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  padding: var(--space-6) var(--space-4);
+  background: var(--color-background-page);
+  color: var(--color-text-default);
+  font: var(--font-size-body)/1.5 var(--font-family-body);
+}
+.button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* The list decides the layout. The card fills the space it gets. */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-4);
+  max-width: 960px;
+  margin-top: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative; /* the link covers this box */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-4);
+  background: var(--color-background-card);
+  border: 1px solid var(--color-border-divider);
+  border-radius: var(--radius-card);
+  transition: border-color var(--duration-quick);
+}
+.card__image {
+  order: -1; /* shown first, read after the title */
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-control);
+  background: var(--color-background-page);
+}
+.card__title {
+  font-size: var(--font-size-title);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.card__link { color: inherit; text-decoration: none; }
+.card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card__meta { color: var(--color-text-muted); font-size: var(--font-size-small); }
+.card__action { margin-top: auto; align-self: start; z-index: 1; /* above the link */ }
+
+.card:hover { border-color: var(--color-action-default); }
+.card:hover .card__link { text-decoration: underline; }
+
+/* The outline goes around the whole card, because the whole card is the link */
+.card__link:focus-visible { outline: none; }
+.card:has(.card__link:focus-visible) {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Card</h1>
+  <button class="button" type="button" id="theme" aria-pressed="false">Dark theme</button>
+
+  <h2>This week</h2>
+  <ul class="card-list" id="cards">
+    <!-- Default -->
+    <li>
+      <article class="card">
+        <h3 class="card__title"><a class="card__link" href="#tomatoes">Tomatoes</a></h3>
+        <img class="card__image" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23d9ddd3'/%3E%3Ccircle cx='1.5' cy='1' r='.6' fill='%23a32a1c'/%3E%3C/svg%3E">
+        <p class="card__meta">Hill Farm · 1 kg</p>
+        <button class="button card__action" type="button" aria-pressed="false" aria-label="Save Tomatoes">Save</button>
+      </article>
+    </li>
+    <!-- The longest content -->
+    <li>
+      <article class="card">
+        <h3 class="card__title"><a class="card__link" href="#box">Mixed box of seasonal vegetables for a family of four, with recipes</a></h3>
+        <img class="card__image" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%238fcfa3'/%3E%3C/svg%3E">
+        <p class="card__meta">The Cooperative of Growers of the Upper Valley · About 8 kg</p>
+        <button class="button card__action" type="button" aria-pressed="false" aria-label="Save Mixed box of seasonal vegetables for a family of four, with recipes">Save</button>
+      </article>
+    </li>
+    <!-- No image, and sold out: words, not only a paler color. You can still open it -->
+    <li>
+      <article class="card">
+        <h3 class="card__title"><a class="card__link" href="#honey">Honey</a></h3>
+        <p class="card__meta"><strong>Sold out</strong> · Back in May</p>
+        <p class="card__meta">Moor Bees · 500 g</p>
+        <button class="button card__action" type="button" aria-pressed="false" aria-label="Save Honey">Save</button>
+      </article>
+    </li>
+  </ul>
+</main>
+<script>
+document.getElementById('cards').addEventListener('click', (event) => {
+  const button = event.target.closest('.card__action');
+  if (!button) return;
+  const saved = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', saved);
+  button.textContent = saved ? '✓ Save' : 'Save'; // the name stays the same, aria-pressed says the rest
+});
+document.getElementById('theme').addEventListener('click', ({ currentTarget }) => {
+  const dark = currentTarget.getAttribute('aria-pressed') !== 'true';
+  currentTarget.setAttribute('aria-pressed', dark);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+});
+</script>
+</body>
+</html>

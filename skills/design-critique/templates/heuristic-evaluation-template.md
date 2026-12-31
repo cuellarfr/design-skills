@@ -13,6 +13,8 @@
 
 ## Findings by Heuristic
 
+Leave a heuristic empty when nothing is wrong. Use the 0–4 severity scale in SKILL.md.
+
 ### H1: Visibility of System Status
 
 | # | Issue | Location | Severity (0-4) | Recommendation |
@@ -110,9 +112,9 @@
 |---|---|---|
 | 4 — Catastrophe | _ | _% |
 | 3 — Major | _ | _% |
-| 2 — Moderate | _ | _% |
-| 1 — Minor | _ | _% |
-| 0 — Cosmetic | _ | _% |
+| 2 — Minor | _ | _% |
+| 1 — Cosmetic | _ | _% |
+| 0 — Not a problem | _ | _% |
 
 ### Top 5 Issues (Highest Severity)
 

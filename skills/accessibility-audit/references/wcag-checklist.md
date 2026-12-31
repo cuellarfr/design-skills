@@ -1,313 +1,146 @@
-# WCAG 2.2 Checklist — Organized by Audit Task
+# WCAG 2.2 Checklist
 
-This checklist reorganizes WCAG 2.2 success criteria by what you're actually checking during an audit, rather than by WCAG principle number. Each section groups related criteria that you'd test together.
+All 55 criteria for level AA, grouped by what you're testing. The wording is a summary. Before you report a failure, read the criterion and its exceptions at [w3.org](https://www.w3.org/TR/WCAG22/).
 
----
+**New** marks the criteria added in 2.2. **How** says where to start: **S** scan, **K** keyboard, **T** accessibility tree, **L** look, **P** a person has to judge.
 
-## 1. Text Alternatives and Media
+## Text and Color
 
-Check all non-text content for appropriate alternatives.
+| Criterion | Level | Check | How |
+|---|---|---|---|
+| 1.4.3 Contrast (Minimum) | AA | Text has 4.5:1, or 3:1 if it's at least 24px, or 18.66px bold. Placeholders count. Disabled controls and logos don't | S L |
+| 1.4.11 Non-text Contrast | AA | What people need to recognize a control, its state or a graphic has 3:1 | L |
+| 1.4.1 Use of Color | A | Color isn't the only way to tell things apart: errors, links in text, charts, selected items | L |
+| 1.4.4 Resize Text | AA | Text can grow to 200% and everything still works | L |
+| 1.4.10 Reflow | AA | At 320px wide, nothing scrolls in two directions, except maps, tables, diagrams and similar | L |
+| 1.4.12 Text Spacing | AA | Nothing is lost with line height 1.5, paragraphs 2, letters 0.12 and words 0.16 times the font size | L |
+| 1.4.5 Images of Text | AA | Text is real text, except logos | L |
 
-### Images (1.1.1 — A)
+## Images, Sound and Video
 
-- [ ] Functional images (convey information) have descriptive `alt` text
-- [ ] Decorative images have `alt=""` or are implemented as CSS backgrounds
-- [ ] Linked images have `alt` text describing the destination
-- [ ] Image buttons have `alt` text describing the action
-- [ ] Complex images (charts, infographics) have extended descriptions in context or on a linked page
-- [ ] Image map hotspots have appropriate `alt` text
-- [ ] Images of text are not used when real text could achieve the same presentation (1.4.5 — AA)
+| Criterion | Level | Check | How |
+|---|---|---|---|
+| 1.1.1 Non-text Content | A | Images say what they mean in their context. Decorative ones have `alt=""` | S P |
+| 1.2.1 Audio-only and Video-only | A | Recorded audio has a transcript. Silent video has a transcript or an audio track | P |
+| 1.2.2 Captions (Prerecorded) | A | Recorded video with sound has accurate captions. Check automatic ones | P |
+| 1.2.3 Audio Description or Media Alternative | A | Important things that are only seen are described, or written in a full alternative | P |
+| 1.2.4 Captions (Live) | AA | Live video with sound has captions | P |
+| 1.2.5 Audio Description | AA | Important things that are only seen are described in the audio | P |
+| 1.4.2 Audio Control | A | Sound that starts alone and lasts over 3 seconds can be stopped, or its volume changed | L |
 
-### Audio and Video
+## Structure
 
-| Criterion | Level | Requirement |
-|---|---|---|
-| 1.2.1 | A | Audio-only: descriptive transcript. Video-only: transcript or audio description |
-| 1.2.2 | A | Prerecorded video with audio: synchronized captions |
-| 1.2.3 | A | Prerecorded video: transcript or audio description |
-| 1.2.4 | AA | Live audio: synchronized captions |
-| 1.2.5 | AA | Prerecorded video: audio descriptions |
-| 1.2.6 | AAA | Prerecorded video: sign language interpretation |
-| 1.2.7 | AAA | Extended audio descriptions when pauses insufficient |
-| 1.2.8 | AAA | Prerecorded video: full descriptive transcript |
-| 1.2.9 | AAA | Live audio: text transcript (e.g., script) |
+| Criterion | Level | Check | How |
+|---|---|---|---|
+| 1.3.1 Info and Relationships | A | What looks like a heading, list, table, group or label is one in the code | S T |
+| 1.3.2 Meaningful Sequence | A | The order in the code makes sense | T |
+| 1.3.3 Sensory Characteristics | A | Instructions don't depend only on shape, color, size, place or sound: "the round button on the right" | P |
+| 1.3.4 Orientation | AA | It works in portrait and landscape, unless one is essential | L |
+| 2.4.1 Bypass Blocks | A | People can jump past repeated content. A skip link, headings or landmarks all count | K T |
+| 2.4.2 Page Titled | A | The title says what the page is, and changes in single-page apps | S P |
+| 2.4.6 Headings and Labels | AA | The headings and labels that exist describe their topic or purpose | P |
+| 3.1.1 Language of Page | A | `<html lang>` is there, and correct | S |
+| 3.1.2 Language of Parts | AA | Passages in another language have their own `lang` | P |
 
-### Embedded Content
+## Keyboard and Focus
 
-- [ ] Frames and iframes have descriptive `title` attributes (1.1.1 — A)
-- [ ] Embedded multimedia is identified via accessible text (1.1.1 — A)
+| Criterion | Level | Check | How |
+|---|---|---|---|
+| 2.1.1 Keyboard | A | Everything works with a keyboard, except what depends on the path of a movement, such as drawing | K |
+| 2.1.2 No Keyboard Trap | A | People can always leave a component with the keyboard | K |
+| 2.1.4 Character Key Shortcuts | A | Shortcuts with a single letter, number or symbol can be turned off, changed, or only work on focus | K |
+| 2.4.3 Focus Order | A | The order keeps the meaning and lets people work | K |
+| 2.4.7 Focus Visible | AA | People can see where the focus is | K L |
+| 2.4.11 Focus Not Obscured (Minimum) **New** | AA | Headers, banners and chat windows don't cover the focused element completely | K L |
+| 3.2.1 On Focus | A | Focus alone doesn't open or submit anything unexpected | K |
 
----
+## Mouse and Touch
 
-## 2. Semantic Structure and Relationships
+| Criterion | Level | Check | How |
+|---|---|---|---|
+| 1.4.13 Content on Hover or Focus | AA | It can be closed without moving away, the pointer can move onto it, and it stays until people are done | L K |
+| 2.5.1 Pointer Gestures | A | Pinching, or swiping along a path, has a way that needs one simple tap or click | L |
+| 2.5.2 Pointer Cancellation | A | Actions happen when people let go, or can be canceled or undone | L |
+| 2.5.4 Motion Actuation | A | Shaking or tilting has another way, and can be turned off | P |
+| 2.5.7 Dragging Movements **New** | AA | Anything done by dragging can also be done with single taps or clicks | L |
+| 2.5.8 Target Size (Minimum) **New** | AA | Targets are 24 × 24px. Smaller ones pass if a 24px circle on each doesn't touch another target. Links in a sentence and default browser controls are exempt | L |
 
-Check that content structure is programmatically determinable.
+**Dragging has two requirements.** Arrow keys solve 2.1.1, but not 2.5.7, because some people use a mouse and can't drag. Add buttons.
 
-### Headings (1.3.1 — A)
+## Forms
 
-- [ ] Heading levels don't skip (h1 → h2 → h3, never h1 → h3)
-- [ ] Page has exactly one `<h1>`
-- [ ] Headings describe the content that follows
-- [ ] Heading levels reflect content hierarchy, not visual styling
-- [ ] Section headings are used to organize long content (2.4.10 — AAA)
+| Criterion | Level | Check | How |
+|---|---|---|---|
+| 1.3.5 Identify Input Purpose | AA | Fields about the person have the right `autocomplete` | S |
+| 3.3.1 Error Identification | A | When an error is detected, text says which field and what's wrong | L T |
+| 3.3.2 Labels or Instructions | A | People can see what to enter, and the format if it matters | L P |
+| 3.3.3 Error Suggestion | AA | If you know how to fix it, say so | P |
+| 3.3.4 Error Prevention (Legal, Financial, Data) | AA | Contracts, payments, tests and deleting data can be undone, checked or confirmed | L |
+| 3.3.7 Redundant Entry **New** | A | In one process, people don't have to type the same thing again | L |
+| 3.3.8 Accessible Authentication (Minimum) **New** | AA | Signing in doesn't depend on remembering or retyping. Let people paste and use a password manager | L K |
+| 3.2.2 On Input | A | Choosing an option doesn't change the page without warning | K |
 
-### Landmarks and Regions (1.3.1 — A, 1.3.6 — AAA)
+**CAPTCHAs:** 3.3.8 allows recognizing objects, such as "choose the bicycles". Typing distorted letters or solving a puzzle needs another way. An image challenge also needs an alternative for another sense, under 1.1.1. Avoid both if you can.
 
-- [ ] Page uses semantic landmarks: `<header>`, `<nav>`, `<main>`, `<footer>`, `<aside>`
-- [ ] Multiple instances of the same landmark have unique labels (`aria-label`)
-- [ ] ARIA landmark roles are used to enhance HTML where needed (1.3.6 — AAA)
+## Names, States and Messages
 
-### Lists (1.3.1 — A)
+| Criterion | Level | Check | How |
+|---|---|---|---|
+| 4.1.2 Name, Role, Value | A | Every control has a name and the right role, and its state is updated | S T |
+| 2.5.3 Label in Name | A | The name includes the visible words, so people can say them to voice control | T |
+| 2.4.4 Link Purpose (In Context) | A | The link and its context say where it goes | T P |
+| 4.1.3 Status Messages | AA | Messages that don't take focus are in a live region | T P |
 
-- [ ] Related items use `<ul>`, `<ol>`, or `<dl>` — not styled `<div>`s
-- [ ] Navigation menus use list markup
+## Across Pages
 
-### Tables (1.3.1 — A)
+| Criterion | Level | Check | How |
+|---|---|---|---|
+| 2.4.5 Multiple Ways | AA | There are two ways to find a page, such as navigation and search. Steps in a process are exempt | L |
+| 3.2.3 Consistent Navigation | AA | Repeated navigation keeps the same order | L |
+| 3.2.4 Consistent Identification | AA | The same function has the same name | L T |
+| 3.2.6 Consistent Help **New** | A | If there's help, it's in the same place in the order of each page. WCAG doesn't require having help | L |
 
-- [ ] Data tables use `<th>` for headers with `scope` attribute
-- [ ] Complex tables use `id`/`headers` associations
-- [ ] Table captions use `<caption>` element
-- [ ] Layout tables (if any) do NOT use `<th>`, `<caption>`, or `summary`
+## Time and Movement
 
-### Reading Order (1.3.2 — A)
-
-- [ ] DOM order matches visual order
-- [ ] CSS doesn't create a reading order that contradicts the DOM
-- [ ] Content makes sense when linearized (single column)
-
-### Sensory Characteristics (1.3.3 — A)
-
-- [ ] Instructions don't rely solely on shape, size, or position ("click the green button on the right")
-- [ ] Instructions don't rely solely on sound ("a beep indicates success")
-
----
-
-## 3. Color and Contrast
-
-### Text Contrast
-
-| Criterion | Level | Requirement |
-|---|---|---|
-| 1.4.3 | AA | Normal text: ≥ 4.5:1. Large text (18pt+ or 14pt+ bold): ≥ 3:1 |
-| 1.4.6 | AAA | Normal text: ≥ 7:1. Large text: ≥ 4.5:1 |
-
-### Non-Text Contrast (1.4.11 — AA)
-
-- [ ] UI components (buttons, inputs, dropdowns): ≥ 3:1 against adjacent colors
-- [ ] Graphical objects conveying information (icons, chart segments): ≥ 3:1
-- [ ] Focus indicators: ≥ 3:1 against background
-- [ ] Component states (hover, active, selected): maintain ≥ 3:1
-
-### Color as Information (1.4.1 — A)
-
-- [ ] Color is not the sole method of conveying information
-- [ ] Links are distinguishable from body text by more than color alone (underline, or ≥ 3:1 contrast + hover/focus change)
-- [ ] Form errors indicated by more than a red border (add icon, text, or pattern)
-- [ ] Charts use patterns or labels in addition to color
-
----
-
-## 4. Keyboard Access
-
-### Full Keyboard Support (2.1.1 — A)
-
-- [ ] All interactive elements are reachable via `Tab`
-- [ ] All interactive elements can be activated via `Enter` or `Space`
-- [ ] Custom widgets support expected keyboard patterns (arrows for tabs/menus, Escape to close)
-- [ ] No keyboard traps — user can always Tab away (2.1.2 — A)
-- [ ] Character key shortcuts can be disabled or remapped (2.1.4 — A)
-
-### Focus Management
-
-| Criterion | Level | Requirement |
-|---|---|---|
-| 2.4.3 | A | Focus order is logical and intuitive |
-| 2.4.7 | AA | Focus indicator is visible on all interactive elements |
-| 2.4.11 | AA | Focused element not entirely hidden by other content (2.2) |
-| 2.4.12 | AAA | Focused element is fully visible (2.2) |
-| 2.4.13 | AAA | Custom focus indicator meets size (2px perimeter) and contrast (3:1) requirements (2.2) |
-
-### Focus Behavior
-
-- [ ] Focus moves to modals when opened
-- [ ] Focus is trapped within open modals (can't Tab to content behind)
-- [ ] Focus returns to trigger element when modal closes
-- [ ] Focus moves to new content when dynamically added (e.g., error summary)
-- [ ] Focus is not moved unexpectedly
+| Criterion | Level | Check | How |
+|---|---|---|---|
+| 2.2.1 Timing Adjustable | A | Time limits can be turned off, adjusted or extended, with a few exceptions | L P |
+| 2.2.2 Pause, Stop, Hide | A | What moves alone for over 5 seconds, or updates by itself, can be paused | L |
+| 2.3.1 Three Flashes or Below Threshold | A | Nothing flashes more than three times in a second, unless it's below the limits | L |
 
 ---
 
-## 5. Pointer and Touch Input
+## AAA Worth Considering
 
-### Pointer Gestures (2.5.1 — A)
-
-- [ ] Multipoint gestures (pinch, swipe) have single-pointer alternatives
-- [ ] Path-based gestures (drag) have click/tap alternatives
-
-### Pointer Behavior
-
-| Criterion | Level | Requirement |
-|---|---|---|
-| 2.5.2 | A | Actions fire on `mouseup`/`touchend`, not `mousedown`/`touchstart` (cancellable) |
-| 2.5.3 | A | Accessible name includes the visible text label |
-| 2.5.4 | A | Motion-based activation (shake, tilt) has standard control alternative and can be disabled |
-| 2.5.7 | AA | Drag operations have non-drag alternatives (2.2) |
-
-### Target Size
-
-| Criterion | Level | Requirement |
-|---|---|---|
-| 2.5.8 | AA | Targets ≥ 24×24px, or spaced so 24px circles don't overlap (2.2) |
-| 2.5.5 | AAA | Targets ≥ 44×44px |
+| Criterion | What it adds |
+|---|---|
+| 1.4.6 Contrast (Enhanced) | 7:1 for text, or 4.5:1 for large text |
+| 1.4.8 Visual Presentation | Lines up to 80 characters, no justified text, more space between lines |
+| 2.2.6 Timeouts | Say how long people have before their data is lost |
+| 2.3.3 Animation from Interactions | Movement caused by an interaction can be turned off |
+| 2.4.9 Link Purpose (Link Only) | Links make sense without the text around them |
+| 2.4.12 Focus Not Obscured (Enhanced) | Nothing covers any part of the focused element |
+| 2.4.13 Focus Appearance | A focus indicator as large as a 2px outline, with 3:1 between focused and not |
+| 2.5.5 Target Size (Enhanced) | 44 × 44px |
+| 3.1.5 Reading Level | A simpler version, if the text needs more than about nine years of school |
+| 3.3.9 Accessible Authentication (Enhanced) | No recognizing objects or your own pictures either |
 
 ---
 
-## 6. Forms and Input
+## What Isn't a Failure
 
-### Labels and Instructions
+These are good practice. Put them in a separate list, unless they cause a real failure.
 
-- [ ] Every input has a programmatic label: `<label for="...">` or `aria-label` (1.1.1, 1.3.1 — A)
-- [ ] Related inputs grouped with `<fieldset>` and `<legend>` (1.3.1 — A)
-- [ ] Required fields indicated in the label (not just by color or asterisk alone) (3.3.2 — A)
-- [ ] Input purpose identified with `autocomplete` for personal data (1.3.5 — AA)
-- [ ] Sufficient instructions and examples provided (3.3.2 — A)
-
-### Error Handling
-
-| Criterion | Level | Requirement |
-|---|---|---|
-| 3.3.1 | A | Errors identified and described in text |
-| 3.3.3 | AA | Suggestions provided for fixing errors |
-| 3.3.4 | AA | Legal/financial/test data: submissions reversible, verified, or confirmed |
-| 3.3.6 | AAA | All submissions: reversible, verified, or confirmed |
-
-### Error Presentation
-
-- [ ] Error messages identify which field has the error
-- [ ] Error messages describe what's wrong and how to fix it
-- [ ] Errors are announced to screen readers (via `aria-live`, `aria-describedby`, or focus management)
-- [ ] Error summary at top of form links to each problematic field
-
-### New in 2.2
-
-- [ ] Redundant entry: information is auto-populated or selectable — don't ask twice (3.3.7 — A)
-- [ ] Authentication: no cognitive function tests without alternatives (3.3.8 — AA)
-
----
-
-## 7. Navigation and Wayfinding
-
-### Page-Level
-
-- [ ] Skip link to main content (2.4.1 — A)
-- [ ] Descriptive page title: "[Page] — [Site]" (2.4.2 — A)
-- [ ] `<html lang="...">` set correctly (3.1.1 — A)
-- [ ] Language changes within page marked with `lang` attribute (3.1.2 — AA)
-
-### Site-Level
-
-- [ ] Multiple navigation methods: nav + search, or nav + sitemap (2.4.5 — AA)
-- [ ] Navigation order consistent across pages (3.2.3 — AA)
-- [ ] Same functionality labeled consistently across pages (3.2.4 — AA)
-- [ ] Help mechanisms in consistent location (3.2.6 — A, new in 2.2)
-
-### Links
-
-- [ ] Link text describes the destination (not "click here" or "read more") (2.4.4 — A)
-- [ ] Links with identical text go to identical destinations (2.4.4 — A)
-- [ ] Link text alone is sufficient to determine purpose (2.4.9 — AAA)
-
----
-
-## 8. Time, Motion, and Interruptions
-
-### Time Limits (2.2.1 — A)
-
-- [ ] Users can extend, adjust, or turn off time limits
-- [ ] Users warned before timeout that could lose data (2.2.6 — AAA)
-- [ ] Re-authentication preserves user data (2.2.5 — AAA)
-
-### Motion and Animation
-
-- [ ] Auto-playing content (carousels, animations) can be paused/stopped after 5 seconds (2.2.2 — A)
-- [ ] No content flashes more than 3 times per second (2.3.1 — A)
-- [ ] `prefers-reduced-motion` media query respected (2.3.3 — AAA)
-- [ ] Auto-updating content (feeds, tickers) can be paused (2.2.2 — A)
-
-### Audio
-
-- [ ] Auto-playing audio (>3 seconds) can be paused, stopped, or volume adjusted (1.4.2 — A)
-
----
-
-## 9. Text and Content Presentation
-
-### Resizing and Reflow
-
-| Criterion | Level | Requirement |
-|---|---|---|
-| 1.4.4 | AA | Content readable and functional at 200% zoom |
-| 1.4.10 | AA | No horizontal scroll at 320px width (400% zoom) — responsive design |
-| 1.4.12 | AA | No content loss when text spacing increased (line-height 1.5×, paragraph 2×, word 0.16×, letter 0.12×) |
-
-### Text Presentation (1.4.8 — AAA)
-
-- [ ] Line length ≤ 80 characters
-- [ ] Text not fully justified (no left + right alignment)
-- [ ] Line spacing ≥ 1.5× font size
-- [ ] Paragraph spacing ≥ 1.5× line spacing
-- [ ] Foreground and background colors are defined/inheritable
-
-### Readability
-
-- [ ] Content written at appropriate reading level (3.1.5 — AAA: ~9th grade)
-- [ ] Unusual words defined (3.1.3 — AAA)
-- [ ] Abbreviations expanded on first use (3.1.4 — AAA)
-
----
-
-## 10. Predictability and Behavior
-
-### No Surprise Changes
-
-- [ ] Receiving focus doesn't trigger page changes (3.2.1 — A)
-- [ ] Changing an input value doesn't trigger unexpected changes (3.2.2 — A)
-- [ ] Major changes only happen on user request (3.2.5 — AAA)
-
-### Hover and Focus Content (1.4.13 — AA)
-
-- [ ] Content appearing on hover/focus is dismissible (Esc key)
-- [ ] User can hover over the new content without it disappearing
-- [ ] Content persists until focus moves, user dismisses it, or it's no longer relevant
-
----
-
-## 11. ARIA and Custom Components (4.1.2 — A)
-
-### General ARIA Rules
-
-1. Don't use ARIA if native HTML works
-2. Don't change native semantics unless necessary
-3. All interactive ARIA controls must be keyboard operable
-4. Don't use `role="presentation"` or `aria-hidden="true"` on focusable elements
-5. All interactive elements must have accessible names
-
-### Common ARIA Patterns
-
-| Component | Required ARIA | Key Behaviors |
-|---|---|---|
-| Modal/Dialog | `role="dialog"`, `aria-modal="true"`, `aria-labelledby` | Focus trap, Esc to close, return focus |
-| Tab Panel | `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected` | Arrow keys between tabs, Tab into panel |
-| Accordion | `aria-expanded`, `aria-controls` | Enter/Space to toggle, optional arrow keys |
-| Menu | `role="menu"`, `role="menuitem"`, `aria-haspopup` | Arrow keys to navigate, Esc to close |
-| Alert | `role="alert"` or `aria-live="assertive"` | Auto-announced by screen readers |
-| Status | `role="status"` or `aria-live="polite"` | Announced at next pause |
-| Toggle | `aria-pressed="true/false"` | Space/Enter to toggle, state announced |
-| Combobox | `role="combobox"`, `aria-expanded`, `aria-activedescendant` | Type to filter, arrows to select |
-
-### Status Messages (4.1.3 — AA)
-
-- [ ] Success messages announced via `aria-live="polite"` or `role="status"`
-- [ ] Error messages announced via `aria-live="assertive"` or `role="alert"`
-- [ ] Loading states announced (e.g., `aria-busy="true"` on region, or live region update)
-- [ ] Search result counts announced
+| People report | What WCAG says |
+|---|---|
+| "There's more than one `<h1>`" | No criterion limits them |
+| "A heading level is skipped" | Not a failure by itself. If the levels misrepresent the structure, it's 1.3.1 |
+| "There's no skip link" | Headings or landmarks can meet 2.4.1. A skip link still helps people who use a keyboard without a screen reader |
+| "There's no `<footer>` or `<main>`" | Landmarks help, but no criterion requires a specific one |
+| "Two links with the same text go to different places" | It passes 2.4.4 if the context makes the difference clear |
+| "Targets are smaller than 44px" | That's 2.5.5, level AAA. AA asks for 24px or enough space |
+| "The dialog doesn't keep focus inside" | It isn't a trap under 2.1.2. If people reach what's behind it, look at 2.4.3 |
+| "Animations ignore reduced motion" | That's 2.3.3, level AAA. Check 2.2.2 for what moves by itself |
+| "The text is too hard" | That's 3.1.5, level AAA |
+| "The focus ring has low contrast" | It can fail 1.4.11 if it's your own style. An unchanged browser style is exempt |
+| "It uses `aria-label`" | It's allowed. Visible text is better, because everyone gets it and it's translated |

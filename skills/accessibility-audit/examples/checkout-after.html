@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- checkout-before.html with the fixes from audit-walkthrough.md. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Corner Grocery</title>
+<style>
+  * { box-sizing: border-box; }
+  :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+  body { max-width: 40rem; margin: 0 auto; padding: 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #fff; }
+  h1 { font-size: 2rem; }
+  h2 { margin: 1.5rem 0 .5rem; font-size: 1.5rem; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .item { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: .5rem 0; }
+  .item > span { flex: 1 1 8rem; }
+  .help { color: #595959; font-size: .875rem; }
+  label { display: block; }
+  input { padding: .5rem; border: 1px solid #767676; font: inherit; }
+  .qty { width: 4rem; }
+  button { min-width: 44px; min-height: 44px; padding: .5rem .75rem; border: 1px solid #1a5fb4; color: #1a5fb4; background: #fff; font: inherit; cursor: pointer; }
+  .pay { display: block; margin-top: 1rem; padding: .75rem 1.5rem; color: #fff; background: #1a5fb4; }
+  [aria-invalid="true"] { border: 2px solid #b00020; }
+  .error { margin: .25rem 0 0; color: #b00020; }
+  .error:empty, .message:empty { display: none; }
+  .message { padding: .5rem 1rem; color: #fff; background: #222; }
+  .hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main id="main">
+<h1>Checkout</h1>
+
+<h2 id="cart" tabindex="-1">Your cart</h2>
+<ul>
+  <li class="item"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='26' r='18' fill='%23c0392b'/%3E%3C/svg%3E"><span>Vine tomatoes, $4</span>
+    <label for="qty-1"><span class="hidden">Vine tomatoes, </span>Quantity</label><input class="qty" id="qty-1" inputmode="numeric" value="1">
+    <button type="button" data-remove="Vine tomatoes">Remove<span class="hidden"> vine tomatoes</span></button>
+    <button type="button" data-save="Vine tomatoes">Save<span class="hidden"> vine tomatoes for later</span></button></li>
+  <li class="item"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cellipse cx='24' cy='24' rx='20' ry='12' fill='%23d9a441'/%3E%3C/svg%3E"><span>Sourdough bread, $6</span>
+    <label for="qty-2"><span class="hidden">Sourdough bread, </span>Quantity</label><input class="qty" id="qty-2" inputmode="numeric" value="1">
+    <button type="button" data-remove="Sourdough bread">Remove<span class="hidden"> sourdough bread</span></button>
+    <button type="button" data-save="Sourdough bread">Save<span class="hidden"> sourdough bread for later</span></button></li>
+</ul>
+<div role="status"><p class="message" id="message"></p></div>
+
+<h2>Delivery</h2>
+<p>12 Hill Street</p>
+<button type="button" id="edit">Edit address</button>
+<p class="help">We deliver between 9 am and noon.</p>
+
+<form id="form" novalidate>
+  <h2>Contact</h2>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+  <p class="error" id="email-error"></p>
+  <button class="pay">Pay $10</button>
+</form>
+
+<dialog id="address" aria-labelledby="address-title">
+  <h2 id="address-title">Edit address</h2>
+  <form method="dialog">
+    <label for="street">Street</label>
+    <input id="street" name="street" autocomplete="street-address" value="12 Hill Street">
+    <button value="save">Save</button>
+    <button value="cancel">Cancel</button>
+  </form>
+</dialog>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const say = (text) => { $('message').textContent = text; };
+  document.querySelectorAll('[data-save]').forEach((b) => b.addEventListener('click', () => say(b.dataset.save + ' saved for later')));
+  document.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => {
+    b.closest('li').remove();
+    say(b.dataset.remove + ' removed');
+    $('cart').focus();
+  }));
+  $('edit').addEventListener('click', () => $('address').showModal());
+  $('form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const email = $('email');
+    if (!email.value.includes('@')) {
+      $('email-error').textContent = 'Enter an email address, such as ana@example.com';
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    $('main').innerHTML = '<h1 id="done" tabindex="-1">Thank you. Your order is on its way.</h1>';
+    document.title = 'Order placed | Corner Grocery';
+    $('done').focus();
+  });
+</script>
+</body>
+</html>

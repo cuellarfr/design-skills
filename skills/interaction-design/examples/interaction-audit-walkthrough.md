@@ -1,194 +1,125 @@
-# Interaction Audit Walkthrough
+# Auditing a Task List
 
-Auditing and improving interactions in a fictional task management product.
+How to find out why a product feels clunky, and choose something better. TaskPilot is a made-up task manager for small teams, so the findings are examples and not test results.
 
----
+## 1. The Request
 
-## Context
+> "People say it feels clunky. The design looks fine to us. Can you check?"
 
-**Product:** TaskPilot — a web-based task management app for small teams
-**Trigger:** Users complain the app "feels clunky" despite the UI looking clean. Support tickets about lost work and confusing behavior are rising. The team suspects interaction design issues rather than visual design problems.
-**Scope:** The main task list view — the screen users spend 80% of their time on.
+**The task to audit:** "During a meeting, add a task for Alex, due tomorrow. Then change the date of another one."
 
----
+**Attention:** TaskPilot stays open all day, so it's a main tool. Adding a task is a quick visit inside it.
 
-## Step 1: Identify All Interactive Elements
+**What we have:** a version to use, and no usage data. That limits what we can say. We can count steps, but not how often people take them.
 
-Walk through the task list screen and catalog every element that responds to user input:
+## 2. Do the Task, and Write Every Step
 
-| # | Element | Type | Location |
-|---|---------|------|----------|
-| 1 | Task checkbox | Toggle | Left of each task row |
-| 2 | Task title | Text (clickable) | Center of each task row |
-| 3 | Priority selector | Dropdown | Right of task title |
-| 4 | Due date | Date picker trigger | Right of priority |
-| 5 | Assignee avatar | Clickable avatar | Right of due date |
-| 6 | "Add task" button | Button | Bottom of task list |
-| 7 | Task row (entire) | Clickable area | Full row |
-| 8 | Drag handle | Drag target | Left edge (hidden until hover) |
-| 9 | Sort controls | Dropdown | List header |
-| 10 | Filter controls | Multi-select | List header |
-| 11 | Search input | Text field | Top of page |
-| 12 | Keyboard shortcuts | Hidden | Global |
+**Adding a task**
 
----
+| # | Step | Helps? |
+|---|---|---|
+| 1 | Scroll to the end of the list, to find "Add task" | No |
+| 2 | Press it. A new page opens, and the list disappears | No |
+| 3 | Write the title | **Yes** |
+| 4 | Choose the project, although they came from it | No |
+| 5 | Choose the status "To do", the only one that makes sense | No |
+| 6 | Look for Alex among 14 people, and choose | **Yes** |
+| 7 | Open the calendar, and choose tomorrow | **Yes** |
+| 8 | Skip seven more fields: description, tags, hours, start date, priority, watchers, files | No |
+| 9 | Press "Save" | **Yes** |
+| 10 | Go back to the list, and find the place again | No |
 
-## Step 2: State Inventory
+Ten steps, and four help. The other six are extra work.
 
-Audit each element's states. Mark gaps.
+**Changing a date:** open the task, find the date, change it, close the task. The date was already visible in the list.
 
-### Task Checkbox
+## 3. Cause the Bad Moments
 
-| State | Designed? | Issue |
-|-------|----------|-------|
-| Default (unchecked) | Yes | OK |
-| Checked | Yes | OK |
-| Hover | **No** | No hover feedback — users aren't sure if it's clickable |
-| Focus | **No** | Can't tab to checkboxes — keyboard users can't complete tasks |
-| Disabled | **No** | What happens during sync? Can users check offline tasks? |
-| Loading (syncing) | **No** | Checkbox changes instantly but there's no feedback if sync fails |
-| Error (sync failed) | **No** | If the server rejects the change, the checkbox stays checked — data mismatch |
+| We tried | What happened |
+|---|---|
+| Pressing "Save" twice | Two tasks, because nothing changes after the first press |
+| Marking a task as done with no connection | It looks done. After reloading, it isn't, and nobody said so |
+| Using only the keyboard | `Tab` skips the checkboxes |
+| Dragging a task | Nothing shows where it will land. There's no other way to move it |
+| Deleting | "Are you sure?" doesn't say which task. There's no undo |
+| A list with no tasks | A blank page |
 
-**Issues found:** 4 missing states. Keyboard inaccessible. No error handling for sync failures.
+## 4. Findings
 
-### Task Title (Click to Open Detail)
+| # | What happens | Severity | How we know |
+|---|---|---|---|
+| 1 | "Done" can be lost without a message | 4 | Tested |
+| 2 | Tasks can't be finished with a keyboard | 4 | Tested |
+| 3 | Saving twice creates two tasks | 3 | Tested |
+| 4 | Deleting can't be undone, and the question doesn't say what | 3 | Tested |
+| 5 | Order can only be changed by dragging, with no sign of where it will land | 3 | Tested |
+| 6 | Adding a task takes people out of the list | 2 | Tested. We assume it happens often |
+| 7 | Changing a date needs the full task | 2 | Tested |
+| 8 | An empty list doesn't say what to do | 2 | Tested |
 
-| State | Designed? | Issue |
-|-------|----------|-------|
-| Default | Yes | OK |
-| Hover | **Partially** | Text underlines on hover, but the entire row also has a hover state — two competing hover effects |
-| Focus | **No** | Can't keyboard-navigate to task titles |
-| Truncated (long title) | Yes | Ellipsis, but no tooltip showing full title |
-| Empty | **No** | What if a task has no title? Blank space with no affordance |
+**"Clunky" was three things:** losing work, extra steps, and not knowing if something worked. None is visible in a screenshot, which is why the design looked fine.
 
-### "Add Task" Button
+**Fix first:** 1 and 2. They're less visible in meetings than 6, but they do more harm.
 
-| State | Designed? | Issue |
-|-------|----------|-------|
-| Default | Yes | OK |
-| Hover | Yes | OK |
-| Focus | **No** | Can't tab to it |
-| Active | Yes | OK |
-| Loading (creating) | **No** | Button doesn't change during task creation — user clicks multiple times, creating duplicate tasks |
-| Disabled | **No** | Should it be disabled while another task is being created? |
+**Before we redesign 6,** ask the team: how often do people add tasks, and which fields do they fill in? The answers may already be in the database.
 
-### Drag Handle for Reordering
+## 5. Choose a Better Way to Add Tasks
 
-| State | Designed? | Issue |
-|-------|----------|-------|
-| Default | Hidden until row hover | OK for mouse users |
-| Hover on handle | Yes | Cursor changes to grab |
-| Dragging | **Partially** | Row lifts but no drop zone indicators. User can't tell where the task will land |
-| Drop | **No** | Task snaps to position with no animation — feels jarring |
-| **Keyboard alternative** | **Missing entirely** | No way to reorder with keyboard |
-| **Touch alternative** | **Missing** | No drag affordance on mobile. Long-press doesn't work |
+**It should:** keep the list visible, need only a title, and let people add several in a row.
 
----
+| Option | Good | Bad | |
+|---|---|---|---|
+| **The page, with fewer fields** | Cheap | People still lose their place | No |
+| **A dialog** | Space for all the fields | Covers the list, for something small | No |
+| **A row in the list** | Stays there. Good for several in a row | Little space | **Yes** |
+| **Text that's understood:** "Budget, Alex, tomorrow" | Fast once you know it | Nobody guesses it. It can misunderstand | Later |
 
-## Step 3: Identify Excise
+**Where do the 12 fields go?**
 
-### Navigational Excise
-- **Editing a task requires opening the detail panel:** Click task → panel opens on right → make changes → close panel. For quick edits (changing a due date), this is 3 extra clicks. The due date picker is visible on the row but only for display — can't edit inline
-- **Assigning a task requires 4 clicks:** Click assignee → popover opens → search for person → click person → popover closes. Most teams have 5-10 people. A simple dropdown would be 2 clicks
+| Field | Decision |
+|---|---|
+| Title | The only required one |
+| Person, date | In the row, optional |
+| Project | The one they're in. They can see it |
+| Status | "To do". Removed from the form |
+| Description, tags, hours, start date, priority, watchers, files | In the task, for later |
 
-### Modal Excise
-- **"Are you sure you want to delete this task?"** — Every single time. No undo option. The dialog doesn't even say which task is being deleted
+**How it works**
+- "Add task" is at the top, and always visible. The shortcut is shown next to it
+- It opens a row with the cursor in the title
+- `Enter` saves it, and opens another row. `Escape` closes it
+- The person field shows the last people chosen first
+- If saving fails, the row stays with the text, and a message in it
+- If they close it with text written, it's kept as a draft
 
-### Cognitive Excise
-- **Priority levels are colors only:** Red, orange, yellow, gray. No labels. New users must learn the color code. Color-blind users can't distinguish orange from red
+**Steps now:** press "Add task", write the title, choose Alex, choose tomorrow, press `Enter`. Five, and all of them help except the first.
 
-### Physical Excise
-- **"Add task" button is at the bottom of the list:** For long lists, user must scroll to the bottom to add a task. Should be at the top or accessible via keyboard shortcut
+**What we don't know:** if people will miss the other fields. Try it with five people before building it, and check if they find where the rest went.
 
----
+## 6. The Other Fixes
 
-## Step 4: Prioritize Improvements
+| # | Fix |
+|---|---|
+| 1 | Try again by itself. If it still fails, uncheck it, and say so in the row |
+| 2 | Real checkboxes, in a `Tab` order that follows the row: checkbox, title, edit, priority, date, person |
+| 3 | After the first press, ignore the next ones and say "Saving…" |
+| 4 | Delete at once, with "Undo" until they do something else, and a trash for 30 days |
+| 5 | A line where the task will land, and a menu with "Move up", "Move down" and "Move to…" |
+| 7 | Edit in the list. The full spec is in `feature-spec-walkthrough.md` |
+| 8 | "No tasks yet. Add the first one", with the button |
 
-Rank by frequency × severity:
+## 7. How to Know if It Worked
 
-| # | Issue | Frequency | Severity | Fix |
-|---|-------|-----------|----------|-----|
-| 1 | No keyboard navigation | Every session for keyboard users | High — accessibility violation | Add tabindex, focus styles, Enter/Space to activate |
-| 2 | Duplicate tasks on double-click | Multiple times/day | High — data corruption | Disable button during creation. Debounce |
-| 3 | No sync error handling on checkbox | Every session | High — silent data loss | Optimistic UI + revert on failure + error toast |
-| 4 | Inline editing blocked | Multiple times/day | Medium — excessive navigation | Enable inline edit for title, due date, priority, assignee |
-| 5 | Delete confirmation without undo | Weekly | Medium — excise | Remove dialog. Add undo toast (10 seconds) |
-| 6 | Drag-and-drop missing feedback | Weekly | Medium — confusing | Add drop zone indicators, animation, keyboard alternative |
-| 7 | Priority colors without labels | First use + ongoing for color-blind | Medium — accessibility | Add text labels alongside colors |
-| 8 | "Add task" at bottom only | Multiple times/day | Low-Medium — physical excise | Add to top + Cmd+N keyboard shortcut |
+Decide it now, with today's numbers as the comparison:
 
----
+- Pairs of identical tasks created within a few seconds
+- Changes that fail to save, and how many people were told
+- Tasks restored after deleting. Some are expected: it means that undo is useful
+- Whether people can add a task for Alex without help, in five sessions
 
-## Step 5: Redesign Top Issues
+## What Made the Difference
 
-### Fix #1: Keyboard Navigation
-
-**Before:** Tab key skips the task list entirely. Only mouse interaction.
-
-**After:**
-- Tab enters the task list. Arrow keys navigate between tasks
-- Each task is a composite widget: Tab stops on the row, then Arrow Right moves between checkbox → title → priority → due date → assignee
-- Enter on checkbox: toggle complete. Enter on title: open detail. Space on priority: open dropdown
-- Focus ring: 2px `color-border-focus`, clearly visible on every focusable element
-
-### Fix #2: Prevent Duplicate Tasks
-
-**Before:** Click "Add task." Nothing visible happens for 500ms while the API creates the task. User clicks again. Two tasks created.
-
-**After:**
-- Click "Add task" → button immediately shows spinner + "Creating..." text → button is disabled
-- New task row appears with cursor in the title field (optimistic UI)
-- API confirms → spinner disappears → button re-enables
-- If API fails → task row shows error state ("Couldn't create task. Try again?")
-
-**State machine:**
-```
-[Ready] --click--> [Creating] --success--> [Ready] + new task in list
-                              --error--> [Ready] + error toast
-```
-
-### Fix #3: Sync Error Handling
-
-**Before:** User checks a task. Checkbox fills immediately. API call fails silently. User thinks the task is complete. It isn't.
-
-**After:**
-- User checks task → checkbox fills immediately (optimistic)
-- API call fires
-- If success: task gets a brief green flash (100ms) and subtitle shows "Just now"
-- If failure: checkbox reverts to unchecked (150ms crossfade). Toast: "Couldn't mark complete. Try again." Task row briefly highlights in `color-feedback-error` background (1 second fade)
-- Auto-retry once after 3 seconds. If retry succeeds, update silently
-
-### Fix #5: Undo Instead of Confirmation
-
-**Before:** Click delete → "Are you sure you want to delete this task?" → OK/Cancel
-
-**After:**
-- Click delete → task immediately fades out and collapses (200ms)
-- Toast appears at bottom: "[Task title] deleted. **Undo** (10s)"
-- If undo clicked: task smoothly expands back into its original position (200ms)
-- If 10 seconds pass: toast dismisses. Task is permanently deleted (soft-delete for 30 days, actually)
-- Keyboard: Cmd+Z also undoes the last delete within the 10-second window
-
----
-
-## Step 6: Measure Impact
-
-### Metrics to Track
-
-| Metric | Before | Target | How to Measure |
-|--------|--------|--------|---------------|
-| Duplicate task creation rate | ~8% of sessions | <1% | Count tasks created within 2 seconds of each other |
-| Checkbox sync failure rate (unnoticed) | Unknown — no tracking | 0% unnoticed | Track revert events vs. silent failures |
-| Delete confirmation dialog dismissal | 73% always click OK | N/A (dialog removed) | Track undo usage rate (expect 5-10% of deletes are undone) |
-| Tasks completed via keyboard | 0% | Measurable usage | Track completion events with keyboard flag |
-| "Feels clunky" support tickets | 12/month | <3/month | Tag and count support tickets |
-
----
-
-## Key Takeaways
-
-1. **"Feels clunky" is almost always an interaction problem, not a visual one.** The UI looked fine — the behavior was broken
-2. **The state inventory revealed 15+ missing states** across 12 elements. Each missing state is a potential bug or user frustration
-3. **Excise was the biggest contributor to "clunky" feeling.** Four extra clicks to edit a due date. A confirmation dialog on every delete. Scrolling to add a task. These individually seem minor but compound into a sluggish experience
-4. **Optimistic UI with error recovery** is almost always better than waiting for server confirmation. Users get instant feedback, and errors are handled gracefully instead of blocking the happy path
-5. **Keyboard accessibility wasn't just an accessibility issue** — it was a power-user productivity issue. Many users prefer keyboard for task management
+- Doing the task instead of looking at the screen
+- Breaking things on purpose. Three of the most serious findings came from there
+- Rating by harm, and not by what people complain about most
+- Saying what we assumed

@@ -48,7 +48,7 @@ A visual tool for aligning your offering with customer needs.
 | Element | Description | Source |
 |---------|------------|--------|
 | **Jobs** | What the customer is trying to get done (functional, emotional, social) | JTBD interviews, job mapping |
-| **Pains** | Negative aspects of getting the job done — frustrations, risks, obstacles | Customer interviews, support data, reviews |
+| **Pains** | What makes the job slow, risky or annoying today | Customer interviews, support data, reviews |
 | **Gains** | Positive outcomes the customer desires — benefits, expectations, surprises | Desired outcome statements, switch interviews |
 
 ### Solution Profile (Left Side)
@@ -76,21 +76,24 @@ Value proposition fit occurs when:
 
 ## Validating the Value Proposition
 
-### The Validation Hierarchy
+### Choosing a Test
 
-Validate in order of risk and cost:
+Start from the riskiest assumption, and choose the cheapest test that could prove it wrong. You don't need to go through these in order.
 
-| Level | Method | What It Validates | Cost | Confidence |
-|-------|--------|------------------|------|------------|
-| **1. Problem interviews** | Conversation with target customers | The problem/job exists and is painful | Low | Directional |
-| **2. Solution interviews** | Show concept, observe reaction | The proposed solution addresses the problem | Low | Directional |
-| **3. Smoke test** | Landing page, signup form, fake door | Demand exists — people will take action | Low-Medium | Moderate |
-| **4. Concierge test** | Deliver value manually to real customers | The value proposition works in practice | Medium | High |
-| **5. Wizard of Oz** | Automate the front, human-power the back | The experience works before building the tech | Medium | High |
-| **6. MVP** | Minimal functional product | Customers will use (and pay for) the actual product | Medium-High | High |
-| **7. A/B test** | Compare variants with real users | Which version delivers more value | Medium-High | Highest |
+| Test | What you do | Good for | Usual time |
+|---|---|---|---|
+| **Existing data** | Check analytics, support tickets and past research | Any assumption someone may have answered already | Hours |
+| **Problem interview** | Ask about the last time they did the job | Whether the problem is real and painful | Days |
+| **One-question survey** | Ask about something they've done, inside the product | How common something is | Days |
+| **Prototype test** | Give people a task and a sketch or mockup | Whether they understand it and can use it | Days |
+| **Technical spike** | Build only the uncertain part | Whether it can be built | Days |
+| **Smoke test** | Offer it on a page or button before it exists, and count who acts | Whether people want it enough to act | 1-2 weeks |
+| **Concierge** | Do the work by hand, and tell customers so | Whether the result is worth having | 1-4 weeks |
+| **Wizard of Oz** | It looks automatic, but a person does the work | Whether the experience works before building the technology | 1-4 weeks |
+| **Small working version** | Build just enough to do the whole job | Whether people keep using it, and pay | 2-4 weeks |
+| **A/B test** | Show two versions to similar groups | Which of two working versions does better, with enough traffic | 2-4 weeks |
 
-Don't skip levels. A landing page test costs days; a failed MVP costs months.
+**Be honest with people in the test.** After a smoke test, say it isn't available yet, and never take money for something that doesn't exist. In a Wizard of Oz test, don't let people share private information without knowing a person will see it.
 
 ### Problem Interviews (Levy)
 
@@ -100,13 +103,13 @@ Validate that the problem exists and matters before designing anything.
 1. **Screening questions** (5 min) — Qualify that this person is your target segment
 2. **Current behavior** (10 min) — "How do you currently [get this job done]?" "What's the hardest part?"
 3. **Pain exploration** (10 min) — "Tell me about the last time [pain point] happened. What did you do?"
-4. **Solution pitch** (5 min) — Describe your proposed value proposition. "Would this help? How?"
-5. **Commitment test** (2 min) — "Would you sign up for early access?" "Would you pay for this?"
+4. **Solution pitch** (5 min) — Describe your proposed value proposition, then stay quiet. Listen for the questions they ask and what they compare it to
+5. **Commitment test** (2 min) — Ask for something real: an email address, a follow-up session, or an introduction to a coworker
 
 **Key rules:**
 - Ask about past behavior, not hypothetical futures
 - Listen for workarounds — they signal genuine pain
-- The "money-shot question" (Levy): pitch your hypothetical solution and watch the reaction. Enthusiasm = signal. Politeness = noise
+- Praise costs nothing. Count what people do or give, not what they say about the idea
 
 ### Lean Validation Loop (Gothelf & Seiden)
 
@@ -122,7 +125,7 @@ Hypothesis → Experiment → Evidence → Iterate
 
 **Rules:**
 - Define success criteria **before** running the experiment
-- Use specific numbers: "7 out of 10 participants will sign up" — not "70%"
+- With small groups, use counts: "7 out of 10 participants", not "70%", which sounds more certain than it is
 - Time-box experiments: 1-2 weeks maximum for early validation
 - One hypothesis per experiment. Don't test multiple things at once
 
@@ -172,25 +175,13 @@ The value proposition sits within a broader business model. UX strategy must acc
 
 ---
 
-## MVP Strategy (Gothelf & Seiden)
+## Keeping Tests Small (Gothelf & Seiden)
 
-### Types of MVPs
-
-| Type | Fidelity | What It Tests | When to Use |
-|------|---------|---------------|-------------|
-| **Paper prototype** | Lowest | Concept clarity, information architecture | Very early — testing whether the idea makes sense |
-| **Landing page** | Low | Demand — will people sign up? | Before building anything — test desirability |
-| **Wizard of Oz** | Medium | Full experience without the technology | When the value depends on the experience, not the tech |
-| **Concierge** | Medium | Value delivery manually | When you need to validate the service, not the tool |
-| **Functional MVP** | Higher | Complete job completion with real users | When earlier validation passed and you need usage data |
-
-### MVP Principles
-
-1. **Gauge effort to degree of proof needed** — Don't build more than necessary to test the current riskiest assumption
-2. **Ugly is fine** — Design fidelity should match the stage. At the MVP stage, a sketch or wireframe will do
-3. **Observe behavior, not opinions** — Watch what people do with the MVP. "Would you use this?" is unreliable. "Here it is — try it" is reliable
-4. **Time-box it** — An MVP that takes 3 months to build isn't minimum. If it takes more than 2-4 weeks, scope is too large
-5. **Define what you'll learn** — Before building, state: "This MVP will tell us whether [assumption]. We'll know if [specific signal]"
+1. **Match the effort to the proof you need.** Build only what tests the riskiest assumption
+2. **Rough is fine.** At this stage, a sketch will often do
+3. **Watch what people do.** "Here it is, try it" tells you more than "Would you use this?"
+4. **Set a time limit.** If a first version takes more than two to four weeks, cut the scope
+5. **Say what you'll learn first:** "This will tell us whether [assumption]. We'll know if [signal]"
 
 ---
 

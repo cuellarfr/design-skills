@@ -1,159 +1,96 @@
-# Participant Screener Survey
+# Screener: [Study name]
 
-## Purpose
+A short form that finds the right people. Keep it to 5 to 8 questions.
 
-A screener identifies good research participants and filters out anyone who wouldn't represent your target users. The most efficient format is an online survey. Don't make it obvious who you're looking for — people will game their answers.
+## Before You Write It
 
-## How to Use This Template
+| We need people who | We'll know because they | Question |
+|---|---|---|
+| [Set up a tool for a team recently] | [Did it in the last 3 months] | [Q1, Q2] |
+| [Stopped before finishing] | [Say they stopped] | [Q3] |
 
-1. Customize the questions below for your study
-2. Define your ideal answers (but don't reveal them in the survey)
-3. Send via Google Forms, Typeform, or similar tool
-4. Score responses and invite qualifying participants
+- Ask what people have done, with several answers to choose from, so the right one isn't obvious
+- Don't name the topic in the title. "A study about how people work" is enough
+- Ask for personal details only if you need them to choose people
+- Test the form with a keyboard and a screen reader
 
 ---
 
-## Screener Questions
+## The Form
 
-### Section 1: Demographics
+**Introduction**
 
-> Adjust based on your participant criteria. Only ask what's relevant.
+> We're looking for people to talk to about [general topic]. Sessions last [length], happen [where], and we pay [amount]. This form takes about 2 minutes. We'll use your answers only to choose participants, and delete them on [date].
 
-**Q1.** What is your age range?
-- [ ] 18-24
-- [ ] 25-34
-- [ ] 35-44
-- [ ] 45-54
-- [ ] 55-64
-- [ ] 65+
+**1. Which of these have you done in the last 3 months?** (Choose all that apply)
+- [ ] [The activity you need]
+- [ ] [A similar activity]
+- [ ] [An unrelated activity]
+- [ ] [Another unrelated activity]
+- [ ] None of these
 
-**Q2.** What best describes your current role?
-- [ ] [Role A — target]
-- [ ] [Role B — target]
-- [ ] [Role C — not target]
-- [ ] [Role D — not target]
-- [ ] Other: ___
-
-**Q3.** How long have you been in this role?
-- [ ] Less than 1 year
-- [ ] 1-3 years
-- [ ] 3-5 years
-- [ ] 5+ years
-
-### Section 2: Relevant Behavior
-
-> These questions identify whether the person actually exhibits the behaviors you're studying. Focus on what they DO, not what they think.
-
-**Q4.** How often do you [relevant activity]?
-- [ ] Daily
-- [ ] A few times a week
-- [ ] A few times a month
-- [ ] Rarely
+**2. When did you last [activity]?**
+- [ ] In the last week
+- [ ] In the last month
+- [ ] 1 to 3 months ago
+- [ ] More than 3 months ago
 - [ ] Never
 
-> Target answer: [e.g., Daily or A few times a week]
+**3. How did it go?**
+- [ ] I finished it
+- [ ] I started and stopped
+- [ ] I'm still doing it
+- [ ] Someone else did it for me
 
-**Q5.** Which of the following tools do you currently use? (Select all that apply)
-- [ ] [Your product]
-- [ ] [Competitor A]
-- [ ] [Competitor B]
-- [ ] [Unrelated tool — distractor]
-- [ ] None of the above
+**4. What did you use?**
+[Open answer]
 
-> Target answer: [e.g., Uses your product OR Competitor A]
+**5. Tell us about that time in one or two sentences.**
+[Open answer]
 
-**Q6.** When was the last time you [specific task related to your study]?
-- [ ] Within the last week
-- [ ] Within the last month
-- [ ] Within the last 3 months
-- [ ] More than 3 months ago
-- [ ] I've never done this
+**6. Do you use any assistive technology or settings, such as a screen reader, magnification, voice control or captions?** (Optional)
+[Open answer]
 
-> Target answer: [e.g., Within the last month]
+**7. Is there anything that would make the session easier for you?** (Optional)
+[Open answer. For example, captions, breaks, an interpreter, or a particular time of day]
 
-### Section 3: Technology Comfort
-
-> Only include if tech proficiency matters for your study.
-
-**Q7.** How would you describe your comfort level with technology?
-- [ ] I try new apps and tools frequently
-- [ ] I'm comfortable with common apps but don't seek out new ones
-- [ ] I use technology when I have to but prefer other methods
-- [ ] I find most technology confusing
-
-> Target answer: [depends on your user profile]
-
-### Section 4: Disqualifiers
-
-> Include questions that help you filter out people who shouldn't participate.
-
-**Q8.** Do you or does anyone in your household work in any of the following industries? (Select all that apply)
-- [ ] UX Design or Research
-- [ ] Software Development
-- [ ] Marketing or Advertising
-- [ ] [Your company's industry — if disqualifying]
-- [ ] None of the above
-
-> Disqualify: Anyone who selects a conflicting industry
-
-**Q9.** Have you participated in a research study or focus group in the past 6 months?
-- [ ] Yes
-- [ ] No
-
-> Consider disqualifying frequent research participants ("professional participants")
-
-### Section 5: Logistics
-
-**Q10.** Are you available for a [duration] session between [date range]?
-- [ ] Yes
-- [ ] No
-
-**Q11.** [If remote] Do you have access to a computer with a webcam and stable internet connection?
-- [ ] Yes
-- [ ] No
-
-**Q12.** What is the best email address to reach you?
-[Open field]
-
-**Q13.** What is your preferred name?
-[Open field]
+**8. How can we contact you?**
+- Name: [Open answer]
+- Email: [Open answer]
 
 ---
 
-## Scoring Guide
+## Choosing People (don't publish this part)
 
-> Don't include this in the survey — use it internally to evaluate responses.
+| Question | Invite | Maybe | Don't invite |
+|---|---|---|---|
+| 1 | [Needed activity] | [Similar one] | None of these, or everything |
+| 2 | Last month | 1 to 3 months | Longer or never |
+| 3 | Fill each group in the plan | | Someone else did it |
+| 5 | A specific story | Short but believable | Copied or doesn't match the others |
 
-| Question | Ideal Answer | Points |
-|---|---|---|
-| Q2 (Role) | [Target role] | +2 |
-| Q4 (Frequency) | [Daily or weekly] | +2 |
-| Q5 (Tools) | [Uses relevant product] | +2 |
-| Q6 (Recency) | [Within last month] | +1 |
-| Q8 (Industry) | None of the above | Required |
-| Q10 (Availability) | Yes | Required |
+Questions 6 and 7 help you prepare. **Never use them to turn someone down.**
 
-**Qualifying score:** [e.g., 5+ points with no disqualifiers]
+Also leave out coworkers, close friends, and people who took part in another of your studies in the last six months.
 
 ---
 
-## Invitation Template
+## Invitation
 
-> Send to qualifying participants:
+> **Subject:** Can we talk for [length]? We'll pay you [amount]
+>
+> Hi [Name],
+>
+> Thanks for filling in our form. We'd like to hear about your experience with [general topic].
+>
+> It's a [length] video call with [one or two] people from our team. There's nothing to prepare, and nothing to buy.
+>
+> **Choose a time:** [link]
+>
+> We'll send the consent information before the call. You can stop whenever you like, and you'll still be paid. If you need anything to take part comfortably, tell us.
+>
+> [Your name, role and company]
 
-Subject: Invitation to participate in a research session — [$incentive amount] thank you gift
+## Thanks, but No
 
-Hi [Name],
-
-Thanks for completing our survey! Based on your responses, we'd love to invite you to a [duration] session where we'll ask you about your experience with [topic — keep vague].
-
-**Details:**
-- **When:** [Date/time options]
-- **Where:** [Location or video call link]
-- **Duration:** [Length]
-- **Thank you gift:** [$Amount gift card]
-
-Would any of these times work for you? If so, just reply and I'll send a calendar invite.
-
-Thanks,
-[Your name]
+> Hi [Name], thanks for filling in our form. We have enough people for this study. We'll delete your answers on [date]. If you'd like to hear about future studies, reply and we'll keep your email.

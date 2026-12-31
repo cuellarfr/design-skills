@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- The button from microinteraction-walkthrough.md. Nothing is sent: the connection is simulated. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favorite button | Example</title>
+<style>
+  * { box-sizing: border-box; }
+  body { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #fff; }
+  h1 { font-size: 1.75rem; }
+  h2 { margin: 0; font-size: 1.25rem; }
+  :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+  .recipe { padding: 1rem; border: 1px solid #767676; border-radius: .5rem; }
+  button { min-height: 44px; padding: .5rem .875rem; border: 1px solid #767676; border-radius: .375rem; color: #222; background: #fff; font: inherit; cursor: pointer; }
+  button:hover { background: #f2f2f2; }
+  button:active { background: #e0e0e0; }
+  #favorite { display: inline-flex; gap: .5rem; align-items: center; }
+  #favorite svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: #b00020; stroke-width: 2; }
+  #favorite[aria-pressed="true"] { border-color: #b00020; }
+  #favorite[aria-pressed="true"] svg { fill: #b00020; }
+  #message { min-height: 1.5rem; margin: .75rem 0 .5rem; }
+  fieldset { margin-top: 2rem; border: 1px solid #767676; border-radius: .5rem; }
+  label { display: block; padding: .25rem 0; }
+  .hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (prefers-reduced-motion: no-preference) {
+    #favorite[aria-pressed="true"] svg { animation: pop 200ms cubic-bezier(0, 0, 0, 1); }
+    @keyframes pop { from { transform: scale(.7); } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Favorite button</h1>
+  <article class="recipe">
+    <h2>Tomato soup</h2>
+    <p>Six ingredients, 30 minutes.</p>
+    <button type="button" id="favorite" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.5 4.4 12.9a4.8 4.8 0 0 1 6.8-6.8l.8.8.8-.8a4.8 4.8 0 0 1 6.8 6.8z"/></svg>
+      <span>Favorite<span class="hidden"> tomato soup</span></span>
+    </button>
+    <p id="message" role="status"></p>
+    <button type="button" id="retry" hidden>Try again</button>
+  </article>
+
+  <fieldset>
+    <legend>Connection</legend>
+    <label><input type="radio" name="net" value="normal" checked> Normal (0.2 seconds)</label>
+    <label><input type="radio" name="net" value="slow"> Slow (3 seconds)</label>
+    <label><input type="radio" name="net" value="fails"> Fails</label>
+  </fieldset>
+  <p>Saved on the server: <strong id="server">no</strong>. Requests sent: <strong id="requests">0</strong>.</p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let saved = false;    // what the server has
+  let wanted = false;   // what the person chose last
+  let busy = false;
+  let hinted = false;
+
+  function request() {
+    const net = document.querySelector('[name="net"]:checked').value;
+    $('requests').textContent = Number($('requests').textContent) + 1;
+    return new Promise((resolve, reject) => {
+      setTimeout(net === 'fails' ? reject : resolve, net === 'slow' ? 3000 : 200);
+    });
+  }
+
+  function show(text, retry = false) {
+    $('message').textContent = text;
+    $('retry').hidden = !retry;
+  }
+
+  function choose(value) {
+    wanted = value;
+    $('favorite').setAttribute('aria-pressed', String(wanted));
+    show('');
+    save();
+  }
+
+  // One request at a time. If the person changes their mind meanwhile, only the last choice is sent.
+  async function save() {
+    if (busy) return;
+    busy = true;
+    while (wanted !== saved) {
+      const sending = wanted;
+      const slow = setTimeout(() => show('Saving…'), 1000);
+      try {
+        await request();
+        saved = sending;
+        $('server').textContent = saved ? 'yes' : 'no';
+        if (wanted === saved) {
+          show(saved && !hinted ? 'Find it later in Favorites.' : '');
+          if (saved) hinted = true;
+        }
+      } catch {
+        if (wanted === sending) {
+          wanted = saved;
+          $('favorite').setAttribute('aria-pressed', String(saved));
+          show(sending ? 'We couldn’t save this favorite.' : 'We couldn’t remove this favorite.', true);
+        }
+      } finally {
+        clearTimeout(slow);
+      }
+    }
+    busy = false;
+  }
+
+  $('favorite').addEventListener('click', () => choose(!wanted));
+  $('retry').addEventListener('click', () => {
+    $('favorite').focus();   // "Try again" is about to disappear
+    choose(!saved);
+  });
+</script>
+</body>
+</html>

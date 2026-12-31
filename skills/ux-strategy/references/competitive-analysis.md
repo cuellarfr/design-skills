@@ -6,7 +6,7 @@ How to research, analyze, and position against competitors. Grounded in Jaime Le
 
 ## Why Competitive Analysis Matters
 
-- Learn what has worked and what hasn't — without repeating others' mistakes
+- See what others have already tried, and how it went
 - Identify gaps and opportunities the market hasn't addressed
 - Understand table-stakes features (what customers expect from everyone)
 - Inform value proposition and positioning
@@ -49,6 +49,16 @@ Traditional competitive analysis misses the most dangerous competitors: solution
 ---
 
 ## Research Process (Levy)
+
+### Before You Start: Rules for Facts
+
+- **Look everything up.** Don't fill in prices, funding, features or ratings from memory
+- **Write the source and date** next to each fact. Prices and ratings can change in weeks
+- **Prefer first-hand sources:** the product itself, its pricing page, its release notes. Reviews show what people complain about, not how common it is
+- **Mark gaps as "not found".** Never estimate a number and leave it unlabeled
+- **Open the product, don't stop at its description.** Similar taglines can hide very different products, and the other way around
+- **Popularity isn't quality or fit.** Stars, downloads and traffic show reach. They don't show who uses it, or for what
+- **Rate only what you've used or seen.** Give a reason for each score, and say who scored it
 
 ### Step 1: Build the Competitor List
 
@@ -104,7 +114,7 @@ A matrix with competitors as columns and attributes as rows. Attributes should c
 | **Customer fit** | Target segment, reviews, satisfaction signals |
 | **Job performance** | How well does it get the customer's main job done? (Rate 1-5) |
 
-Color-code cells: green (strong), yellow (adequate), red (weak), gray (not available).
+Mark each cell as strong, adequate, weak or not found. If you add color, keep the word too.
 
 ### Step 4: Analyze Patterns
 
@@ -114,7 +124,7 @@ Look for:
 
 **Differentiators** — Features only 1-2 competitors have that receive positive customer reception. These are opportunities to adopt or outperform.
 
-**Gaps** — Customer needs (from reviews and interviews) that no competitor addresses well. These are your highest-value innovation opportunities.
+**Gaps** — Customer needs (from reviews and interviews) that no competitor addresses well. These are your best leads. Check that people want them solved before you build on one.
 
 **Over-served areas** — Features that are heavily invested in across the market but that customers rate as low-importance. Competitors are wasting effort here — you can skip or simplify.
 
@@ -191,12 +201,7 @@ Common dimension pairs:
 
 Look for **empty quadrants** — market positions no one occupies. These may be opportunities or may be empty for good reason (validate before pursuing).
 
-### Positioning Statement
-
-Template:
-> For [target customer segment] who [key need/job to be done], [product name] is a [category] that [key differentiator]. Unlike [primary competitor], we [primary advantage].
-
-This should be one sentence. If it takes a paragraph, the positioning isn't clear enough.
+Once you've chosen a position, write it as one sentence. The format is in `value-proposition.md`.
 
 ---
 

@@ -38,11 +38,11 @@ The trio pushed back on "increase MRR" as a product outcome — it's a lagging b
 
 ### Customer Interviews
 
-The trio committed to **two interviews per week** for 4 weeks. They targeted three segments:
+The trio ran **15 interviews in 4 weeks**, about four a week. They spoke with three groups:
 
-- Users who **converted** (signed up, paid) — what worked?
-- Users who **churned during trial** — what failed?
-- Users who are **still in trial** — what are they evaluating?
+- 4 users who **converted** (signed up, paid) — what worked?
+- 8 users who **churned during trial** — what failed?
+- 3 users who are **still in trial** — what are they evaluating?
 
 **Recruiting:** In-product intercept on day 5 of trial ("Would you chat with our product team for 20 minutes? $25 gift card").
 
@@ -53,7 +53,7 @@ Story-based interviewing (Torres). Key questions:
 - "Walk me through what happened from when you first signed up for TaskFlow."
 - "Tell me about a moment when you almost gave up on the trial."
 
-### Key Findings (after 8 interviews)
+### Key Findings (after 15 interviews)
 
 **From churned trial users:**
 1. "I signed up but couldn't figure out how to set up a project the way my team actually works" — 5/8 mentioned this
@@ -120,7 +120,7 @@ Outcome: Increase trial-to-paid conversion (4% → 8%)
 
 | Dimension | Assessment |
 |-----------|-----------|
-| Sizing | 5/8 churned users mentioned this. Affects every trial user |
+| Sizing | 5 of 8 churned users mentioned this. More (6 of 8) mentioned setup effort, but a project that fits from the start would reduce that too |
 | Severity | High — users can't progress without solving this. No effective workaround |
 | Company alignment | Core to the product's value. Solving this helps all segments, not just trial |
 | Market factors | Competitors offer rigid templates. Flexible setup could differentiate |
@@ -131,12 +131,14 @@ Outcome: Increase trial-to-paid conversion (4% → 8%)
 
 ### Quick Competitive Scan
 
-| Competitor | Onboarding Approach | Customization | Time to First Project |
+| Competitor (fictional) | Onboarding Approach | Customization | Time to First Project |
 |-----------|-------------------|---------------|----------------------|
-| Asana | Template gallery + blank project | High flexibility, low guidance | 5-15 minutes (but often misconfigured) |
-| Monday.com | Interactive template wizard | Template-based with modifications | 3-10 minutes |
-| Basecamp | Opinionated defaults, minimal config | Low flexibility, high speed | 2-5 minutes |
-| ClickUp | Feature-rich setup with many options | Very high flexibility, overwhelming | 15-30 minutes |
+| Boardwalk | Template gallery + blank project | High flexibility, low guidance | 12 minutes |
+| Planwise | Template wizard | Template-based with modifications | 7 minutes |
+| Campsite | Opinionated defaults, minimal setup | Low flexibility, high speed | 4 minutes |
+| Everything PM | Feature-rich setup with many options | Very high flexibility, overwhelming | 22 minutes |
+
+*Marcus signed up for each one and timed it on May 6.*
 
 **Gap identified:** No competitor asks "What kind of work does your team do?" and then **configures the project structure automatically**. Everyone either provides templates (user picks and customizes) or blank canvases (user builds from scratch).
 
@@ -168,7 +170,7 @@ Outcome: Increase trial-to-paid conversion (4% → 8%)
 | Assumption | Type | Test | Success Criteria | Result |
 |-----------|------|------|-----------------|--------|
 | Users will answer 5 onboarding questions (won't abandon) | Usability | Prototype test with 10 trial users | 7/10 complete all 5 questions | **8/10 completed** — Pass |
-| Auto-generated project matches user's workflow well enough to use | Desirability | Same prototype test — ask "Would you start working in this project?" | 6/10 say yes | **7/10 said yes** — Pass |
+| Auto-generated project matches user's workflow well enough to use | Desirability | Same prototype test — ask them to add their next real task | 6/10 add one without changing the structure | **7/10 did** — Pass |
 | We can generate useful project structures from 5 answers | Feasibility | Engineering spike — can we map answer combinations to templates? | Cover 80% of agency types | **85% coverage** — Pass |
 
 **Solution B — Live Template Preview:**
@@ -185,7 +187,7 @@ Outcome: Increase trial-to-paid conversion (4% → 8%)
 
 ### Decision
 
-Solution A validated across all three assumptions. Solutions B and C had critical failures. The trio commits to building Solution A — the Guided Setup Interview.
+Solution A passed all three tests. That makes it the best bet, not a sure thing: 10 people in a prototype can't show whether conversion will rise. Solutions B and C had critical failures. The trio commits to building Solution A — the Guided Setup Interview.
 
 ---
 
@@ -231,7 +233,7 @@ Cohort comparison: Users who go through guided setup vs. users who skip to manua
 ## Key Takeaways
 
 1. **The outcome negotiation prevented wasted effort** — "Increase MRR" would have led the trio in a dozen directions. "Increase trial-to-paid conversion" focused the work
-2. **Interviews revealed the real problem** — The team assumed trial churn was a pricing issue. It was a setup friction issue
+2. **Interviews revealed the real problem** — People who left talked about setup, and nobody mentioned price
 3. **Three solutions prevented premature commitment** — Solution B and C seemed promising but failed critical assumptions
 4. **Small, fast tests saved months** — The prototype test for Solution A took 3 days. Building the wrong solution would have taken 6 weeks
 5. **Measurement revealed the next opportunity** — Hitting the target on intermediate metrics but not the final one showed exactly where the funnel still leaks

@@ -1,298 +1,154 @@
-# Analysis & Synthesis
+# Analysis and Synthesis
 
-Techniques for turning raw research data into actionable insights, models, and recommendations. Covers affinity diagramming, thematic analysis, persona creation, opportunity mapping, and mental model construction.
+How to go from raw notes to findings. It covers preparing the data, grouping it, writing findings, and describing groups of people. The path from observations to patterns to recommendations follows Erika Hall (Just Enough Research). Other methods name their authors below.
 
-## The Goal of Analysis
+## Prepare the Data
 
-Turn individual observations into patterns. Turn patterns into insights. Turn insights into recommendations. The output is not a document — it's shared understanding that drives design decisions.
+1. **Give everyone an ID** and remove personal details. Keep the list of names somewhere else
+2. **Collect everything:** transcripts, notes, summaries, photos, task results
+3. **Check the transcripts.** Automatic ones get names, numbers and "can" or "can't" wrong. Listen again to any part you plan to quote
+4. **Write down what the study can't show** before you see the patterns. For example, who isn't in it
 
-## Affinity Diagramming
+## Observations, Meaning, Action
 
-The most fundamental synthesis technique. It externalizes observations and lets patterns emerge through spatial grouping.
+Keep these separate from the first note to the final report.
 
-### Process
+| | What it is | Example |
+|---|---|---|
+| **Observation** | What someone did or said | P5 closed the page when asked to choose Kanban, Scrum or Waterfall |
+| **Meaning** | What you think explains it | The question asks for knowledge that new users don't have |
+| **Action** | What to do | Ask what they want to do, and choose the setup for them |
 
-**Materials needed:**
-- Large room with whiteboard wall space
-- Sticky notes (multiple colors help)
-- Markers
-- Camera to photograph the board
+If someone disagrees with a finding, this shows where: with what happened, with what it means, or with the fix.
 
-**Steps:**
+## Affinity Mapping
 
-1. **Extract observations** from notes, recordings, and transcripts
-   - Write one observation per sticky note
-   - Use the participant's words when possible (direct quotes)
-   - Code each note to its source participant (e.g., "P3" in the corner)
-   - Types of observations: goals, priorities, tasks, motivators, barriers, habits, relationships, tools, environment
+Grouping notes from the bottom up. It's based on a method by the anthropologist Jiro Kawakita, and works for most studies of up to about 15 people.
 
-2. **Place all notes on the wall** without organizing
+1. **Write one observation per note,** with the participant ID. Expect 20 to 50 from an hour
+2. **Read them all** before moving any
+3. **Put together the ones that seem related.** Don't name groups yet. If you work as a team, do this part in silence, so the first person to speak doesn't decide the categories
+4. **Split large groups** and leave odd notes alone. You don't have to place them all
+5. **Name each group with a full sentence** that someone could disagree with
+6. **Count the people** in each group, not the notes
+7. **Look for people who don't fit,** and add them next to the group
 
-3. **Group silently** — team members move notes into clusters without talking
-   - Move notes that seem related together
-   - It's okay to move notes others have placed
-   - Don't create categories first — let them emerge
-   - Aim for 5-15 groups (fewer = too abstract, more = too granular)
+| Weak name | Better |
+|---|---|
+| "Navigation" | "People use search because the menu names mean nothing to them" |
+| "Trust issues" | "People check totals by hand before sending a report" |
+| "Users like templates" | "People who started from a template invited their team on the first day" |
 
-4. **Name each cluster** with an insight statement
-   - Bad: "Navigation" (too generic, just a label)
-   - Good: "Users rely on search because they don't trust the navigation categories"
-   - The name should be a finding, not a topic
-
-5. **Identify relationships** between clusters
-   - Which clusters reinforce each other?
-   - Which are in tension?
-   - Are there cause-and-effect relationships?
-
-6. **Prioritize** based on:
-   - Frequency: How many participants reflected this theme?
-   - Impact: How much does this affect the user's ability to achieve their goal?
-   - Business alignment: Does addressing this serve business goals?
-
-7. **Derive recommendations** from each prioritized insight
-   - What design action does this insight suggest?
-   - What should we do differently?
-   - What should we investigate further?
-
-### Analysis Session Format
-
-**Duration:** 2-4 hours depending on data volume
-
-**Agenda:**
-1. **Context setting (10 min):** Summarize research goals, participants, methods
-2. **Individual review (20 min):** Each team member reviews their notes silently
-3. **Note creation (30 min):** Everyone writes observations on sticky notes
-4. **Silent grouping (20 min):** Place and cluster notes without talking
-5. **Group discussion (30 min):** Walk through clusters, debate groupings, name themes
-6. **Insight generation (30 min):** Write insight statements for each cluster
-7. **Prioritization (20 min):** Vote on most impactful insights
-8. **Action planning (20 min):** Identify recommendations and next steps
+**How to tell a group is real:** it has observations from several people, you can name someone who doesn't fit, and it would change a decision.
 
 ## Thematic Analysis
 
-A more structured alternative to affinity diagramming, useful for larger data sets.
+A slower and more traceable way, for larger studies or ones that others will examine closely. It follows the six phases described by Virginia Braun and Victoria Clarke.
 
-### Process
+1. **Get to know the data.** Read it all twice, with notes
+2. **Label it.** Mark each relevant passage with a short code, such as `checks by hand`
+3. **Look for themes** among the codes
+4. **Check the themes** against the passages, and then against all the data
+5. **Define each theme** in two or three sentences, with what it doesn't include
+6. **Write it up** with quotes
 
-1. **Familiarize** — Read through all data twice
-2. **Code** — Tag relevant segments with descriptive codes
-3. **Search for themes** — Group codes into broader themes
-4. **Review themes** — Check that themes accurately represent the data
-5. **Define themes** — Write a clear description of what each theme captures
-6. **Report** — Select compelling extracts that illustrate each theme
+Keep a list of codes with a definition and an example for each. If two people label the data, have both do the same transcript first, and discuss where they differ.
 
-### Coding Framework
+## Analyzing With an Agent
 
-When coding observations, tag them with:
-- **Behavior codes:** What users do (actions, workarounds, habits)
-- **Attitude codes:** What users think and feel (beliefs, frustrations, desires)
-- **Context codes:** Environmental factors (tools, constraints, relationships)
-- **Process codes:** Sequences and workflows (steps, triggers, decision points)
+Agents are fast at labeling and finding passages. They also smooth over differences, make patterns look tidier than they are, and sometimes quote things nobody said.
 
-## Persona Creation
+**Go one participant at a time:**
 
-A persona is a fictional user archetype — a composite model from research data that represents a group of needs and behaviors. Good personas might be the most useful and durable outcome of user research.
+1. Read the whole transcript
+2. Write observations in a table: ID, observation, exact quote, and where it is
+3. Save it, then move on to the next person
+4. Group only after every transcript is done
+5. For each group, search all the transcripts for people who contradict it
+6. **Search the source for every quote.** Remove any that isn't there word for word
+7. **Recount every number** from the table
 
-### How Many Personas?
+**What a person should do:**
+- Read at least two full transcripts, and compare their own notes with the table
+- Question the groups. "What would you leave out?" is a good start
+- Decide what it means for the product
 
-As few as possible while representing all relevant behavior patterns. Typically 3-5 for a product.
+Say in the report that an agent helped, and what a person checked.
 
-### Persona Elements
+## Write Findings
 
-1. **Photo:** A real, relatable photo — not stock photography
-2. **Name:** Something that fits the demographic naturally
-3. **Demographics:** Realistic without stereotyping
-4. **Role:** Closely matching one of your research participants
-5. **Quote:** An actual verbatim quote from interviews that embodies a core belief or attitude
-6. **Goals:** 3-4 key goals the product will serve or relate to
-7. **Behaviors and habits:** Specific, habitual behaviors that define this persona's pattern
-8. **Skills:** Level of technical expertise and domain experience
-9. **Environment:** Physical, social, and technological context affecting their product use
-10. **Relationships:** People who influence their decisions or are affected by them
-11. **Frustrations:** Current pain points and barriers
-12. **Motivations:** What drives their behavior
+> **[What people do, in one sentence]**
+> **Evidence:** who, how many, and one or two quotes
+> **Meaning:** why it probably happens
+> **Doesn't fit:** who was different
+> **Recommendation:** what to do, or what to find out next
+> **Confidence:** high, medium or low, and why
 
-### Creating Personas from Research Data
+**Before:** "Users are overwhelmed by onboarding (65%)."
 
-1. Review all interview data and look for behavioral patterns
-2. Identify behavioral variables (e.g., frequency of use, tech comfort, decision-making style)
-3. Map participants along these variables
-4. Identify clusters of similar participants
-5. Create one persona per cluster
-6. Flesh out with real data from participants in that cluster
-7. Validate with the team — do these feel real?
+**After:**
+> **The question about methods stops people who don't know the terms.**
+> **Evidence:** 4 of 8 people (P1, P5, P6, P8). Three of them never came back. "I didn't know what Scrum was." (P5)
+> **Meaning:** setup asks for a decision people can't make yet
+> **Doesn't fit:** P2 has used similar tools and had no trouble
+> **Recommendation:** ask what they want to do, and set up the board for them
+> **Confidence:** medium. The pattern is clear, but it's eight people
 
-### Scenarios
+**How confident?**
 
-If personas are your characters, scenarios are your plots. Each scenario tells how a persona interacts with your system to meet their goals.
-
-**Use scenarios to:**
-- Flesh out requirements
-- Explore potential solutions
-- Validate proposed solutions
-- Create usability test scripts
-
-**Format:** "When [persona] is [context/trigger], they want to [goal] so they [action sequence]. They feel [emotion] when [outcome]."
-
-## Opportunity Mapping
-
-### Opportunity Solution Tree
-
-A visual framework for mapping the path from business outcomes to customer opportunities to solutions.
-
-**Structure:**
-```
-Desired Outcome (business metric the team can influence)
-├── Opportunity 1 (customer need/pain point/desire)
-│   ├── Solution A
-│   │   ├── Assumption test 1
-│   │   └── Assumption test 2
-│   └── Solution B
-│       └── Assumption test 3
-├── Opportunity 2
-│   ├── Solution C
-│   └── Solution D
-└── Opportunity 3
-    └── Solution E
-```
-
-**Rules:**
-- The desired outcome is a product metric, not a business metric (the team must be able to directly influence it)
-- Opportunities come from research — they are customer needs, pain points, and desires
-- Break large opportunities into smaller sub-opportunities until they're actionable
-- Generate 15-20 solutions per opportunity before evaluating (volume drives quality)
-- Choose a target opportunity that is a "leaf node" (no children) before ideating solutions
-- Test assumptions, not whole ideas — what must be true for this solution to work?
-
-### Prioritizing Opportunities
-
-Consider:
-- **Opportunity size:** How many users are affected?
-- **Market factors:** Is this a growing need? Are competitors addressing it?
-- **Company factors:** Do we have the capability? Does it align with strategy?
-- **Customer factors:** How painful is this? How frequently encountered?
-
-## Mental Model Construction
-
-A mental model diagram represents the user's cognitive space — how they think about a domain, organized into tasks, beliefs, and feelings.
-
-### Process
-
-1. Conduct user research (interviews, contextual inquiry)
-2. Create an affinity diagram from the data
-3. Place affinity clusters into stacks representing the user's cognitive space
-4. Group stacks around the tasks or goals they relate to
-5. Map your product's features underneath, aligned to the user's model
-6. Gaps between the user's model and your features = opportunities
-
-### Using Mental Models
-
-- "Intuitive" design = design that matches the user's mental model
-- Where your product aligns with the mental model → reinforce
-- Where your product diverges from the mental model → either adapt the design or plan for learning
-- Where the mental model has no coverage → opportunity for new features
-
-## Behavioral Audience Segments
-
-Behavioral segments group people by how they *think* about a domain — not by demographics. Two people with the same job title, age, and industry may reason completely differently about the same activity. Behavioral segments surface these differences and give design teams a foundation for supporting distinct intents.
-
-### How They Differ from Personas
-
-| Aspect | Persona | Behavioral Segment |
-|---|---|---|
-| **Based on** | Demographics + goals + behaviors | Reasoning, reactions, guiding principles |
-| **Source data** | Interviews, surveys, analytics | Deep listening sessions, empathy data |
-| **Scope** | Product-specific | Broader than any single product |
-| **Primary use** | Design decisions, user stories | Strategy, direction, conceptual basis |
-| **Typical count** | 3-5 | 2-8 (emerges from data) |
-
-### Building Behavioral Segments
-
-1. **Develop empathy first** — Conduct deep listening sessions with 10-30 people. Focus on their reasoning, emotional reactions, and guiding principles about a purpose broader than your product
-2. **Pick out concepts** — From each session, extract reasoning, reactions, and guiding principles. Write summaries starting with a verb
-3. **Look for patterns across people** — Group similar reasoning patterns. Let segments emerge bottom-up from the data, not from predefined categories
-4. **Name each segment by intent** — The name should describe how this group thinks, not who they are. "Cautious evaluators who need proof before committing" not "Enterprise buyers"
-5. **Validate boundaries** — Each segment should have distinct guiding principles. If two segments reason the same way, merge them
-
-### Using Behavioral Segments
-
-- **Inspire direction** — Segments reveal which types of reasoning your product supports well and which it ignores. This shapes strategy, not just features
-- **Expand angles** — Instead of jumping to the obvious solution, segments help you see the problem from multiple reasoning styles
-- **Customize support** — Different segments may need different flows, messaging, or onboarding paths — not because of who they are, but because of how they think
-- **Complement personas** — Use behavioral segments for strategic direction; use personas for tactical design decisions. They work together
-
-### Segments vs. Personas: When to Use Which
-
-| Situation | Use |
+| Level | When |
 |---|---|
-| Defining product strategy and direction | Behavioral segments |
-| Writing user stories and designing flows | Personas |
-| Understanding *why* users behave differently | Behavioral segments |
-| Communicating user needs to stakeholders | Personas (easier to share) |
-| Both available | Use segments to inform persona creation |
+| **High** | Several people, no one contradicts it, and another source agrees, such as analytics |
+| **Medium** | Several people, from one kind of data |
+| **Low** | One or two people, or the evidence is mixed. Present it as a question |
 
----
+## Describe Groups of People
 
-## Journey Map Synthesis
+### Personas
 
-### When to Create Journey Maps
+A persona is a short description of a group of people who behave alike. The idea comes from Alan Cooper. Use `templates/persona-template.md`.
 
-After you have:
-- Interview data from 5+ participants about the same experience
-- A clear understanding of the stages of the experience
-- Observations about emotions, pain points, and touchpoints at each stage
+1. **List what varies** in the data: how often they do the task, who they do it for, how much they know, what they're afraid of
+2. **Place each participant** on each line
+3. **Find people who are close together** on several lines
+4. **Write one persona for each cluster,** using real behavior and quotes
+5. **Check the differences.** If two personas would need the same design, join them
 
-### Journey Map Structure
+Two to four are usually enough. Leave out age, gender, photos and hobbies unless they change how someone uses the product, because they invite stereotypes. Say how many people each one comes from, and the date.
 
-**Header:**
-- Customer name/persona
-- Scenario description
-- Goals and expectations
+**Without research,** you can write down what the team believes, but call it an assumption-based persona and list what to check.
 
-**For each stage:**
+### Thinking Styles
 
-| Element | Description |
-|---|---|
-| **Goal** | What the user is trying to accomplish |
-| **Actions** | What the user does |
-| **Touchpoint** | What parts of the product/service are involved |
-| **Thinking** | What the user is thinking |
-| **Feeling** | Emotional state (use a sentiment curve) |
-| **Pain points** | Frustrations and barriers |
-| **Opportunities** | How we can improve this stage |
-| **Ownership** | Who on the team is responsible |
+Indi Young groups people by how they think while pursuing a purpose, not by who they are. The same person can change style depending on the situation.
 
-### Empathy Map
+- **Based on:** the reasoning, reactions and principles from deep listening
+- **Names:** describe the thinking, such as "Wants proof before starting", not "Enterprise buyer"
+- **Use them for:** deciding who to support, and seeing who your product ignores
 
-A quicker synthesis tool for articulating what you know about a user type.
+Use personas for designing a flow, and thinking styles for choosing a direction. Don't try to do both in one document.
 
-**Four quadrants:**
-1. **Says** — Direct quotes and statements from research
-2. **Does** — Actions and behaviors observed
-3. **Thinks** — Thoughts, beliefs, concerns (may not be explicitly stated)
-4. **Feels** — Emotional state throughout the experience
+### Mental Model Diagrams
 
-**Center:** The user's goals and needs
+Another of Young's methods (Mental Models). It shows what people think and do above a line, and what your product offers below it.
 
-## Reporting Insights
+1. Collect short summaries of what people do and think
+2. Group them into towers, and the towers into larger areas
+3. Under each tower, list the features and content that support it
+4. Look for towers with nothing below them, and features with nothing above them
 
-### Insight Statement Format
+The first are opportunities. The second may not be needed.
 
-A good insight statement has three parts:
-1. **Observation:** What we saw (the pattern)
-2. **Interpretation:** What it means (the why)
-3. **Implication:** What we should do about it (the design direction)
+### Journeys
 
-**Example:**
-- **Observation:** 4 of 5 participants ignored the sidebar navigation and used search instead
-- **Interpretation:** The navigation categories don't match users' mental models for finding content
-- **Implication:** We should restructure navigation using terminology from card sort results, and make search more prominent as a primary navigation strategy
+If the data follows people through stages, a journey map may show it better. Use the `journey-mapping` skill if it's installed.
 
-### Recommendation Format
+## Check Before Sharing
 
-Each recommendation should include:
-- **Finding:** The insight it addresses
-- **Severity:** Critical / High / Moderate / Low
-- **Recommendation:** Specific action to take
-- **Effort estimate:** Small / Medium / Large
-- **Evidence:** Which participants, how many, supporting quotes
+- [ ] Every finding names the participants it comes from
+- [ ] Every quote matches the source
+- [ ] No percentages from small samples
+- [ ] Each finding says who doesn't fit, or that nobody did
+- [ ] Observation, meaning and action are separate
+- [ ] Nothing identifies a participant
+- [ ] You say what the study can't show

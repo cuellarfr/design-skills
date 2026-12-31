@@ -8,10 +8,10 @@ The JTBD framework for understanding markets from the customer's perspective. Gr
 
 Five principles unite the various JTBD approaches (Kalbach):
 
-1. **Customer-centricity** — People employ products to get their job done, not to interact with your organization
-2. **Stability** — Jobs are stable over time even as technology changes. "Get from point A to point B" hasn't changed in centuries; the solutions have
-3. **Progress** — People seek solutions that enable them to get more of their job done, quicker and easier
-4. **Predictability** — Making the job the unit of analysis makes innovation more predictable
+1. **Look at the person's goal** — Nobody wants to deal with your company. They want something done, and your product is one way to do it
+2. **Jobs outlast products** — People sent messages by letter, then fax, then email. The job stayed the same while the tools changed
+3. **People switch to get further** — They choose a new solution when it helps them finish more of the job, with less time or effort
+4. **A job is a steadier target** — If you know the job and where it goes wrong, you can judge an idea before building it
 5. **Universality** — JTBD applies across all organizational functions — product, sales, marketing, support, strategy
 
 ---
@@ -69,7 +69,7 @@ Jobs unfold as a process. Ulwick's 8-stage universal job map:
 
 ### 4. Needs (Why) — Desired Outcomes
 
-Needs are formulated as desired outcome statements with four elements:
+Write each need as a desired outcome statement. It has four parts:
 
 ```
 [Direction] + [Measure] + [Object] + [Clarifier]
@@ -120,15 +120,12 @@ Survey job performers on each desired outcome:
 ### Opportunity Score
 
 ```
-Opportunity = Importance + (Importance - Satisfaction)
+Opportunity = Importance + max(Importance - Satisfaction, 0)
 ```
 
-| Score | Interpretation |
-|-------|---------------|
-| > 15 | Extreme opportunity — major underserved need |
-| 12-15 | High opportunity — strong candidate for innovation |
-| 10-12 | Moderate opportunity — worth investigating |
-| < 10 | Low opportunity — adequately served or not important enough |
+Satisfaction above importance counts as zero, so it never lowers the score. With importance 9 and satisfaction 4, the score is 9 + 5 = 14.
+
+**Use the scores to rank needs within the same survey.** Published cutoffs for a "high" score vary from one source to another, so don't treat a number like 10 or 12 as a pass mark. With a small sample, treat the ranking as a hint and check it in interviews.
 
 ### Opportunity Landscape
 
@@ -169,7 +166,8 @@ Work backward from the moment of purchase/adoption:
 
 **Strategic implications:**
 - To accelerate adoption: Amplify push (make current pain visible) and pull (make new value tangible)
-- To reduce churn: Reduce anxiety (offer migration support, trials, guarantees) and increase habit (make your product part of the daily workflow)
+- To help people switch to you: Reduce anxiety (migration support, trials, an easy way back) and make old habits easy to carry over (familiar shortcuts, imports)
+- To keep the customers you have: Fix what pushes them away, and become part of their routine. Don't make leaving harder. That traps people without giving them a reason to stay
 
 ---
 

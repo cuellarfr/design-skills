@@ -16,7 +16,7 @@ A visual diagnosis guide. When you see these symptoms, here's what's wrong and h
 Every metric treated as equally important. No visual hierarchy applied to data.
 
 ### Diagnosis
-- **Violated:** Hick's Law (too many choices), Visual Hierarchy, Miller's Law
+- **Violated:** H8 (Minimalist Design), Visual Hierarchy, Von Restorff Effect
 - **What's happening:** Designer included every metric stakeholders requested without prioritizing
 
 ### Fix
@@ -56,7 +56,7 @@ All data collected at once. No consideration for user effort or progressive disc
 5. **Inline validation:** Validate as users go, not all at the end
 
 ### Metric to Track
-**Before:** Form completion rate. **After:** Expect 25-40% improvement by reducing fields and adding steps.
+Form completion rate, and the field where people leave. Measure both before the change, so you can tell what it did.
 
 ---
 
@@ -76,9 +76,9 @@ Visual minimalism prioritized over discoverability. Designer optimized for aesth
 - **What's happening:** Icon-only nav requires recall (memorization); hidden nav requires discovery
 
 ### Fix
-1. **Add text labels to icons** — Research consistently shows icon+label outperforms icon-only
-2. **Show primary navigation persistently** — Don't hide the top 5-7 navigation items
-3. **Use a collapsible sidebar** — Collapsed = icons + labels on hover. Expanded = icons + labels always
+1. **Add text labels to icons** — Only a few icons, such as search and home, are widely understood without one
+2. **Show primary navigation persistently** — Don't hide the sections people use most
+3. **Use a collapsible sidebar** — Expanded by default, with icons and labels. Let people collapse it once they know the icons
 4. **Test with 5 users:** Show them the nav and ask them to find [feature]. If 3+ fail, the nav needs work
 
 ### Decision Framework
@@ -205,7 +205,7 @@ No visual cue that content continues. False floor created by a section that look
 | "I don't know if it worked" | No feedback | H1, Doherty Threshold | Add confirmation state |
 | "I can't go back" | No undo/escape | H3, User Control | Add undo, back, cancel |
 | "This button doesn't match that button" | Inconsistency | H4, Consistency | Audit and unify |
-| "I accidentally deleted it" | No error prevention | H5, Error Prevention | Add confirmation or undo |
+| "I accidentally deleted it" | No error prevention | H5, Error Prevention | Add undo. Confirm only if it's permanent |
 | "I can't remember what to type" | Recall required | H6, Working Memory | Show options, provide hints |
 | "The error just says 'invalid'" | Bad error messages | H9 | 4-part error message |
 | "I'm lost" | Poor navigation | Navigation | Add breadcrumbs, active state, page names |

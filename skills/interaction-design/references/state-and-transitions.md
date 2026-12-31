@@ -1,212 +1,140 @@
-# State and Transitions
+# States and Input
 
-State machines for UI, gesture patterns, keyboard interaction, drag-and-drop, and responsive behavior.
+How to find every state, draw how they change, and make them work with keys, touch and different screens.
 
----
+## Which States?
 
-## State Machines for UI
+| For | Check |
+|---|---|
+| **A control** | Default, hover, focus, pressed, disabled, loading |
+| **A field** | Empty, focused, filled, wrong, read-only |
+| **Something you choose** | Off, on, mixed (some of the group are on) |
+| **A list or table** | Loading, empty, one, many, no results, some selected, failed |
+| **A screen** | First use, loading, normal, partly failed, offline, no permission |
+| **Something being saved** | Not saved, saving, saved, failed |
+| **Data that changes** | Current, updating, new data waiting, out of date |
 
-### Why State Machines
+**Three that people forget:** the second time someone presses, what happens if they leave halfway, and what they see when they come back.
 
-Most interaction bugs are **state bugs**: the UI shows something that shouldn't be possible, or transitions between states are missing or broken. Modeling interactions as state machines prevents this by making states explicit and transitions enumerable.
+Keep a record in `templates/state-inventory-template.md`.
 
-### Anatomy of a State Machine
+## State Machines
 
-```
-States:         The finite set of conditions the UI can be in
-Events:         User actions or system events that trigger transitions
-Transitions:    Movement from one state to another in response to an event
-Actions:        Side effects that happen during a transition (API calls, animations, data updates)
-Guards:         Conditions that must be true for a transition to occur
-```
+Use one when the same action means different things at different times. For three states in a row, a sentence is enough.
 
-### Building a State Machine
+1. **List the states.** Name each by what's true: "Saving", not "Step 2"
+2. **List what can happen:** what people do, and what the system does
+3. **Fill in a table with every combination**
 
-**Step 1: List all possible states**
+| | Press Save | Edit | It worked | It failed |
+|---|---|---|---|---|
+| **Editing** | Go to Saving | Stay | Can't happen | Can't happen |
+| **Saving** | Ignore | Keep it, and save again after | Go to Saved | Go to Failed |
+| **Saved** | Ignore | Go to Editing | Can't happen | Can't happen |
+| **Failed** | Go to Saving | Go to Editing | Can't happen | Can't happen |
 
-For a form submission:
-```
-Idle → Editing → Validating → Submitting → Success → Error
-```
+The table shows what a drawing hides: every empty cell is a decision nobody made.
 
-**Step 2: List all events**
+4. **Look for dead ends.** Every state needs a way out
 
-```
-user_types, user_submits, validation_passes, validation_fails,
-server_responds_ok, server_responds_error, user_retries, user_resets
-```
+**Things that change separately** go in separate diagrams. If the form can be saving while the connection is lost, don't create "saving-offline-menu-open".
 
-**Step 3: Define transitions**
+**States inside states:** in a statechart, an idea from David Harel, "Signed in" can contain "Reading" and "Editing". Signing out then works from both, and you draw it once.
 
-| From State | Event | To State | Action |
-|-----------|-------|----------|--------|
-| Idle | user_types | Editing | Enable submit button |
-| Editing | user_submits | Validating | Run client-side validation |
-| Validating | validation_passes | Submitting | Send API request |
-| Validating | validation_fails | Editing | Show inline errors |
-| Submitting | server_responds_ok | Success | Show success message |
-| Submitting | server_responds_error | Error | Show error + retry option |
-| Error | user_retries | Submitting | Resend API request |
-| Error | user_resets | Idle | Clear form |
-| Success | user_resets | Idle | Clear form |
+In Mermaid, use `stateDiagram-v2`. Render it before you hand it over.
 
-**Step 4: Verify impossible states**
+## Content That Updates by Itself
 
-Check that the machine prevents nonsensical combinations:
-- Can't submit while already submitting (no transition from Submitting on user_submits)
-- Can't show success and error simultaneously (they're different states)
-- Can't edit while submitting (Submitting only transitions on server events)
+News, messages, prices, dashboards: the page changes while someone is using it.
 
-### Parallel States
+| What changes | Do |
+|---|---|
+| **A number or a status,** in the same place | Change it there. Nothing else moves |
+| **New items,** and people are at the top and not using the list | Add them |
+| **New items,** and people are further down, or have the focus in the list | Say that there are new ones, and wait until they ask |
+| **Something they're editing** | Never overwrite it. Say that it changed, and show both versions |
+| **Something that was removed** | Keep its place until they move on, and say it's gone |
 
-Some UI elements have independent state dimensions that operate simultaneously:
+**When an update fails:**
 
-```
-Form State:       Idle | Editing | Submitting | Success | Error
-Connection State: Online | Offline | Reconnecting
-Sidebar State:    Open | Closed
-```
+1. Keep the content, and say when it's from: "Couldn't update. News from 14:32"
+2. Offer "Try again", and say if it will also try by itself
+3. **Save the time of the last update that worked,** not of the last try. Otherwise old data counts as new
+4. If only one part failed, say which
 
-These run in parallel. The form can be in "Editing" while the connection is "Offline" and the sidebar is "Closed." Model them as separate machines, not one combined machine (which would have state explosion).
+**Check these too:**
 
-### Nested States (Statecharts)
+- **Relative times keep counting.** "5 min ago" is wrong ten minutes later
+- **Focus:** if the control people are on disappears, move the focus somewhere near
+- **Screen readers:** announce that there's something new with `role="status"`, not the whole list
+- **Constant changes need a way to pause, hide or slow them down** (WCAG 2.2.2)
+- **Storage can be full or blocked.** The page should work without its saved copy
 
-When a state has sub-states, use David Harel's statecharts:
+**Before:** every 15 minutes, a news page shows a spinner, loads again, and people are back at the top.
+**After:** the page stays still. A bar at the bottom says "New headlines" with a "Show" button.
 
-```
-Authenticated
-├── Dashboard
-│   ├── Overview (default)
-│   └── Detailed
-├── Settings
-│   ├── Profile
-│   └── Notifications
-└── Editor
-    ├── Editing
-    └── Previewing
-```
+**To test it,** scroll down, put the focus on a link, and wait for the update, or move the browser's clock forward. Try it with new data, the same data and a failure.
 
-The user is always in "Authenticated" AND one of its child states. Entering "Authenticated" defaults to "Dashboard > Overview." This reduces the number of transitions needed.
+## Keyboard
 
----
+| Key | Does |
+|---|---|
+| `Tab`, `Shift + Tab` | Next and previous control |
+| `Enter` | Follows a link, presses a button, sends a form |
+| `Space` | Presses a button, checks a box |
+| Arrows | Move inside a group: tabs, menu, radio buttons |
+| `Escape` | Closes what's on top, or cancels |
 
-## Gesture Patterns
+**Decide where focus goes after each action:**
 
-### Touch Gesture Catalog
+| After | Focus goes to |
+|---|---|
+| Opening a dialog | Its first control, or its title if there's a lot to read |
+| Closing it | What opened it |
+| Deleting an item | The next one, or the title of the list if it was the last |
+| Sending a form with errors | The first field with an error, or a summary |
+| Adding an item | The new item, or stay in the field to add another |
 
-| Gesture | Fingers | Motion | Standard Action | Discoverability |
-|---------|---------|--------|----------------|-----------------|
-| **Tap** | 1 | Touch + release | Select, activate | High — visible targets |
-| **Double tap** | 1 | 2 rapid taps | Zoom in, select word | Medium — learned convention |
-| **Long press** | 1 | Touch + hold (>500ms) | Context menu, selection mode, drag start | Low — always provide visible alternative |
-| **Swipe** | 1 | Touch + horizontal/vertical drag | Navigate, dismiss, reveal actions | Medium — hints help on first use |
-| **Drag** | 1 | Touch + move continuously | Reorder, move, resize | Low — needs affordance (handle icon) |
-| **Pinch** | 2 | Two fingers move toward each other | Zoom out | Low — learned convention |
-| **Spread** | 2 | Two fingers move apart | Zoom in | Low — learned convention |
-| **Rotate** | 2 | Two fingers rotate around center | Rotate image/object | Very low — use only for spatial apps |
-| **Edge swipe** | 1 | Swipe from screen edge | System navigation (back, drawer) | Low — platform-specific |
+- Follow the order in which people read
+- Moving through a page with `Tab` never changes anything
+- **Shortcuts:** don't take the ones from the browser or a screen reader. Single letters need a way to turn them off
+- A toolbar can be one stop, with arrows inside. A normal list of links or buttons shouldn't
 
-### Swipe Action Patterns
+## Touch and Mouse
 
-For list items with swipe-to-reveal actions:
+| Gesture | People expect | Always offer |
+|---|---|---|
+| **Tap** | Open, choose | |
+| **Long press** | More options | A menu button |
+| **Swipe on a row** | Quick actions | The same actions inside the item |
+| **Pull down** | Refresh | A button, or update alone |
+| **Pinch** | Zoom | + and − |
 
-| Direction | Convention | Example |
-|-----------|-----------|---------|
-| **Swipe left** | Destructive/secondary action | Delete, archive, dismiss |
-| **Swipe right** | Constructive/primary action | Mark as done, accept, favorite |
-| **Partial swipe** | Reveal action buttons | Show "Delete" and "Archive" buttons |
-| **Full swipe** | Execute most common action | Swipe fully right to mark as read |
+- **Targets:** at least 24 × 24px, and better 44 × 44px for touch
+- **Show what will happen during the gesture,** and let people cancel by going back
+- Don't use the edges of a phone's screen. They belong to the system
+- Nothing important depends on hover. Touch screens don't have it
 
-**Rules:**
-- Show a preview of the action during the swipe (icon + color + label)
-- Provide haptic feedback at the commitment threshold
-- Allow the user to cancel by reversing the swipe before releasing
-- Never make swipe the only way to access an action
+### Dragging
 
-### Drag and Drop
+1. **Show that it moves:** a handle, not only a different cursor
+2. **While dragging,** show where it will land
+3. **`Escape` or dropping it outside** puts it back
+4. **Offer two other ways:**
+   - **Clicks or taps,** such as "Move up" and "Move down", or "Move to…". WCAG 2.2 requires a way without dragging (2.5.7)
+   - **Keyboard.** The same buttons usually solve it
+5. **Say the result:** "Milk, 2 of 6"
 
-**During drag:**
-- Element elevates (shadow increase) to show it's "lifted"
-- Ghost/placeholder remains at origin to show where it came from
-- Valid drop targets highlight as the element passes over them
-- Invalid areas dim or show a "forbidden" cursor
+## Small Screens
 
-**On drop:**
-- Element animates to its new position (200-300ms ease-out)
-- Origin placeholder collapses
-- System provides feedback (haptic + visual) confirming the move
+Change how it works, not only how it looks:
 
-**Keyboard alternative:**
-- Select item with Space/Enter
-- Move with Arrow keys
-- Confirm placement with Space/Enter
-- Cancel with Escape
+| Large screen | Phone |
+|---|---|
+| Actions when pointing at a row | A menu in each row |
+| List and detail side by side | List, then detail, and back to the same place |
+| Selecting with `Shift` | A "Select" button |
+| Dragging between columns | "Move to…" |
+| A small pop-up | A panel from the bottom |
 
----
-
-## Keyboard Interaction
-
-### Focus Management
-
-| Principle | Implementation |
-|-----------|---------------|
-| **Visible focus** | 2px focus ring, 3:1 contrast. Never remove `:focus` styles without replacement |
-| **Logical tab order** | Tab follows visual reading order (left-to-right, top-to-bottom in LTR layouts) |
-| **Focus trapping** | Modal dialogs trap focus inside. Tab from last element returns to first. Escape closes |
-| **Focus restoration** | When a modal/popover closes, return focus to the element that opened it |
-| **Skip navigation** | "Skip to main content" link as first focusable element on pages |
-| **Focus on dynamic content** | When content loads or changes, move focus to the new content or announce it |
-
-### Standard Keyboard Patterns
-
-| Key | Standard Action |
-|-----|----------------|
-| **Tab** | Move focus to next interactive element |
-| **Shift+Tab** | Move focus to previous interactive element |
-| **Enter** | Activate focused button/link. Submit form |
-| **Space** | Toggle checkbox/toggle. Activate button. Scroll page (no focused element) |
-| **Escape** | Close modal/popover/dropdown. Cancel current action. Exit mode |
-| **Arrow keys** | Navigate within a component (tabs, menus, radio groups, grids) |
-| **Home/End** | First/last item in a list, menu, or tab set |
-
-### Roving Tabindex
-
-For composite widgets (tab bars, toolbars, menus):
-- The component itself gets one tab stop
-- Arrow keys navigate between items within the component
-- This prevents Tab from walking through every item in a long list
-
----
-
-## Responsive Interaction Behavior
-
-### Adaptation by Input Method
-
-| Input | Characteristics | Design Adjustments |
-|-------|----------------|-------------------|
-| **Mouse** | Precise, hover available, right-click | Small targets OK (min 24px). Hover states. Context menus |
-| **Touch** | Imprecise, no hover, gestures available | Large targets (min 44px). Long-press for context. Swipe gestures |
-| **Keyboard** | Sequential, no pointing | Visible focus, logical tab order, keyboard shortcuts |
-| **Voice** | Hands-free, error-prone | Clear confirmation, undo, disambiguation |
-| **Gamepad** | D-pad navigation, limited buttons | Focus-based navigation, large selection areas, simple actions |
-
-### Adaptation by Screen Size
-
-| Breakpoint | Interaction Changes |
-|-----------|-------------------|
-| **Desktop (>1024px)** | Multi-column layouts. Hover interactions. Side panels. Drag and drop. Keyboard shortcuts prominent |
-| **Tablet (768-1024px)** | Touch-optimized. Larger tap targets. Swipe gestures. Reduced hover dependency. Collapsible panels |
-| **Mobile (<768px)** | Single column. Bottom navigation. Full-screen modals. Sheet-style panels. Pull to refresh. Gesture-heavy |
-
-### Interaction Breakpoints
-
-Some interactions should fundamentally change at certain screen sizes:
-
-| Desktop | Mobile |
-|---------|--------|
-| Hover dropdown menu | Tap to open, tap to close |
-| Drag-and-drop reorder | Hold-to-drag or explicit "Edit order" mode |
-| Right-click context menu | Long-press or "..." overflow button |
-| Multi-select with Ctrl+Click | Selection mode toggle + tap to select |
-| Side-by-side comparison | Swipe between / toggle between |
-| Tooltips on hover | Tap-and-hold or info icon |
+**Don't assume that small means touch, or large means mouse.** Laptops have touch screens, and tablets have keyboards. Support both at every size. Someone who zooms to 400% also gets the small layout.

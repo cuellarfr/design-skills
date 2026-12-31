@@ -1,188 +1,134 @@
-# From Interviews to Insights: A Walkthrough
+# From Interviews to Findings
 
-This example walks through the complete process of turning raw interview data into actionable design insights, using a fictional project: improving the onboarding experience for a project management tool called "TaskFlow."
+How eight interviews become three findings, with every number traceable. TaskFlow, the people and the quotes are all made up for this example. In real work, every line has to come from a real person.
 
----
+## 1. The Study
 
-## Context
+**The situation:** TaskFlow is a project tracker. Analytics show that 55% of new users don't finish onboarding. The team will choose what to fix next month.
 
-**Study:** Generative research for TaskFlow onboarding redesign
-**Method:** Semi-structured interviews (story-based)
-**Participants:** 6 new users who signed up in the past 30 days
-**Goal:** Identify why 55% of new users don't complete onboarding
+**The question:** what stops people from finishing?
 
----
+**First plan:** interview eight people who signed up last month and are using the product.
 
-## Step 1: Raw Interview Data
+**What was wrong with it:** those people finished. They can't explain why others left. So the team changed the plan to four who finished and four who left.
 
-Here are excerpts from three of the six interviews:
+| ID | Situation | Finished? |
+|---|---|---|
+| P1 | Marketing manager, first tool of this kind | Yes, after a break |
+| P2 | Team lead, has used similar tools | Yes |
+| P3 | Freelance designer, works alone | Yes |
+| P4 | Operations coordinator, team of 12 | Yes |
+| P5 | Teacher, plans school events | No |
+| P6 | Event planner, works alone | No |
+| P7 | Freelance translator, works alone | No |
+| P8 | Shop owner, two employees | No |
 
-### P1 — Sarah, Marketing Manager, 2 weeks in
+Each person was asked: "Tell me about the day you signed up. Start with what made you look for a tool."
 
-> "I signed up because my boss told me to. I landed on this screen with like five options and I didn't know which one to pick. I think I clicked 'Create a project' but then it asked me all these questions about methodology — Kanban, Scrum, Waterfall — and I was like, I just want to make a to-do list."
+## 2. What They Said
 
-> "I ended up closing the tab and going back to my spreadsheet. I came back a few days later when I had more time."
+> **P1:** "It asked me Kanban, Scrum or Waterfall. I just wanted a to-do list, so I closed the tab. I came back because my boss wanted us all on it by Friday."
 
-> "The thing is, I still don't really know what half the features do. I basically just use it as a list."
+> **P2:** "Setup was easy, I've used tools like this for years. But it took me ages to find where to invite people. My team was waiting for the link."
 
-### P2 — Dev Lead, 3 weeks in
+> **P3:** "It asked for a company name. I don't have one, so I typed my own name and carried on."
 
-> "The setup was fine for me, I've used Jira and Asana before, so I knew what I was looking for. But when I tried to invite my team, I couldn't figure out where the invite function was. I went to Settings, then Project Settings, then back to the main page... turned out it was under the People icon in the sidebar."
+> **P4:** "I looked for invites in settings, then in project settings. We had a deadline, so I kept looking."
 
-> "My team members had an even harder time. Two of them asked me how to see their tasks. They couldn't find the board view."
+> **P5:** "I didn't know what Scrum was. I thought, this is for software people, and went back to my spreadsheet."
 
-### P3 — Freelance Designer, 1 week in
+> **P6:** "Team name, team size, how does your team work. It's just me. And then the Kanban question. I stopped there."
 
-> "I almost didn't finish signing up because it asked for a company name and I don't have one. I just typed my name but it felt weird. The whole flow seemed designed for teams, not individuals."
+> **P7:** "It wanted me to invite three people before I'd seen anything. I work alone, so I thought it wasn't for me."
 
-> "I wanted to just track my client projects. I don't need sprints or retrospectives. I need deadlines and a way to share progress with clients."
+> **P8:** "I picked one of the three at random and got a board full of words I didn't know. I never opened it again."
 
----
+## 3. Observations
 
-## Step 2: Extract Observations
+One per line, without explanations.
 
-Write one observation per sticky note. Code each to its source participant.
+| # | Who | What happened |
+|---|---|---|
+| 1 | P1 | Closed the tab at the question about methods |
+| 2 | P1 | Came back because of the boss's deadline |
+| 3 | P2 | Had no trouble with setup |
+| 4 | P2 | Took a long time to find how to invite people |
+| 5 | P2 | Had a team waiting for the link |
+| 6 | P3 | Typed their own name as the company |
+| 7 | P4 | Looked for invites in two wrong places |
+| 8 | P4 | Kept going because of a deadline |
+| 9 | P5 | Didn't know the word "Scrum", and left |
+| 10 | P5 | Decided the product was for software people |
+| 11 | P6 | Was asked about a team they don't have |
+| 12 | P6 | Stopped at the question about methods |
+| 13 | P7 | Was asked to invite people, and works alone |
+| 14 | P7 | Decided the product wasn't for them |
+| 15 | P8 | Chose a method at random |
+| 16 | P8 | Didn't understand the board, and never came back |
 
-| # | Observation | Source | Type |
-|---|---|---|---|
-| 1 | Felt overwhelmed by initial choices (5 options on first screen) | P1 | Barrier |
-| 2 | Didn't understand project methodology options (Kanban/Scrum/Waterfall) | P1 | Barrier |
-| 3 | Closed the tab and returned days later | P1 | Behavior |
-| 4 | Uses the tool as a simple to-do list despite full feature set | P1 | Behavior |
-| 5 | Doesn't understand what half the features do after 2 weeks | P1 | Barrier |
-| 6 | Experienced user had no trouble with setup | P2 | Positive |
-| 7 | Couldn't find the invite/People function (looked in Settings first) | P2 | Barrier |
-| 8 | Team members couldn't find the board view | P2 | Barrier |
-| 9 | "Company name" field felt wrong for solo user | P3 | Barrier |
-| 10 | Entire flow felt designed for teams, alienating for individuals | P3 | Barrier |
-| 11 | Doesn't need sprints/retrospectives — needs deadlines and client sharing | P3 | Goal |
-| 12 | Signed up because boss told them to, not self-motivated | P1 | Context |
+## 4. Groups
 
----
+| Group | Observations | People | Finished | Left |
+|---|---|---|---|---|
+| Asked to choose a method they don't know | 1, 9, 10, 12, 15, 16 | P1, P5, P6, P8 (4 of 8) | P1 | P5, P6, P8 |
+| Asked about a team they don't have | 6, 11, 13, 14 | P3, P6, P7 (3 of 8) | P3 | P6, P7 |
+| Continued because someone was waiting | 2, 5, 8 | P1, P2, P4 (3 of 8) | P1, P2, P4 | — |
+| Couldn't find how to invite people | 4, 7 | P2, P4 (2 of 8) | P2, P4 | — |
 
-## Step 3: Group into Themes
+Observation 3 doesn't fit the first group, so it's kept as a counterexample.
 
-After placing all sticky notes on the wall (from all 6 interviews), clusters emerge:
+**What the table shows:** everyone who left is in one of the first two groups. The two people who couldn't find invites both finished. It's a real problem, but it isn't why people leave.
 
-### Cluster A: "The onboarding assumes too much expertise"
-- Observation 2: Didn't understand methodology options
-- Observation 5: Doesn't understand features after 2 weeks
-- [P4]: "I picked Kanban because it sounded familiar but I don't know what it means"
-- [P5]: "The tutorial was about sprints and I don't use sprints"
+With the first plan, it would have looked like one of the main reasons.
 
-### Cluster B: "Key features are hidden"
-- Observation 7: Couldn't find invite function
-- Observation 8: Team members couldn't find board view
-- [P4]: "I didn't know there was a calendar view until my coworker showed me"
-- [P6]: "Where do I add a deadline? I still haven't figured that out"
+## 5. Findings
 
-### Cluster C: "The product assumes you're a team, not an individual"
-- Observation 9: "Company name" field wrong for solo users
-- Observation 10: Flow designed for teams
-- Observation 11: Needs deadlines and client sharing, not sprints
-- [P5]: "I work alone, the collaboration features are just noise for me"
+### 1. The question about methods stops people who don't know the terms
 
-### Cluster D: "Users satisfice rather than explore"
-- Observation 3: Closed tab, returned days later
-- Observation 4: Uses as simple to-do list
-- Observation 6: Experienced user had no trouble (prior mental model)
-- [P6]: "I just picked the first option that seemed okay"
+- **Evidence:** 4 of 8 people (P1, P5, P6, P8). Three of them never came back. "I didn't know what Scrum was." (P5)
+- **Meaning:** setup asks for a decision people can't make yet, and suggests the product is for someone else
+- **Doesn't fit:** P2 knew the terms and had no trouble
+- **Recommendation:** ask what they want to do, and set up the board for them. Let people change it later
+- **Confidence:** medium. The pattern is clear, but it's eight people
 
----
+### 2. Setup tells people who work alone that it isn't for them
 
-## Step 4: Write Insight Statements
+- **Evidence:** 3 of 8 people (P3, P6, P7). Two of them left. "I work alone, so I thought it wasn't for me." (P7)
+- **Meaning:** three steps assume a team: the company name, the team questions and the invitations
+- **Doesn't fit:** P3 works alone too, but found a way around it
+- **Recommendation:** first ask if they work alone or with others, and skip the team steps for people who work alone
+- **Confidence:** medium. All three people who work alone ran into it
 
-Each cluster becomes an insight with three parts: observation, interpretation, and implication.
+### 3. People who got past the problems had someone waiting
 
-### Insight 1: Jargon-heavy onboarding creates a knowledge barrier
+- **Evidence:** 3 of the 4 who finished (P1, P2, P4). "I came back because my boss wanted us all on it by Friday." (P1)
+- **Meaning:** finishing may depend more on outside pressure than on a good setup
+- **Doesn't fit:** P3 finished without anyone waiting
+- **Recommendation:** don't treat finishing as proof that setup works. Compare people who were invited with people who came on their own
+- **Confidence:** low. Nobody who left mentioned it, but they weren't asked
 
-**Observation:** 4 of 6 participants didn't understand project methodology options (Kanban, Scrum, Waterfall) and couldn't distinguish between them. Two picked randomly; one abandoned.
+**Smaller finding:** P2 and P4 had trouble finding invitations. Fix it, but don't expect it to change how many people finish.
 
-**Interpretation:** The onboarding assumes domain knowledge that most non-technical users don't have. It forces a consequential decision (project methodology) at the moment of lowest understanding. This violates the principle that systems should match the user's language and mental model (Jakob's Law, Recognition over Recall).
+## 6. What the Team Can't Say
 
-**Implication:** Onboarding should defer methodology decisions or make them invisible. Ask users about their goals ("track tasks," "manage a team project," "share progress with clients") and map those to appropriate configurations behind the scenes.
+- **How many people each problem affects.** "Half of our users don't know the terms" would be wrong. It was 4 of these 8
+- **What disabled people experience.** Nobody in this study used assistive technology. The next round has to include them
+- **That the fixes will work.** They haven't been tested
 
-**Severity:** High — directly causes abandonment
-**Frequency:** High — 4 of 6 participants
+## 7. Next Steps
 
----
+| What | Why | Time |
+|---|---|---|
+| Check in analytics how many people stop at the question about methods | To find out how common it is | 1 day |
+| Test a prototype without that question, with 5 new people. Include some who work alone | To see if the fix works | 1 week |
+| Compare invited people with people who signed up on their own | To check finding 3 | 1 day |
 
-### Insight 2: Core features lack discoverability
+To compare these with other opportunities, use the `ux-strategy` skill if it's installed.
 
-**Observation:** 5 of 6 participants couldn't find at least one key feature (inviting team members, board view, calendar view, deadlines). Users looked in logical places (Settings, Project Settings) but the features were elsewhere.
+## 8. Before and After
 
-**Interpretation:** The information architecture doesn't match users' mental models for where features should live. The "People" icon in the sidebar is not a strong enough signifier for team management. Users default to Settings for anything configuration-related.
+**Before:** "Users are overwhelmed by onboarding. 50% found it confusing and 25% couldn't find key features. We recommend simplifying the flow and adding tooltips."
 
-**Implication:** Add contextual discovery prompts within workflows (e.g., after creating a project, prompt "Want to invite team members?"). Consider restructuring Settings to include People and View options, or add clear labels to sidebar icons.
+**After:** "People leave when setup asks them to choose a method they don't know, or about a team they don't have. Everyone who left had one of these two problems. Remove the question about methods, and ask first if they work alone. Test it with five people before building it."
 
-**Severity:** High — prevents core feature adoption
-**Frequency:** High — 5 of 6 participants
-
----
-
-### Insight 3: Solo users feel the product isn't for them
-
-**Observation:** 2 of 6 participants were individual users. Both reported the onboarding felt designed for teams. The "Company name" field, collaboration-focused copy, and team methodology options created friction.
-
-**Interpretation:** The product has a one-size-fits-all onboarding that optimizes for the team use case. Solo users represent a meaningful segment but are effectively alienated during first contact. This is a peak-end rule issue — the first impression shapes their entire relationship with the product.
-
-**Implication:** Add a branching question early in onboarding: "Are you working solo or with a team?" Tailor subsequent screens, terminology, and default settings to match. For solo users: hide team features, use "your projects" instead of "workspace," and skip the company name field.
-
-**Severity:** Moderate — doesn't cause abandonment but reduces engagement
-**Frequency:** Moderate — 2 of 6 participants (but may represent a larger unseen segment)
-
----
-
-### Insight 4: Users adopt the minimum viable workflow and stop exploring
-
-**Observation:** 4 of 6 participants use only basic features (task lists) despite the product offering boards, timelines, calendars, and automations. They chose the first approach that worked and stuck with it.
-
-**Interpretation:** This is classic satisficing behavior. Users don't explore because their immediate need is met. The product offers no progressive disclosure or contextual hints to guide users toward more powerful features once they're comfortable.
-
-**Implication:** Implement progressive feature introduction — after users have been active for 1 week, surface contextual suggestions: "You have 15 tasks. Try Board View to see them visually." Avoid tooltip tours on day 1; time guidance to when it's relevant.
-
-**Severity:** Moderate — doesn't prevent task completion but limits product value and retention
-**Frequency:** High — 4 of 6 participants
-
----
-
-## Step 5: Prioritize and Recommend
-
-| Priority | Insight | Severity | Freq. | Tier | Recommendation | Effort |
-|---|---|---|---|---|---|---|
-| 1 | Jargon-heavy onboarding | High | High | 1 | Replace methodology picker with goal-based questions | Medium |
-| 2 | Core features hidden | High | High | 1 | Add contextual prompts + relabel sidebar | Small |
-| 3 | Solo users alienated | Moderate | Moderate | 2 | Add solo/team branching in onboarding | Medium |
-| 4 | Users stop exploring | Moderate | High | 2 | Progressive feature introduction (week 1+) | Large |
-
----
-
-## Step 6: Build the Opportunity Solution Tree
-
-```
-Desired Outcome: Increase onboarding completion from 45% to 75%
-├── Users don't understand initial setup choices
-│   ├── Replace methodology picker with goal questions
-│   └── Offer guided templates based on role
-├── Users can't find key features
-│   ├── Add contextual discovery prompts
-│   └── Restructure sidebar with labels
-├── Solo users feel product isn't for them
-│   └── Add solo/team path branching
-└── Users adopt minimum workflow and stop
-    ├── Progressive feature hints at day 7
-    └── Usage-based suggestions ("You have 15 tasks...")
-```
-
----
-
-## What Made This Analysis Effective
-
-1. **Started with stories, not opinions** — Interview questions asked about actual past behavior
-2. **One observation per note** — Kept things atomic for flexible grouping
-3. **Coded to participants** — Could trace every insight back to specific people
-4. **Named clusters as insights, not topics** — "Jargon-heavy onboarding creates a knowledge barrier" vs. "Onboarding"
-5. **Three-part insight format** — Observation → Interpretation → Implication provides clear logic chain
-6. **Severity + frequency scoring** — Enables objective prioritization
-7. **Connected to UX principles** — Referenced Jakob's Law, satisficing, peak-end rule to strengthen recommendations
-8. **Ended with an OST** — Mapped insights directly to an actionable framework for the team
+The second one says who, why and what to do. It can be checked, and it doesn't turn eight people into percentages.

@@ -1,188 +1,86 @@
 # Microinteractions
 
-The four-part framework in depth, with design patterns for triggers, rules, feedback, and loops/modes. Based on Dan Saffer's Microinteractions.
+One small moment with one purpose: turning something on, saving, setting an alarm. The four parts come from Dan Saffer's Microinteractions.
 
----
+## Trigger
 
-## Triggers in Depth
+What starts it: a person, or the system when something happens.
 
-### Manual Trigger Patterns
+- **The more it's used, the easier it should be to see**
+- **It always does the same thing**
+- **It shows its state** before anyone touches it
+- **It brings information forward:**
 
-| Pattern | Mechanism | Best For |
-|---------|-----------|----------|
-| **Button** | Click/tap to activate | Single, discrete actions (submit, save, send) |
-| **Toggle** | Click/tap to switch between two states | Binary settings (on/off, show/hide, enabled/disabled) |
-| **Slider** | Drag along a track | Continuous value within a range (volume, brightness) |
-| **Stepper** | Click +/- to increment/decrement | Precise numeric input with small range (quantity, font size) |
-| **Gesture** | Swipe, pinch, long-press | Spatial or navigation interactions (swipe to delete, pinch to zoom) |
-| **Voice** | Spoken command | Hands-free contexts, accessibility, smart assistants |
-| **Keyboard shortcut** | Key combination | Frequent actions for power users (Cmd+S, Ctrl+Z) |
-| **Hover** | Cursor enters element area | Preview, tooltip, additional options (desktop only) |
+| Before | After |
+|---|---|
+| Sync | Synced 5 minutes ago |
+| Download | Download (2.3 MB) |
+| Filters | Filters (3) |
+| Notifications | Notifications: only mentions |
 
-### System Trigger Patterns
+**For the system:** what exactly starts it, how often can it happen, and how do people turn it off?
 
-| Pattern | Condition | Example |
-|---------|-----------|---------|
-| **Time-based** | Clock reaches a time, duration expires | Alarm fires, session timeout, scheduled notification |
-| **Location-based** | Device enters/leaves a geofence | "You're near the store" reminder |
-| **State change** | Data or connection state changes | New message received, network restored, download complete |
-| **Threshold** | A value crosses a boundary | Battery below 20%, storage nearly full |
-| **Error detection** | System detects an anomaly | Failed sync, broken link, invalid data |
-| **Inactivity** | User hasn't interacted for N seconds | Auto-save, screen dim, session warning |
+## Rules
 
-### Bringing Data Forward
+Write them as short sentences before you design anything:
 
-The most effective triggers **surface information** from inside the interaction on the trigger itself:
+- [ ] What happens, in order
+- [ ] What it already knows, so it doesn't ask
+- [ ] What isn't allowed, and how people find out
+- [ ] What happens if it's done twice, quickly
+- [ ] What happens if it fails, or takes a long time
+- [ ] When it ends
+- [ ] What it remembers for next time
 
-| Trigger | Without Data | With Data Forward |
-|---------|-------------|------------------|
-| Mail icon | Envelope icon | Envelope icon + "3" badge (3 unread) |
-| Battery indicator | Battery icon | Battery icon + "47%" + charging bolt |
-| Download button | "Download" | "Download (2.3 MB)" |
-| Sync button | Circular arrows | Circular arrows + "Last synced 5 min ago" |
-| Notification bell | Bell icon | Bell icon + red dot (new notifications) |
-| Settings toggle | "Notifications: Settings" | "Notifications: On (3 channels)" |
+**Accept different ways of writing the same thing.** "Next Tuesday" is a date. Show how you understood it, so people can correct it.
 
-This reduces the need to "open to check" — a common source of navigational excise.
+**Prevent mistakes without blocking what's valid.** A list of countries works. A name field that rejects "O'Neill" doesn't.
 
----
+## Feedback
 
-## Rules in Depth
+| What happened | How strong |
+|---|---|
+| What they expected | Show it on the thing itself: the switch moves, the row appears |
+| Something finished elsewhere | A quiet message, and a sign that stays |
+| It didn't work | Text next to the problem, until it's fixed |
+| They're about to lose something | Stop them, and say what |
 
-### Rule Design Checklist
+- **The press itself needs an answer** within a tenth of a second, even if the result takes longer
+- **Less, the more it's repeated.** What's charming once is annoying the fiftieth time
+- **Don't say what they can see.** If the row disappeared, "Deleted" isn't needed. "Undo" is
+- **Personality fits in success, not in problems.** Nobody wants a joke about their lost work
 
-For every microinteraction, define:
+**Sound and vibration** only support what's visible. People turn them off, or can't notice them. Use sound for what needs attention when nobody's looking, and let people turn it off.
 
-- [ ] **What happens** when the trigger fires (the primary action)
-- [ ] **What the user can control** (parameters, options)
-- [ ] **What the user cannot do** (constraints, disabled states)
-- [ ] **The sequence of steps** (if multi-step)
-- [ ] **How the system responds to valid input**
-- [ ] **How the system responds to invalid input** (error prevention first, then error handling)
-- [ ] **What data is used** (pre-filled, remembered, derived)
-- [ ] **How the interaction ends** (what state does the system return to?)
-- [ ] **What the system remembers** (for next time)
+## Loops and Modes
 
-### Smart Defaults
+**Loops** are what repeats: how many times it tries again, how often it refreshes, when it gives up. Always decide when it stops.
 
-| Principle | Example |
-|-----------|---------|
-| **Remember last value** | Last-used save location, last-selected format, last search query |
-| **Use context** | Prefill city from GPS. Default to user's timezone. Suggest recent contacts |
-| **Use frequency** | Most-used option first. Recently-used items at top |
-| **Use the data** | If the user entered a phone number, default country code from their profile |
-| **Progressive defaults** | First time: guide with defaults. Repeat: use the user's previous choices |
+**Over time.** Brandon Schauer calls it the Long Wow: a product that keeps getting better for someone.
 
-**Rule:** If it was worth it to the user to enter it, it's worth it to the application to remember it (Cooper).
+| When | Change |
+|---|---|
+| **First time** | One short hint, where it's needed |
+| **After a while** | No hint. Remembers their choices |
+| **Often** | Offer a shortcut |
+| **After a long break** | Show what changed, and keep their things as they were |
 
-### Error Prevention (Poka-Yoke)
+Don't move things around by yourself because of how people use them. They remember where things were.
 
-Design inputs that make errors impossible:
+**Modes** make the same action do something else, such as "Select" in a photo app. They cause mistakes because people forget they're in one.
 
-| Technique | How | Example |
-|-----------|-----|---------|
-| **Constrained input** | Limit options to valid values | Dropdown instead of free text for country. Date picker instead of text field |
-| **Forgiving formats** | Accept multiple input formats | Phone number accepts "(555) 123-4567" or "5551234567" or "+1 555-123-4567" |
-| **Real-time validation** | Check as user types, not after submit | Email field shows error before user moves to next field |
-| **Smart parsing** | Interpret ambiguous input intelligently | "next tuesday" → Tuesday March 31, 2026 |
-| **Undo over prevention** | Let users act freely, provide easy reversal | Delete immediately + "Undo" toast > "Are you sure?" dialog |
-| **Physical constraints** | Design controls that can't produce invalid states | Slider can't go below 0 or above 100 |
+1. Try to do without it
+2. If you can't, prefer one that only lasts while a key is held, or that ends after one use
+3. If it stays on, make it impossible to miss, with a clear way out
+4. Give people another way if holding a key is hard for them
 
----
+## Check
 
-## Feedback in Depth
+- [ ] You can explain its purpose in one sentence
+- [ ] Its state is clear without touching it
+- [ ] It works when pressed twice, on a slow network, and when it fails
+- [ ] It works with a keyboard, by touch, and without sound or color
+- [ ] It doesn't stop people from doing the next thing
+- [ ] It's still fine the hundredth time
 
-### Visual Feedback Patterns
-
-| Pattern | Duration | Use Case |
-|---------|----------|----------|
-| **Color change** | 150-300ms transition | State change (active, selected, error) |
-| **Checkmark/icon swap** | 200-400ms | Action confirmation (saved, sent, copied) |
-| **Progress bar** | Duration of process | Determinate processes (upload, download, form completion) |
-| **Spinner** | Until complete | Indeterminate processes (loading, searching) |
-| **Skeleton screen** | Until content loads | Content areas replacing with actual data |
-| **Toast/snackbar** | 3-5 seconds auto-dismiss | Non-critical confirmations ("Item saved," "Link copied") |
-| **Inline message** | Until resolved | Validation errors, field-level guidance |
-| **Badge/dot** | Until acknowledged | Notifications, unread counts, status changes |
-| **Shake/bounce** | 300-600ms | Invalid input, boundary reached |
-| **Highlight/pulse** | 1-2 seconds | Drawing attention to a change or new element |
-
-### Feedback Intensity Scale
-
-Match feedback intensity to message importance:
-
-| Importance | Intensity | Example |
-|-----------|-----------|---------|
-| **Low** (routine confirmation) | Subtle — small icon change, brief toast | "Settings saved" toast |
-| **Medium** (status change) | Moderate — visible animation, color change | Toggle switch animates on/off |
-| **High** (error, warning) | Strong — persistent message, accent color, icon | Inline error message with red border |
-| **Critical** (data loss risk) | Maximum — modal, blocking, requires action | "Unsaved changes will be lost. Save now?" |
-
-### Auditory Feedback Guidelines
-
-- **Use sound to reinforce, not replace** visual feedback — some users have sound off
-- **Short sounds** (50-200ms) for confirmations — longer sounds for completion
-- **Positive sounds** for success (ascending tone). **Neutral sounds** for alerts. Avoid harsh negative sounds
-- **Provide volume control** and a mute option for all sounds
-- **Don't play sounds for repeated routine actions** — a sound for every keystroke becomes maddening
-
-### Haptic Feedback Guidelines
-
-- **Light tap** — Routine confirmation (toggle, selection)
-- **Medium tap** — Boundary reached (end of scrollable list, slider endpoint)
-- **Heavy tap** — Error or significant event (failed action, important alert)
-- **Pattern** — Specific notification type (different vibration for message vs. call)
-
----
-
-## Loops and Modes in Depth
-
-### Long Loops (The Long Wow)
-
-Design the interaction across its entire lifecycle:
-
-| Phase | User State | Design Response |
-|-------|-----------|-----------------|
-| **First use** | Uncertain, exploring | Guided defaults, contextual hints, generous feedback |
-| **Learning** (days 2-7) | Building mental model | Reduce guidance, introduce shortcuts, remember preferences |
-| **Regular use** (weeks) | Intermediate, efficient | Streamlined flow, keyboard shortcuts, reduced feedback for known actions |
-| **Return after absence** | Partially forgotten | "Welcome back" re-orientation, highlight what changed, preserve state |
-| **Expert use** (months+) | Power user | Advanced features discoverable, customization, batch operations |
-
-### Progressive Disclosure Over Time
-
-| First Use | After 5 Uses | After 50 Uses |
-|-----------|-------------|---------------|
-| Tooltip hints on all controls | Hints only on less-used controls | No hints (but available on hover) |
-| Onboarding walkthrough | "Tip of the day" (dismissible) | Nothing — user knows the product |
-| Default view with essential options | "Show advanced" toggle remembered | Advanced always visible (if user toggled it) |
-| Confirmation dialogs for destructive actions | "Don't ask again" checkbox | Skip confirmation, rely on Undo |
-
-### Mode Design Rules
-
-1. **Zero modes is ideal** — Can you achieve this without a mode? Try harder
-2. **One mode maximum per microinteraction** — More creates confusion
-3. **Make the mode unmistakable** — If the user can't tell which mode they're in at a glance, the design has failed
-4. **Prefer spring-loaded modes** — Active only while held (long-press for selection mode, Shift for multi-select). Users always know because they're actively holding
-5. **One-off modes auto-revert** — Use for rare, single actions. The mode fires once and returns to normal
-6. **Settings modes on separate screens** — Don't interleave settings with primary interaction
-
----
-
-## Microinteraction Quality Checklist
-
-When reviewing a microinteraction:
-
-- [ ] **Trigger** is discoverable and its state is clear (normal, hover, disabled, updated)
-- [ ] **Data is brought forward** where possible (badges, counts, current values on the trigger)
-- [ ] **Rules** handle valid input, invalid input, empty input, and edge cases
-- [ ] **Smart defaults** reduce work (remembered values, contextual pre-fill)
-- [ ] **Feedback** is proportional to importance (subtle for routine, prominent for errors)
-- [ ] **Visual + auditory + haptic** channels used appropriately (not relying on one alone)
-- [ ] **Feedback doesn't block interaction** (toasts over modals; inline over interrupting)
-- [ ] **Modes** are minimized (0-1) and clearly indicated
-- [ ] **Long loop** considered (first use vs. regular use vs. return)
-- [ ] **Error prevention** precedes error handling (constraints, smart parsing, forgiving formats)
-- [ ] **Undo** is available for destructive actions (instead of confirmation dialogs)
-- [ ] **Keyboard accessible** — interaction works without a mouse/touch
-- [ ] **Reduced motion** alternative exists (instant state change, no animation)
+Specify it with `templates/microinteraction-spec-template.md`.

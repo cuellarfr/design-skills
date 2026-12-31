@@ -114,14 +114,8 @@ What makes customers leave one product for another in this market?
 | [Opportunity 2] | [Evidence] | [Effort] | [Impact] |
 | [Opportunity 3] | [Evidence] | [Effort] | [Impact] |
 
-### Value innovation moves
-
-| Action | What | Why |
-|--------|------|-----|
-| **Eliminate** | [What to drop entirely] | [No one values this — it's industry inertia] |
-| **Reduce** | [What to do less of] | [Market over-invests here relative to customer need] |
-| **Raise** | [What to do much better] | [Underserved by competitors, high customer demand] |
-| **Create** | [What to introduce] | [No one does this, but the job demands it] |
+### What we'd do differently
+[One or two sentences: what we'd drop or do less of, and what we'd do better or first. The full table is in the analysis.]
 
 ---
 
@@ -142,7 +136,7 @@ What makes customers leave one product for another in this market?
 ## Appendix
 
 ### Methodology
-[Brief description: how many competitors analyzed, what sources were used, when the research was conducted]
+[How many competitors were analyzed, which sources were used, and when. List anything that couldn't be confirmed.]
 
 ### Full analysis
 [Link or reference to the complete competitive analysis document, if one exists]

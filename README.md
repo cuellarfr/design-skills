@@ -1,100 +1,84 @@
 # Design Skills for AI Agents
 
-A collection of UX and design skills for [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [Cursor](https://www.cursor.com/), [Codex](https://openai.com/index/introducing-codex/) and other AI Agents. These skills give your AI coding tool deep knowledge of established design frameworks, heuristics, and methodologies — turning it into an informed design partner rather than a generic assistant.
+Seven skills for the design work before and after the screen: deciding what to build, understanding the people it's for, and checking if it works.
 
-Each skill follows the same architecture: a main `SKILL.md` file that works standalone, plus `references/`, `templates/`, and `examples/` directories that provide depth on demand.
+They work with [Claude Code](https://code.claude.com/docs/en/overview), [Codex](https://openai.com/codex/), [Grok Build](https://grok.com/product/build) (formerly Cursor) and many other AI agents. Each one gives your agent methods from established books and frameworks, with the authors credited, and rules to show its evidence instead of making things up.
+
+Each skill has a main `SKILL.md` file that works alone, plus `references/`, `templates/` and `examples/` that the agent opens when it needs them.
+
+Made by [Carlos Cuellar](https://cuellar.fr/about), a lead product designer.
 
 ## Skills
 
 ### UX Research
-Plan, conduct, and analyze user research using proven methodologies.
+Choose the right method, write the plan and materials, and turn real transcripts and test results into findings a team can act on.
 
-Covers generative, evaluative, and continuous discovery research. Includes interview scripting, deep listening for empathy development, usability test planning, participant recruiting, qualitative analysis (affinity diagrams, thematic analysis, behavioral audience segments), and synthesis into personas, journey maps, and opportunity maps.
+Built for agents, which can't interview anyone. It never invents participants or quotes, traces every finding back to the people behind it, and reports who doesn't fit. Also covers consent, privacy, and including disabled people in every study. Draws on Erika Hall, Steve Krug, Teresa Torres, Indi Young, Steve Portigal, Caroline Jarrett, Tomer Sharon, Donna Spencer and the LUMA Institute.
 
-**Key references:** 20+ research methods catalog (with expanded card sorting: exploratory and statistical analysis, dendrograms, content selection, applying results to IA), interviewing techniques and deep listening, usability testing with SUS scoring (full 10-question scale, scoring formula, grade interpretation), workshop facilitation methods (HMW, Creative Matrix, Dot Voting, and 12 more), continuous discovery (Opportunity Solution Trees, assumption testing).
+**Key references:** 15 research methods with what each one can't tell you, interviewing and deep listening, usability testing with SUS scoring, surveys, tests of demand before building, affinity mapping and thematic analysis, personas, weekly customer interviews, and short workshops for making sense of findings.
 
-`14 files` · `~3,800 lines`
+`17 files` · `~2,400 lines`
 
 ### Design Critique & Evaluation
-Evaluate UI designs against usability heuristics, UX laws, interaction patterns, interaction design principles, information architecture, and content quality.
+Review a screen, flow, mockup or live page, and get prioritized findings with evidence and a specific fix for each.
 
-Provides a structured 9-step critique framework grounded in Nielsen's 10 heuristics, 27 UX laws organized by design domain, established usability checks, interaction design principles (product posture, perpetual intermediates, excise audits, orchestration), information architecture evaluation (organization, labeling, navigation, search systems), and UX writing review (usable/useful/responsible lenses, error messages, voice and tone).
+A six-step process built for agents: set the context, take a first look, try the main task, go through six passes, check the evidence, and report the three to five findings that matter most. It separates what was seen from what was inferred, and says what couldn't be checked. Grounded in Nielsen's 10 heuristics, Lidwell, Holden and Butler's Universal Principles of Design, Krug's Don't Make Me Think, and Rosenfeld, Morville and Arango's information architecture.
 
-**Key references:** 50+ interaction patterns catalog with use/don't-use guidance, heuristics and laws deep reference, visual design principles (hierarchy, typography, color, spacing), interaction design principles, IA evaluation (four systems, labeling critique, quick diagnostic), content and UX writing evaluation.
+**Key references:** Heuristics and 28 UX laws with signs that each one is broken, information architecture review (organization, labeling, navigation, search), 46 interaction patterns with when to use them and when not to, deceptive patterns, visual design principles (hierarchy, typography, color, spacing).
 
-`10 files` · `~3,100 lines`
+`9 files` · `~1,800 lines`
 
 ### Accessibility Audit
-Conduct accessibility audits against WCAG 2.2 guidelines.
+Find and fix what stops disabled people from using a page, component or flow, and check it against WCAG 2.2.
 
-A 5-layer audit process (automated, keyboard, screen reader, visual, flow) covering conformance at A, AA, and AAA levels. Identifies issues, assesses severity, provides code fixes, and generates audit reports — plus generation-time prevention for AI-authored UI, which is inaccessible by default.
+Tests in five layers: scan, keyboard, names and states, look, and the whole task. Agents say how they know each thing, keep WCAG failures apart from good practice, and never claim that a page "passes". The report ends with what a person still has to test. Grounded in WCAG and WebAIM, and in the work of Horton and Quesenbery, Kalbag, Byrne-Haber, and Friedman.
 
-**Key references:** Complete WCAG 2.2 checklist reorganized into 11 audit task groups, 15 common issues with before/after code examples, testing tools comparison (axe, WAVE, Lighthouse, Pa11y), static analysis (eslint-plugin-jsx-a11y) and CI gating, keyboard and screen reader test scripts, and a drop-in accessibility rules-file template for AI coding agents (CLAUDE.md, .cursorrules, copilot-instructions.md).
+**Key references:** All 55 level A and AA criteria grouped by task, what isn't a WCAG failure, 14 common problems with code before and after, tests with axe and Playwright, screen reader commands, good practice beyond WCAG, rules for coding agents, a checkout page to audit, broken and fixed, with real test results.
 
-`9 files` · `~2,400 lines`
+`11 files` · `~1,500 lines`
 
 ### Journey Mapping
-Create customer journey maps, service blueprints, experience maps, empathy maps, and other alignment diagrams.
+Turn research into journey maps and service blueprints, and help a team act on them.
 
-Guides diagram type selection across 7 diagram types, content structure, illustration syntax, alignment workshops, and strategic use of diagrams. Grounded in established alignment diagram methodology, Polaine, Løvlie & Reason's service design framework, and Kalbach's mapping methodology.
+Starts from what the team has to decide, then picks the map that fits. Every cell has a source, guesses are marked, and gaps stay empty instead of being filled with something plausible. Agents build a table first, then a web page you can share or print. Grounded in the work of Kalbach, Polaine, Løvlie and Reason, Shostack, Gray, and Young.
 
-**Key references:** Customer journey maps (8 required + 7 optional elements), service blueprints (5 swimlanes, 3 lines, blueprint slices, SERVQUAL/RATER measurement), experience types (transactional/continuous/transformational), service ecology mapping, user story maps (backbone, vertical slicing, walking skeleton), experience prototyping (3 fidelity levels), expectation gap analysis, time as a design object, experience maps and mental models, strategic diagram use (five value types, employee experience alignment, current vs. future state mapping), alignment workshop facilitation (half-day, full-day, and strategic extension formats), JJG's Visual Vocabulary for flow diagramming (complete symbol set, diagram types, pairing patterns with alignment diagrams).
+**Key references:** Journey maps (stages, rows, feelings with evidence, future maps), service blueprints (lanes, finding causes, testing and measuring), experience maps, empathy maps, mental model diagrams and ecosystem maps, building maps in Markdown, HTML and Mermaid, a two-hour workshop plan, a full example from six interviews to three changes.
 
-`11 files` · `~3,600 lines`
+`13 files` · `~1,500 lines`
 
 ### Design Systems
-Build, document, and maintain design systems with design tokens, component specifications, pattern libraries, naming conventions, and governance processes.
+Build, document and look after a design system, and check that products and AI agents follow it.
 
-Covers the full lifecycle of design systems — from interface inventory and consolidation through token architecture, component hierarchy, pattern documentation, and long-term governance. Grounded in Atomic Design methodology, pattern-driven approaches, and real-world systems.
+Starts by counting what a product has, then groups it by purpose to decide what to keep, merge or remove. Agents search before they build, propose new parts instead of adding them silently, and measure contrast instead of assuming it. Grounded in the work of Kholmatova, Frost, Curtis, Welchman, and the Design Tokens Community Group.
 
-**Key references:** Component hierarchy (atoms through pages), 3-tier design token architecture with W3C format, pattern documentation standards, governance models (centralized/federated/hybrid), perceptual patterns (color systems, typography scales, spacing, motion, voice & tone), system maturity model (5 levels).
+**Key references:** Design tokens (levels, names, the 2025.10 format, themes, build), component specs, a working card with an accessible link and button, principles, color and type, systems for AI agents (AGENTS.md, DESIGN.md, Storybook, lint rules, how to test them), who gives input and who decides, versions and removals, design QA in six passes.
 
-`13 files` · `~4,500 lines`
+`17 files` · `~2,000 lines`
 
 ### UX Strategy
-Connect design decisions to business outcomes through competitive analysis, opportunity mapping, Jobs to Be Done, outcome-driven discovery, and UX metrics.
+Decide what to build and why, and connect design work to business results.
 
-Covers the full strategy process — from framing business context through customer discovery, competitive positioning, value proposition design, hypothesis-driven validation, outcome measurement, and ethical responsibility. Integrates Opportunity Solution Trees, JTBD job mapping, HEART framework, Lean UX principles, and Papanek's design responsibility framework.
+Starts from the decision the team has to make, then uses only the frameworks that help. It labels each claim as known, assumed or unknown, looks up competitor facts instead of guessing them, and ends with a recommendation that includes what not to do. Grounded in the work of Torres, Kalbach, Ulwick, Levy, Gothelf and Seiden, Patton, and Papanek.
 
-**Key references:** Outcomes and continuous discovery (OSTs, product trio, interview cadence), competitive analysis (matrix, value innovation, four actions framework, market positioning, competitive briefs), Jobs to Be Done (job mapping, desired outcomes, four forces of switching, JTBD personas), metrics (HEART, North Star, funnel metrics, instrumentation), value proposition design (validation hierarchy, Lean UX loop, MVP strategy, business model alignment), ethical and responsible strategy (harm/access/sustainability checks, shared value creation, designing for underserved populations, ethical assumption testing).
+**Key references:** Outcomes and Opportunity Solution Trees, Jobs to Be Done (job maps, desired outcomes, switch interviews), competitive analysis (comparison matrix, value innovation, positioning maps), value proposition design (canvas, ten types of tests, business models), metrics (HEART, North Star, funnels), story maps, ethical strategy (harm, access and incentives).
 
-`14 files` · `~6,000 lines`
+`14 files` · `~2,500 lines`
 
 ### Interaction Design
-Design microinteractions, product behavior, state machines, motion, and error prevention for digital products.
+Decide and specify how a product behaves, before or after it's built.
 
-Covers the full interaction design process — from microinteraction specification (trigger → rules → feedback → loops/modes) through product posture analysis, narrative structure (storymapping), state inventory audits, excise elimination, motion design, and error prevention hierarchies. Grounded in Cooper's About Face methodology, Saffer's microinteraction framework, and Lichaw's narrative arc approach.
+Starts with objects and actions, then covers flows, states, waiting, mistakes, and every way of using a product, including AI features. Agents use the interface and break it on purpose before they judge it, and say what they tested and what they assumed. Grounded in the work of Cooper, Saffer, Johnson, Prater, Clark and Kindred, Noessel, Friedman, Head, Lichaw, Garrett, and Harel.
 
-**Key references:** Microinteraction four-part framework (triggers, rules, feedback, loops/modes), product postures (sovereign/transient/daemonic), perpetual intermediates, narrative structure in product design (three story types, storymapping, peak-end rule), orchestration and flow, excise types (navigational/modal/cognitive/physical), state design (12 states per element), motion principles (Disney-adapted for UI, timing/easing guidelines), error prevention hierarchy (6 levels), undo patterns, loading patterns, recovery flows.
+**Key references:** User flows (with Garrett's symbols, in Mermaid), state machines, keyboard, touch and dragging, undo or confirm, validation and error messages, loading and recovery, filters, tables and bulk actions, AI tools, chat, copilots and agents, motion and reduced motion, feature specs (template and worked example), a working favorites button to try with a slow or failing connection.
 
-`12 files` · `~5,500 lines`
+`16 files` · `~2,000 lines`
 
-### Design Ops & Handoff
-Run design sprints, manage design-to-development handoff, establish team rituals, documentation standards, and design QA processes.
+### Looking for UX writing?
+This collection used to include a copy of the [UX Writing Skill](https://github.com/content-designer/ux-writing-skill) by content-designer. The original is actively maintained, so install it from there:
 
-Covers the operational side of design — how teams organize work, collaborate with engineering, and ship quality. From 5-day design sprints through handoff specs, critique facilitation, documentation standards, visual QA processes, and scaled-down methods for lean teams. Grounded in Knapp's Sprint methodology, Buley's UX team-of-one framework, and real-world design ops practice.
-
-**Key references:** Design sprints (5-day structure, team roles, remote/mini variations, post-sprint actions), handoff process (maturity levels, complete handoff checklist, annotation standards, spec formats, conflict resolution), team rituals (critique, design-eng sync, design review, retro, cadence planning), documentation standards (file organization, naming conventions, versioning, decision records), design QA (detailed checklist, severity scale, issue filing, acceptance criteria, automated visual regression), scaled-down operations (guerrilla methods, adapted rituals for solo designers, UX advocacy, small wins strategy).
-
-`12 files` · `~6,000 lines`
-
-### UX Writing
-Write clear, concise, user-centered interface copy for digital products.
-
-Covers the full UX writing process — from understanding context through drafting, editing, and testing. Four quality standards (purposeful, concise, conversational, clear), patterns for every UI element type, voice and tone frameworks with context-aware adaptation, formatting and style conventions, accessibility guidelines, and research-backed benchmarks. Originally created by [content-designer](https://content-designer.github.io/ux-writing-skill/).
-
-**Key references:** Four quality standards, UX text patterns (titles, buttons, error messages with 4 types, success messages, empty states, forms, notifications), voice chart template, tone adaptation by emotional state and content type, formatting conventions (capitalization, numbers/dates, tense, abbreviations), accessibility (screen reader optimization, cognitive accessibility, plain language), benchmarks (sentence length, comprehension rates, character limits, reading levels), content usability checklist, error message template, empty state template, onboarding flow template, Figma integration guide.
-
-`10 files` · `~2,800 lines`
-
-### Design Elevation
-Transforms functional visual outputs into polished, professional designs.
-
-Systematically elevates any visual output — dashboards, presentations, reports, web pages, data visualizations — from functional to refined. Built on Tailwind CSS as the canonical design token system, structured through Alla Kholmatova's functional patterns (what users interact with) and perceptual patterns (how the design feels) framework, with data visualization principles grounded in Edward Tufte's work.
-
-**Key references:** Elevation protocol (8-phase systematic process), data visualization principles (data-ink ratio, chartjunk elimination, small multiples, micro/macro readings, layering and separation, graphical integrity), chart selection framework (9 data relationships, 20+ chart types with specific rules), Tailwind-native color systems (categorical, sequential, diverging palettes), typography scales (7 modular scales with context guidance), spacing systems, grid systems (dashboard, magazine, presentation, document), design interrogation checklist (70+ questions across typography, color, layout, data visualization), technique catalog (25+ named techniques), design exemplars (Stripe, Linear, Apple, Swiss Style), enterprise design system references: IBM Carbon, Shopify Polaris, Adobe Spectrum, Salesforce Lightning (complete token tables, component specs, dark/light mode, data viz palettes).
-
-`15 files` · `~8,900 lines`
+```bash
+npx skills add content-designer/ux-writing-skill
+```
 
 ## Installation
 
@@ -104,7 +88,7 @@ Systematically elevates any visual output — dashboards, presentations, reports
 npx skills add cuellarfr/design-skills
 ```
 
-This works with Claude Code, Cursor, Codex, OpenCode, and [40+ other agents](https://github.com/vercel-labs/skills#available-agents). The CLI will detect your installed agents and let you choose which skills to install.
+This works with Claude Code, Codex, Grok Build, OpenCode and [more than 70 other agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). It finds the agents you have, and lets you choose which skills to install.
 
 ```bash
 # List available skills before installing
@@ -122,14 +106,14 @@ npx skills add cuellarfr/design-skills -a claude-code
 
 ### Claude Code — as a plugin
 
-All ten skills also ship as a single Claude Code plugin, which keeps them updatable through `/plugin` and namespaces them under `design-skills:`.
+All seven skills also ship as a single Claude Code plugin, which keeps them updatable through `/plugin` and namespaces them under `design-skills:`.
 
 ```
 /plugin marketplace add cuellarfr/design-skills
 /plugin install design-skills@design-skills
 ```
 
-Skills are model-invoked — Claude loads the right one based on what you're working on. You can also call one directly:
+Claude loads the right skill for what you're working on. You can also call one directly:
 
 ```
 /design-skills:accessibility-audit
@@ -165,6 +149,10 @@ skills/skill-name/
 - **Progressive depth** — Main file is comprehensive standalone; reference files go deeper
 - **Grounded in sources** — Built from established books and frameworks, not invented heuristics
 
+## Author
+
+Design Skills is a personal project by [Carlos Cuellar](https://cuellar.fr/about). There's more work and writing at [cuellar.fr](https://cuellar.fr).
+
 ## License
 
-MIT
+[MIT](LICENSE)

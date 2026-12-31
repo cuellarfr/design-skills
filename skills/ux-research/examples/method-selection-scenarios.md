@@ -1,166 +1,88 @@
-# Method Selection Scenarios
+# Choosing a Method: Eight Situations
 
-Real-world scenarios showing how to choose the right research method. For each situation, we explain the decision rationale and the expected output.
+For each one: what the team will decide, what to do, why, and what the result can't tell them. The situations are made up.
 
----
+## 1. "We have an idea for a product. Where do we start?"
 
-## Scenario 1: "We're building a new product and don't know where to start"
+- **Decision:** whether the problem is worth solving
+- **Do:** interviews with 5–8 people who had the problem recently. Then contextual inquiry with three or four, if the work is complex
+- **Why:** you need to know what people do today, and what it costs them
+- **Don't:** show the idea and ask if they like it
+- **It can't tell you:** how many people have the problem, or if they'll pay
+- **Time:** 2–3 weeks
 
-**Context:** The team has a vague idea about the problem space but hasn't talked to users yet. Stakeholders have opinions about what to build, but no evidence.
+## 2. "We changed the navigation. Does it work?"
 
-**Research type:** Generative / Exploratory
+- **Decision:** whether to build it
+- **Do:** a tree test of the old and new structure with about 50 people each. Then a usability test with 5
+- **Why:** the tree test checks the structure alone. The usability test shows whether the design helps or gets in the way
+- **Don't:** run another card sort. It shows how people group things, not whether they find them
+- **It can't tell you:** whether people will use search instead
+- **Time:** 2 weeks
 
-**Recommended methods:**
-1. **Stakeholder interviews** (first) — Understand business goals, constraints, and internal assumptions
-2. **User interviews** (5-8 per segment) — Discover real needs, goals, and pain points
-3. **Contextual inquiry** (3-5 sessions) — Observe actual behavior in context
+## 3. "People leave during onboarding, and we don't know why"
 
-**Why not usability testing?** There's nothing to test yet. You need to understand the problem before designing solutions.
+- **Decision:** what to fix first
+- **Do:** analytics to find the step where they stop. Then interviews with people who finished *and* people who left. Then a usability test of that step with 5 new people
+- **Why:** the numbers show where, the interviews show what was going on, and the test shows what confuses them
+- **Don't:** talk only to current users. They're the ones who got through
+- **It can't tell you:** how much each fix will help, until you make it
+- **Time:** 3 weeks
 
-**Expected output:** Personas, opportunity map, problem statement, design principles
+The interview part of this one is in `interview-to-insights.md`.
 
-**Timeline:** 3-4 weeks
+## 4. "We can't agree on what to build next"
 
----
+- **Decision:** which customer problem to work on
+- **Do:** write down what each person believes and why. Check it against support tickets and analytics. Then hold five to eight interviews about the point where they disagree
+- **Why:** people often disagree because they're using different evidence
+- **Don't:** ask customers to vote on features
+- **It can't tell you:** which problem fits the business. For that, use the `ux-strategy` skill if it's installed
+- **Time:** 2 weeks
 
-## Scenario 2: "We redesigned the navigation and need to know if it works"
+## 5. "Which of these two designs is better?"
 
-**Context:** The IA team restructured the site navigation based on card sort results. They have a prototype and want to validate before development.
+- **Decision:** which direction to continue with
+- **Do:** a comparative test with 6 people. Half start with A and half with B
+- **Why:** you'll see where each one fails, and can combine the best parts
+- **Don't:** choose the one with more votes. Six people's preferences can't decide it
+- **It can't tell you:** which one will perform better once it's live
+- **Time:** 1 week
 
-**Research type:** Evaluative
+## 6. "We launched three months ago. How is it going?"
 
-**Recommended methods:**
-1. **Tree testing** (20-30 participants) — Validate findability in the new structure without visual design influence
-2. **Usability testing** (5 users) — Test the prototype with realistic task scenarios
+- **Decision:** what to improve next quarter
+- **Do:** analytics for use and return visits. A short survey inside the product with one satisfaction measure. Then interviews with 5–8 people, including some who stopped using it
+- **Why:** the first two show how much, and the interviews explain it
+- **Don't:** report the average alone. Look at who is very happy and who left
+- **It can't tell you:** what people who never tried it think
+- **Time:** 3–4 weeks
 
-**Why tree testing before usability testing?** Tree testing isolates the IA from visual design. If items are unfindable in the tree, no amount of visual polish will fix it.
+## 7. "How does our product fit into people's day?"
 
-**Expected output:** Findability scores per task, completion rates, identified problem areas in the hierarchy
+- **Decision:** which other tools to connect with
+- **Do:** contextual inquiry with 5 people, and a one-week diary study with 10
+- **Why:** people leave out steps they do without thinking. You have to see them
+- **Don't:** send a survey asking which integrations they want
+- **It can't tell you:** how common each tool is. A short survey afterwards can
+- **Time:** 4–5 weeks
 
-**Timeline:** 1-2 weeks
+## 8. "We have two days and no budget"
 
----
-
-## Scenario 3: "Users are dropping off during onboarding but we don't know why"
-
-**Context:** Analytics show 60% of new users abandon during onboarding. The team has hypotheses but no direct user data.
-
-**Research type:** Evaluative + Generative (combined)
-
-**Recommended methods:**
-1. **Analytics review** (first) — Identify exactly where users drop off (which step, which screen)
-2. **Usability testing** (5 users) — Watch new users go through onboarding; identify confusion points
-3. **Post-abandonment interviews** (5-8 users who dropped off) — Understand why they left in their own words
-
-**Why not just A/B testing?** A/B testing tells you which version performs better, but not why users are struggling. You need to understand the problem before testing solutions.
-
-**Expected output:** Step-by-step drop-off analysis, severity-ranked issues, recommendations for each onboarding step
-
-**Timeline:** 2-3 weeks
-
----
-
-## Scenario 4: "The team is arguing about which feature to build next"
-
-**Context:** Product and engineering have different opinions about priorities. There's no user data to settle the debate.
-
-**Research type:** Generative
-
-**Recommended methods:**
-1. **User interviews** (5-8) focused on current workflows and pain points
-2. **Buy a Feature** exercise with 4-8 users — Force trade-off decisions to reveal true priorities
-3. **Opportunity Solution Tree** — Map interview findings to a structured framework for prioritization
-
-**Why not a survey?** Surveys tell you what people say they want. Interviews + Buy a Feature reveal what they actually need and what they'll trade off.
-
-**Expected output:** Prioritized opportunity map, evidence-based feature recommendations
-
-**Timeline:** 2 weeks
-
----
-
-## Scenario 5: "We need quick feedback on two design directions"
-
-**Context:** The team has two competing design concepts for a key flow. They need to decide which direction to pursue before investing in a full prototype.
-
-**Research type:** Evaluative
-
-**Recommended methods:**
-1. **Comparative usability testing** (5 users) — Show both concepts to the same users in alternating order; ask them to complete the same tasks on each
-2. **Preference testing** (after tasks) — Ask which they preferred and why
-
-**Why not A/B testing?** The designs aren't built yet. Comparative usability testing is faster and cheaper at this stage, and you get qualitative data about why one works better.
-
-**Expected output:** Task completion comparison, qualitative preference data, clear recommendation for which direction to pursue
-
-**Timeline:** 3-5 days
+- **Decision:** whether something is badly wrong before release
+- **Do:** an expert review in the morning, and fix what's obvious. Then test with 3 people who don't work on it, using the two most important tasks
+- **Why:** three sessions will show the most serious problems, and you can fix them in time
+- **Don't:** report it as a full study. Say it was quick, and who took part
+- **It can't tell you:** anything about rarer problems, or people unlike those three
+- **Time:** 2 days
 
 ---
 
-## Scenario 6: "We launched 3 months ago and want to know how it's going"
+## When Not to Do Research
 
-**Context:** The product is live with real users. The team wants to understand adoption patterns, satisfaction, and areas for improvement.
+- The decision is already made, and nobody will change it
+- You already have the answer. Read the last study first
+- It's cheap to try and easy to undo. Release it and measure
+- It's a known problem, such as missing labels in a form. Fix it
 
-**Research type:** Causal + Evaluative
-
-**Recommended methods:**
-1. **Analytics review** — Understand actual usage patterns, feature adoption, retention
-2. **Survey** (100+ users) — Measure satisfaction (SUS, NPS), identify top pain points at scale
-3. **Follow-up interviews** (5-8 from survey respondents) — Deep dive into the "why" behind survey patterns
-
-**Why not just analytics?** Analytics tell you what users do, not why. The survey adds breadth; interviews add depth.
-
-**Expected output:** Usage report, satisfaction benchmarks, prioritized improvement roadmap
-
-**Timeline:** 3-4 weeks
-
----
-
-## Scenario 7: "We need to understand how our product fits into users' daily workflow"
-
-**Context:** The team knows users interact with their product alongside many other tools, but doesn't understand the full workflow context.
-
-**Research type:** Descriptive
-
-**Recommended methods:**
-1. **Contextual inquiry** (5-8 sessions) — Visit users in their environment; watch them work
-2. **Diary study** (10-15 users, 1-2 weeks) — Capture daily tool usage and context over time
-3. **Journey mapping** (synthesis) — Visualize the full workflow with touchpoints, emotions, and pain points
-
-**Why contextual inquiry instead of interviews?** People can't accurately describe their workflow from memory. You need to observe it happening.
-
-**Expected output:** Current-state journey map, workflow diagram, integration opportunities
-
-**Timeline:** 3-5 weeks
-
----
-
-## Scenario 8: "We're setting up continuous discovery for the first time"
-
-**Context:** The team wants to move from ad-hoc research to weekly customer touchpoints.
-
-**Recommended setup:**
-1. **Automate recruiting** — Add in-product prompts for research participation
-2. **Weekly story-based interviews** (1 per week minimum) — Focus on actual past behavior
-3. **Maintain an OST** — Update weekly with new opportunities from interviews
-4. **Run assumption tests** — 2-3 small experiments per week
-5. **Monthly synthesis** — Step back and look for patterns across the month's interviews
-
-**Start small:** Even one interview per week is infinitely better than quarterly research. Build the habit first, then scale.
-
-**Timeline:** Ongoing — expect 4-6 weeks to establish the rhythm
-
----
-
-## Quick Decision Matrix
-
-| Situation | Start here | Then consider |
-|---|---|---|
-| Don't know the problem | User interviews | Contextual inquiry |
-| Know the problem, exploring solutions | Usability testing (prototype) | Comparative testing |
-| Validating information architecture | Tree testing, card sort | Usability testing |
-| Measuring live product | Analytics + survey | Follow-up interviews |
-| Settling internal debates | User interviews + Buy a Feature | Opportunity mapping |
-| Quick design feedback | Usability testing (3 users) | Same-day iteration |
-| Understanding full context | Contextual inquiry | Diary study + journey map |
-| Establishing ongoing practice | Weekly interviews | OST + assumption testing |
+Saying so saves more time than any study.

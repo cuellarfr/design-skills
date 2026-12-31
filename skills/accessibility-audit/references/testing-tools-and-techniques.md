@@ -1,331 +1,196 @@
-# Accessibility Testing Tools and Techniques
+# Testing Tools and Techniques
 
-## Automated Testing Tools
+## Before You Start
 
-Automated tools catch ~30-40% of WCAG issues. They're fast and essential, but never sufficient alone.
+- Test the version people will use, with real content
+- List the states: menu open, dialog open, form with errors, empty, loading, dark mode
+- Write down the browser, the size and the date
 
-### Browser Extensions
+## Scans
 
-| Tool | Strengths | Limitations | Best For |
-|---|---|---|---|
-| **axe DevTools** | Low false-positive rate, detailed remediation guidance, WCAG reference links | Doesn't test keyboard or screen reader behavior | Developer daily use, CI/CD |
-| **WAVE** | Visual overlay shows issues in context, shows document structure | Can be noisy on complex pages | Quick visual scan, stakeholder demos |
-| **Lighthouse** (Chrome) | Built into DevTools, scores 0-100, tracks over time | Less detailed than axe, limited criteria | Quick health check |
-| **Accessibility Insights** (Microsoft) | Guided manual testing flow, FastPass + full assessment | Windows/Edge focused | Structured audit process |
-
-### CLI and CI/CD Tools
-
-| Tool | Integration | Use Case |
-|---|---|---|
-| **axe-core** (npm) | Jest, Cypress, Playwright, Storybook | Unit/integration/E2E test suites |
-| **Pa11y** | CLI, CI/CD, dashboard | Automated regression testing |
-| **Lighthouse CI** | GitHub Actions, CI pipelines | Performance + accessibility scoring |
-
-### Color Contrast Tools
-
-| Tool | Use Case |
+| Tool | Good for |
 |---|---|
-| **WebAIM Contrast Checker** | Check specific color pairs |
-| **Chrome DevTools color picker** | Shows contrast ratio inline while inspecting |
-| **Stark** (Figma plugin) | Check contrast during design phase |
-| **Who Can Use** | Shows how colors appear to users with different vision types |
+| **axe DevTools** | Everyday checks, with few false alarms |
+| **WAVE** | Seeing the problems on the page |
+| **Accessibility Insights** | Guided manual checks |
+| **Lighthouse** | A quick look. It runs some of axe's rules |
+| **Pa11y** | Many pages from the command line |
 
-### Automated Testing Integration Example
+**Reading the results:**
+- **Violations** are likely failures. Confirm them
+- **Needs review** (or "incomplete") is work for you, not a pass. Text over an image often ends up here
+- **Best practice** isn't WCAG. In axe, look at the tags: `wcag2a` and `wcag2aa` are criteria, `best-practice` isn't
+- **A score isn't a result.** A page with a Lighthouse score of 100 can be impossible to use with a keyboard
+
+### Run axe in a Real Browser
 
 ```javascript
-// axe-core with Playwright
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('homepage has no critical accessibility issues', async ({ page }) => {
-  await page.goto('/');
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
-    .analyze();
-  expect(results.violations).toEqual([]);
+const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+test('checkout has no detectable failures', async ({ page }) => {
+  await page.goto('/checkout');
+  expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations).toEqual([]);
+
+  // Scan the open dialog too
+  await page.getByRole('button', { name: 'Edit address' }).click();
+  expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations).toEqual([]);
 });
 ```
+
+Leave out the `wcag21` tags and you'll miss every criterion that was added in 2.1.
+
+`jest-axe` checks components without a browser, but it can't check contrast, because nothing is drawn.
+
+## Keyboard
+
+| Key | Does |
+|---|---|
+| `Tab`, `Shift + Tab` | Next, previous |
+| `Enter` | Follows a link, presses a button |
+| `Space` | Presses a button, checks a box |
+| Arrows | Move inside radio buttons, tabs, menus and sliders |
+| `Escape` | Closes a dialog or a menu |
+
+On a Mac, Safari skips links with `Tab` unless you turn it on in its settings, under Advanced.
+
+1. Start at the top, and press `Tab` until the end. Is anything missing, or out of order?
+2. Watch the focus. Does it disappear, or go behind something?
+3. Use each control with its own keys
+4. Open and close each dialog and menu. Where does the focus go?
+5. Submit the form with errors. Can you find them and fix them?
+6. Finish the whole task
+
+### Record It With a Script
+
+An agent can do this and report exactly what happened:
 
 ```javascript
-// axe-core with Jest and jsdom
-import { axe, toHaveNoViolations } from 'jest-axe';
-
-expect.extend(toHaveNoViolations);
-
-test('renders accessible form', async () => {
-  const { container } = render(<LoginForm />);
-  const results = await axe(container);
-  expect(results).toHaveNoViolations();
-});
+// Lists where Tab goes, with the role and name of each stop
+const stops = [];
+for (let i = 0; i < 60; i++) {
+  await page.keyboard.press('Tab');
+  const stop = await page.evaluate(() => {
+    const el = document.activeElement;
+    if (!el || el === document.body) return null;
+    const box = el.getBoundingClientRect();
+    const style = getComputedStyle(el);
+    return {
+      tag: el.tagName.toLowerCase(),
+      text: (el.getAttribute('aria-label') || el.innerText || el.id || '').trim().slice(0, 60),
+      size: `${Math.round(box.width)}x${Math.round(box.height)}`,
+      outline: `${style.outlineStyle} ${style.outlineWidth}`,
+    };
+  });
+  if (!stop) break;
+  stops.push(stop);
+}
+console.table(stops);
 ```
 
----
+Then compare the list with everything that can be clicked. What's in the page but not in the list can't be reached. `outline: none` is only a hint, since focus can also be shown in other ways, so take a screenshot.
 
-## Static Analysis (Linting)
+**Playwright checks names and roles too:** `await expect(page.getByRole('main')).toMatchAriaSnapshot()` saves the accessibility tree and shows when it changes.
 
-Catch a large class of violations before the code ever runs — the earliest, cheapest layer. Essential when UI is written or scaffolded by AI coding agents, which produce semantically broken markup by default (fake `<div>` buttons, non-focusable interactive elements, unlabeled icons).
+## Contrast
 
-### eslint-plugin-jsx-a11y (React/JSX)
+Calculate it from the real colors, including transparency and what's behind:
 
-```bash
-npm install --save-dev eslint-plugin-jsx-a11y
+```javascript
+const lum = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+contrast('#999999', '#ffffff'); // 2.85
 ```
 
-Enable the `recommended` (or stricter `strict`) config, and promote the highest-value rules to `error` so they block, rather than warn:
+**Don't round up.** 4.48:1 fails. For text on a photo, measure the lightest and the darkest areas behind it.
 
-```js
-// eslint.config.js (flat config)
-import jsxA11y from 'eslint-plugin-jsx-a11y';
+## Zoom, Spacing and Movement
 
-export default [
-  jsxA11y.flatConfigs.recommended,
-  {
-    rules: {
-      'jsx-a11y/no-static-element-interactions': 'error',
-      'jsx-a11y/click-events-have-key-events': 'error',
-      'jsx-a11y/alt-text': 'error',
-      'jsx-a11y/anchor-has-content': 'error',
-      'jsx-a11y/aria-props': 'error',
-      'jsx-a11y/aria-proptypes': 'error',
-      'jsx-a11y/role-has-required-aria-props': 'error',
-      'jsx-a11y/label-has-associated-control': 'error',
-    },
-  },
-];
+| Test | How | Look for |
+|---|---|---|
+| **Zoom 200%** | Browser zoom | Text or controls that disappear or overlap |
+| **Reflow** | A window 1280px wide, at 400%. Or 320px wide | Scrolling sideways |
+| **Text spacing** | The script below | Text that's cut off |
+| **Orientation** | Turn the phone or the emulator | A message asking you to turn it back |
+| **Reduced motion** | Developer tools, Rendering | Things that still move |
+| **Forced colors** | Developer tools, Rendering | Icons, borders or selected items that disappear |
+
+```javascript
+const s = document.createElement('style');
+s.textContent = `* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+p { margin-bottom: 2em !important; }`;
+document.head.append(s);
 ```
 
-| Rule | Catches |
-|---|---|
-| `no-static-element-interactions` | Click handlers on non-interactive elements (`<div onClick>`) |
-| `click-events-have-key-events` | Clickable elements with no keyboard handler |
-| `alt-text` | `<img>`/`<area>`/SVG missing a text alternative |
-| `anchor-has-content` | Links with no accessible text |
-| `aria-props` / `aria-proptypes` | Misspelled ARIA attributes or invalid values |
-| `role-has-required-aria-props` | A `role` missing its required ARIA attributes |
-| `label-has-associated-control` | `<label>` not tied to a form control |
+## Screen Readers
 
-**What linting can't catch:** whether an accessible name is *meaningful*, correct focus *order*, live-region behavior, or actual screen-reader output. It validates structure, not experience — pair it with runtime and manual layers.
+**This part is for a person.** An agent can prepare the steps and write down the results, but can't listen.
 
-### Other frameworks
+In [WebAIM's 2024 survey](https://webaim.org/projects/screenreadersurvey10/), the most common were NVDA (used by 66%) and JAWS (61%), both on Windows, then VoiceOver on a Mac (44%). If you can only test one, NVDA is free and widely used. Test on a phone too if people use your product there.
 
-| Framework | Tool |
-|---|---|
-| Vue | `eslint-plugin-vuejs-accessibility` |
-| Angular | Angular template accessibility lint rules (`@angular-eslint`) + Codelyzer |
-| Svelte | `svelte-check` (a11y warnings built into the Svelte compiler) |
-| HTML (any stack) | `html-validate` with accessibility rules, or `axe` in tests |
+| | VoiceOver (Mac) | NVDA (Windows) |
+|---|---|---|
+| **Start or stop** | `Cmd + F5` | `Ctrl + Alt + N`, then `NVDA + Q` to stop |
+| **Next, previous** | `VO + →`, `VO + ←` | `↓`, `↑` |
+| **Press** | `VO + Space` | `Enter` |
+| **List headings, links, landmarks** | `VO + U` | `NVDA + F7` |
+| **Next heading** | `VO + Cmd + H` | `H` |
+| **Next field** | `VO + Cmd + J` | `F` |
+| **Stop talking** | `Ctrl` | `Ctrl` |
 
----
+`VO` is `Ctrl + Option`. `NVDA` is usually `Insert`.
 
-## CI Gating
+**A script to give someone:**
+1. Without looking, find out what page this is and what you can do
+2. Go through the headings. Do they describe the page?
+3. Finish the task
+4. Make a mistake on purpose. How do you find out?
+5. Open and close a dialog. Do you know where you are?
 
-Linting and axe tests only prevent regressions if the build **fails** on violations. Wire all three automated layers into the pipeline and block merges that break them.
+**Someone new to screen readers** can find missing names and silent errors. They can't tell if it's comfortable to use. For that, ask people who use one every day.
+
+## In the Build
+
+1. **Lint:** `eslint-plugin-jsx-a11y` for React, `eslint-plugin-vuejs-accessibility` for Vue, `@angular-eslint` for Angular. Svelte warns by itself
+2. **Components:** axe on each one, in every state
+3. **Main tasks:** the Playwright test above, plus a keyboard test that finishes the task
 
 ```yaml
-# .github/workflows/accessibility.yml
 name: accessibility
 on: [pull_request]
-
 jobs:
-  a11y:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: npm }
+        with: { node-version: 'lts/*', cache: npm }
       - run: npm ci
-
-      # Layer 1: static analysis — no warnings allowed
       - run: npx eslint . --max-warnings 0
-
-      # Layer 2: component tests with jest-axe
-      - run: npm test
-
-      # Layer 3: E2E axe scan on running pages (tagged @a11y)
-      - run: npx playwright test --grep @a11y
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
 ```
 
-**Gating principles:**
-- Run `eslint` with `--max-warnings 0` so a11y warnings can't accumulate.
-- Assert `results.violations` is empty in axe tests — a non-empty array fails the job.
-- Test components in **each interactive state** (e.g. accordion collapsed *and* expanded); a single render misses state-dependent ARIA.
-- Automated CI covers ~70–85% of real-world issues. The remaining 15–30% (meaningful labels, focus order, live regions) still requires manual keyboard + screen reader passes — gate those with a review checklist, not the pipeline.
+**On an old project with many errors,** save today's list and block only new ones. Then make the list shorter every week. If the build fails from the first day, someone will turn it off.
 
----
+## How Long It Takes a Person
 
-## Keyboard Testing
-
-### Setup
-
-1. In macOS System Settings → Keyboard, ensure "Keyboard navigation" is on (formerly "Full Keyboard Access")
-2. In browser, disable any mouse-tracking extensions
-3. Put your mouse out of reach
-
-### Test Script
-
-| Step | Action | Check |
+| | One page | What you get |
 |---|---|---|
-| 1 | Press `Tab` repeatedly from the top of the page | Can you reach every interactive element? Is the order logical? |
-| 2 | Watch for the focus indicator | Is it always visible? Does it have sufficient contrast? |
-| 3 | Press `Enter` on each link | Does it navigate correctly? |
-| 4 | Press `Enter` and `Space` on each button | Does it activate? |
-| 5 | Navigate to a dropdown/select | Can you open it and select an option with arrow keys? |
-| 6 | Navigate to a modal trigger and activate it | Does focus move into the modal? |
-| 7 | Inside the modal, press `Tab` repeatedly | Is focus trapped within the modal? |
-| 8 | Press `Escape` | Does the modal close? Does focus return to the trigger? |
-| 9 | Navigate to a tab component | Can you switch tabs with arrow keys? Tab into the panel? |
-| 10 | Fill out and submit a form | Can you complete the entire form with keyboard? |
-| 11 | If errors appear, can you navigate to each error? | Does focus move to the error summary or first error? |
-| 12 | Check for keyboard traps | Can you always Tab away from every element? |
+| **Quick look** | About 30 minutes | Scan, keyboard, zoom. Enough to find large problems |
+| **Full audit** | Two to four hours | All five layers and the report |
 
-### Common Keyboard Failures
+These are rough estimates. A page with a map, an editor or a calendar takes longer.
 
-| Symptom | Likely Cause | Fix |
-|---|---|---|
-| Can't reach element via Tab | Element is `<div>` or `<span>` without `tabindex="0"` | Use `<button>` or `<a>`, or add `tabindex="0"` with keyboard event handlers |
-| Focus disappears | Focus moved to invisible or off-screen element | Check DOM order, check for `display:none` or `visibility:hidden` on focused elements |
-| Focus trapped in component | No Escape handler, or Tab not cycling correctly | Add keyboard event listeners for Escape and Tab |
-| Custom component doesn't respond to keyboard | Only `onclick` handler, no `onkeydown` | Add `onkeydown` for Enter and Space, or use `<button>` |
-| Focus order doesn't match visual order | CSS reordering (flexbox `order`, grid, `position: absolute`) | Align DOM order with visual order |
+## Before There's Code
 
----
-
-## Screen Reader Testing
-
-### VoiceOver (macOS) — Free
-
-**Essential commands:**
-
-| Action | Keys |
-|---|---|
-| Toggle VoiceOver on/off | `Cmd + F5` |
-| Move to next element | `VO + Right Arrow` (VO = `Ctrl + Option`) |
-| Move to previous element | `VO + Left Arrow` |
-| Activate element | `VO + Space` |
-| Read current element | `VO + F3` |
-| Open Rotor | `VO + U` |
-| Navigate headings | Rotor → Headings, then Up/Down arrows |
-| Navigate landmarks | Rotor → Landmarks, then Up/Down arrows |
-| Navigate links | Rotor → Links, then Up/Down arrows |
-| Navigate form controls | Rotor → Form Controls, then Up/Down arrows |
-| Start continuous reading | `VO + A` |
-| Stop reading | `Ctrl` |
-
-**Quick testing flow:**
-1. Turn on VoiceOver (`Cmd + F5`)
-2. Open the Rotor (`VO + U`), check headings list — are they logical?
-3. Check landmarks list — does the page have banner, navigation, main, contentinfo?
-4. Navigate through the page with `VO + Right Arrow`
-5. On images: does VoiceOver read a useful description?
-6. On form fields: does VoiceOver announce the label?
-7. On buttons/links: does VoiceOver announce the purpose?
-8. Submit a form with errors: does VoiceOver announce the errors?
-9. Open a modal: does VoiceOver announce the dialog title?
-
-### NVDA (Windows) — Free
-
-**Essential commands:**
-
-| Action | Keys |
-|---|---|
-| Toggle NVDA | `Ctrl + Alt + N` |
-| Move to next element | `Down Arrow` (browse mode) |
-| Move to previous element | `Up Arrow` |
-| Activate element | `Enter` |
-| Tab to next interactive | `Tab` |
-| List headings | `NVDA + F7` → Headings |
-| List landmarks | `NVDA + F7` → Landmarks |
-| Next heading | `H` |
-| Next landmark | `D` |
-| Next form field | `F` |
-| Next button | `B` |
-| Next link | `K` (unvisited) or `V` (visited) |
-| Switch browse/focus mode | `NVDA + Space` |
-
-### What to Listen For
-
-| Element | Should Announce | Red Flag |
-|---|---|---|
-| Image | Role + alt text: "Image: Blue headphones" | "Image" (no description) or "IMG_2847.jpg" |
-| Link | "Link: Settings" | "Link" (no text) |
-| Button | "Button: Submit form" | "Button" (no text) |
-| Form field | "Email, edit text" or "Email, required, edit text" | "Edit text" (no label) |
-| Heading | "Heading level 2: Features" | No heading announcement |
-| Checkbox | "Accept terms, checkbox, not checked" | "Checkbox" (no label) |
-| Error | "Error: Email is required" (via alert or live region) | No announcement |
-| Modal | "Dialog: Confirm deletion" | No announcement of dialog |
-
----
-
-## Manual Visual Testing
-
-### Color Contrast Testing
-
-1. **Inspect element** in DevTools → click color swatch → see contrast ratio
-2. **Use WAVE** extension → contrast errors highlighted in red
-3. **Grayscale test:** Apply `filter: grayscale(100%)` to `<html>` in DevTools — can you still distinguish all elements?
-4. **Color blindness simulation:** Chrome DevTools → Rendering → Emulate vision deficiencies
-
-### Zoom and Reflow Testing
-
-| Test | How | Pass Criteria |
-|---|---|---|
-| 200% zoom | `Cmd/Ctrl + +` until 200% | Content readable, functional, no overlap |
-| 400% zoom / 320px reflow | Set browser to 1280px wide, zoom to 400% | Single column, no horizontal scroll (except tables, maps, toolbars) |
-| Text spacing | Use browser extension or bookmarklet to apply: line-height 1.5×, paragraph 2×, word spacing 0.16×, letter spacing 0.12× | No content cut off or overlapping |
-
-### Text Spacing Bookmarklet
-
-Save this as a bookmark and click it on any page to test text spacing compliance (1.4.12):
-
-```javascript
-javascript:void(function(){var s=document.createElement('style');s.textContent='*{line-height:1.5em!important;letter-spacing:0.12em!important;word-spacing:0.16em!important}p{margin-bottom:2em!important}';document.head.appendChild(s)})()
-```
-
-### Reduced Motion Testing
-
-1. macOS: System Settings → Accessibility → Display → Reduce motion
-2. Chrome DevTools: Rendering → Emulate CSS media feature `prefers-reduced-motion: reduce`
-3. Check: Do animations stop or simplify? Does the page still work?
-
----
-
-## Testing Cheat Sheet
-
-### Quick Audit (30 Minutes)
-
-| Time | Layer | What to Do |
-|---|---|---|
-| 0-10 min | Automated | Run axe DevTools, note all violations |
-| 10-20 min | Keyboard | Tab through entire page, check focus visibility and order |
-| 20-25 min | Visual | Check contrast (DevTools), zoom to 200%, check color reliance |
-| 25-30 min | Screen Reader | VoiceOver/NVDA quick scan: headings, landmarks, form labels, images |
-
-### Full Audit (2-3 Hours Per Page)
-
-| Time | Layer | What to Do |
-|---|---|---|
-| 0-15 min | Automated | Run axe + WAVE + Lighthouse, compile unique issues |
-| 15-35 min | Keyboard | Full keyboard navigation, test all interactive components |
-| 35-60 min | Screen Reader | Full page traversal, form completion, error handling, modal interaction |
-| 60-80 min | Visual | Contrast check (all states), zoom 200% + 400%, text spacing, reduced motion |
-| 80-100 min | Content | Alt text quality, heading structure, link text quality, error message quality |
-| 100-120 min | Flow | Complete key user flows (signup, purchase, settings change) with keyboard + screen reader |
-| 120-150 min | Documentation | Write findings, assign severity, draft report |
-
----
-
-## Accessibility Testing in Design Phase
-
-Don't wait until code. Catch issues in design:
-
-| Check | Tool/Method | When |
-|---|---|---|
-| Color contrast | Stark (Figma), WebAIM Contrast Checker | During visual design |
-| Touch target size | Measure in design tool (≥24px AA, ≥44px AAA) | During component design |
-| Focus states | Design focus indicators for every interactive element | During interaction design |
-| Reading order | Mark intended DOM order in design annotations | During layout design |
-| Heading hierarchy | Annotate heading levels on mockups | During content design |
-| Alternative text | Write alt text in design annotations for every image | During content design |
-| Color as information | Check if removing color breaks understanding | During visual design |
-| Error states | Design error messages for every form field | During form design |
+In a design, check contrast, target sizes, color alone, visible labels, error messages and the focus style. Then write down what the design can't show: heading levels, focus order, names of icons, and alt text.

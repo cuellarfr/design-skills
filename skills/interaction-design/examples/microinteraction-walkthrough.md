@@ -1,185 +1,103 @@
-# Microinteraction Walkthrough
+# A Favorites Button
 
-Designing a "Favorite" toggle interaction end-to-end using the four-part framework.
+From the idea to a tested button, with Saffer's four parts. The recipe site is made up, but the button works: open `favorite-button.html` and try it with a slow or failing connection.
 
----
+## 1. The Purpose
 
-## Context
+> Keep a recipe to find it later.
 
-**Product:** A recipe-sharing web and mobile app
-**Feature:** Users can favorite recipes to save them to a personal collection
-**Interaction:** Tapping a heart icon on a recipe card toggles the favorite state
+It's one thing, on or off. If people could also choose a folder, it would be a feature, and need a feature spec.
 
----
+## 2. Trigger
 
-## Step 1: Define the Goal
+A button with a heart and the word "Favorite", on the recipe.
 
-**User goal:** Save a recipe I like so I can find it later.
+| Decision | Why |
+|---|---|
+| **A word next to the heart** | A heart alone could mean "like", which others can see |
+| **The heart is empty or full** | The state is clear before pressing, and not only from its color |
+| **At least 44px high** | Easy to press on a phone |
+| **The word doesn't change** | It's a toggle: `aria-pressed` says if it's on. Changing the word too would say "Unfavorite, pressed", and nobody knows what that means |
 
-This is a binary state toggle — on or off — which makes it a single microinteraction, not a feature.
+**If they aren't signed in,** the button still works. It asks them to sign in, and then saves the recipe they chose. A gray button would only say no.
 
----
+## 3. Rules
 
-## Step 2: Design the Trigger
+1. The heart changes at once, without waiting for the server
+2. The choice is saved in the background
+3. One request at a time. If someone presses several times, only the last choice counts
+4. If saving fails, the heart goes back, and a message says so
 
-### Type
-Manual trigger — user taps/clicks a heart icon.
+**Why change it before it's saved?** It's small, it almost always works, and a mistake costs nothing. For a payment, the answer would be the opposite.
 
-### Placement
-On the recipe card (top-right corner) AND on the recipe detail page (next to the title). Same trigger, same behavior, two locations.
+| What if… | Then |
+|---|---|
+| They press five times quickly | The result matches what they see |
+| It takes over a second | "Saving…" |
+| It fails | "We couldn't save this favorite." · Try again |
+| They leave before it's saved | It's still sent, if possible. If not, the recipe isn't marked next time |
+| The recipe was deleted | It stays in Favorites as "No longer available", so it doesn't vanish without a reason |
 
-### Data Brought Forward
-- **Not favorited:** Empty heart outline
-- **Favorited:** Filled heart in accent color
-- **Favorited count:** "24 saves" text below heart on detail page (social proof)
+The last two aren't in the demo. They need a real server.
 
-The user can see the favorite state without tapping — the filled vs. outline heart communicates status immediately.
+## 4. Feedback
 
-### Trigger States
+| Moment | What people get |
+|---|---|
+| **Press** | The background gets darker |
+| **On** | The heart fills, and grows a little in 200 ms |
+| **Off** | The heart empties. No animation |
+| **Failed** | The heart goes back. The message stays there until they try again or press the button |
 
-| State | Recipe Card | Detail Page |
-|-------|-----------|-------------|
-| **Default (not favorited)** | Outline heart, `color-text-tertiary` | Outline heart, `color-text-secondary`, "Save" label |
-| **Default (favorited)** | Filled heart, `color-feedback-error` (red) | Filled heart, `color-feedback-error`, "Saved" label |
-| **Hover** | Scale to 110%, outline thickens | Scale to 105%, background tint |
-| **Active/Pressed** | Scale to 90% (squash) | Scale to 95% |
-| **Disabled** | 40% opacity (e.g., user not logged in) | 40% opacity + "Log in to save" tooltip |
-| **Loading** | Pulse animation on heart | Pulse animation |
+- **No message when it works.** The full heart already says it. A screen reader says that the button is pressed, so another announcement would repeat it
+- **No sound.** It happens too often
+- **With reduced motion,** the heart fills without growing
 
----
+## 5. Loops and Modes
 
-## Step 3: Design the Rules
+- **First time:** "Find it later in Favorites." Only once
+- **It doesn't try again alone.** People can see that it failed, and decide
+- **No modes**
 
-### Primary Action
-- Tap unfavorited → Favorite the recipe (add to user's collection)
-- Tap favorited → Unfavorite the recipe (remove from collection)
+## 6. States
 
-### Sequence (Favorite)
-1. Heart immediately fills (optimistic UI — don't wait for server)
-2. API request sent to save the favorite
-3. If success: count increments, state is persisted
-4. If failure: heart reverts to outline, brief error toast
-
-### Sequence (Unfavorite)
-1. Heart immediately empties (optimistic UI)
-2. API request sent to remove the favorite
-3. If success: count decrements
-4. If failure: heart reverts to filled, brief error toast
-
-### Smart Defaults
-- If user is not logged in: show heart as disabled. On tap, prompt login (not a full redirect — a sheet/modal). After login, complete the favorite action automatically
-- Count is fetched with the recipe data. No extra request
-
-### Edge Cases
-
-| Edge Case | Handling |
-|-----------|---------|
-| Rapid double-tap | Debounce. Only send the final state after 300ms of no taps. Visual state toggles immediately for each tap |
-| Network failure | Revert visual state. Show toast: "Couldn't save. Try again." Heart returns to previous state |
-| Already favorited on another device | Sync state on load. No conflict — last-write-wins is fine for favorites |
-| Recipe deleted while favorited | Remove from favorites list on next load. No error needed |
-| User taps from notification | Deep-link to recipe detail. Favorite state is correct on load |
-
-### What the System Remembers
-- Favorite state per recipe per user (persistent, server-side)
-- Total favorite count per recipe (cached, eventually consistent)
-
----
-
-## Step 4: Design the Feedback
-
-### Visual Feedback
-
-**Favoriting (outline → filled):**
-1. Heart scales down to 90% (50ms, ease-in) — the "squash"
-2. Heart fills with red while scaling up to 120% (150ms, spring) — the "pop"
-3. Heart settles to 100% (100ms, ease-out) — landing
-4. Brief particle burst around heart (3-5 small hearts or sparkles, 300ms, fade out) — delight
-
-**Total timing:** ~400ms
-
-**Unfavoriting (filled → outline):**
-1. Heart scales down to 95% (50ms, ease-in)
-2. Fill drains (crossfade to outline, 100ms)
-3. Heart returns to 100% (50ms, ease-out)
-
-**Total timing:** ~200ms — unfavoriting is faster and less celebratory. Exit is swift.
-
-### Haptic Feedback (Mobile)
-- **Favoriting:** Medium impact tap at the pop moment (step 2)
-- **Unfavoriting:** Light tap at the drain moment (step 2)
-
-### Auditory Feedback
-None. Favoriting is a frequent, casual action. Sound would become annoying. (Exception: if the product has an explicitly playful brand, a subtle "pop" sound could work — but it must be mutable.)
-
-### Error Feedback
-- Toast appears at bottom: "Couldn't save favorite. Try again." with a retry button
-- Toast auto-dismisses after 5 seconds
-- Heart reverts to previous state with a 150ms crossfade (no jarring snap)
-
----
-
-## Step 5: Design Loops and Modes
-
-### Modes
-**None.** This interaction has no modes. Tapping always toggles. No settings to configure.
-
-### Loops
-- **No retry loop:** If the API call fails, the system does not auto-retry. It reverts the visual state and shows the error toast. The user can tap again to retry manually
-- **Debounce loop:** Rapid taps are debounced to 300ms. The visual state toggles immediately (responsive), but the API call only fires once with the final state
-
-### Long Loop (The Long Wow)
-
-| Phase | Behavior |
-|-------|---------|
-| **First favorite** | After the animation completes, show a brief tooltip: "Find your saved recipes in Favorites." This teaches the user where to access favorites. Show only once |
-| **Regular use** | Standard animation. No tooltip. Fast and quiet |
-| **After 10+ favorites** | On the Favorites page, surface a suggestion: "You've saved 15 desserts. Browse our Dessert collection?" — the system recognizes patterns |
-| **Return after absence** | "Welcome back! You have 23 saved recipes." — reconnect the user to their collection |
-
----
-
-## Step 6: State Machine
-
-```
-[Unfavorited] --tap--> [Saving]
-[Saving] --API success--> [Favorited]
-[Saving] --API failure--> [Unfavorited] + show error toast
-
-[Favorited] --tap--> [Removing]
-[Removing] --API success--> [Unfavorited]
-[Removing] --API failure--> [Favorited] + show error toast
-
-[Unfavorited] --tap (not logged in)--> [Login Prompt]
-[Login Prompt] --login success--> [Saving]
-[Login Prompt] --dismiss--> [Unfavorited]
+```mermaid
+stateDiagram-v2
+  state "Not a favorite" as Off
+  state "On, saving" as SavingOn
+  state "Favorite" as On
+  state "Off, saving" as SavingOff
+  [*] --> Off
+  Off --> SavingOn: Press
+  SavingOn --> On: Saved
+  SavingOn --> Off: Failed, with a message
+  On --> SavingOff: Press
+  SavingOff --> Off: Saved
+  SavingOff --> On: Failed, with a message
 ```
 
-Note: Visual state changes optimistically (immediately on tap), but the actual state machine waits for API confirmation before settling.
+**What the diagram made us ask:** what if someone presses while it's saving? That's how rule 3 appeared.
 
----
+## 7. Test
 
-## Step 7: Accessibility
+Tested in Chromium, with the keyboard, the mouse and axe:
 
-| Requirement | Implementation |
-|-------------|---------------|
-| **Keyboard** | Focus with Tab. Toggle with Enter or Space |
-| **Focus ring** | 2px ring around heart icon, `color-border-focus`, 2px offset |
-| **ARIA** | `role="checkbox"`, `aria-checked="true/false"`, `aria-label="Save [Recipe Name] to favorites"` |
-| **Screen reader** | On toggle: announces "Saved to favorites" or "Removed from favorites" via `aria-live="polite"` region |
-| **Color independence** | State communicated by fill (filled vs. outline) and label ("Save" vs. "Saved"), not just color |
-| **Reduced motion** | Skip scale animation and particle burst. Instant crossfade between filled/outline (50ms opacity transition only) |
-| **Touch target** | 44×44px minimum hit area (heart icon may be visually smaller, but tap target extends) |
+| Test | Result |
+|---|---|
+| `Space` on the button | On at once. Saved after 0.2 seconds |
+| Five quick presses | On. One request, and the server agrees |
+| Four quick presses | Off. Two requests, and the server agrees |
+| Slow connection | "Saving…" after a second |
+| Failing connection | The heart goes back, with a message and "Try again" |
+| "Try again" with the keyboard | It's saved, and focus moves to the favorites button, because "Try again" disappears |
+| Removing it fails | The heart fills again, and the message says it couldn't be removed |
+| Reduced motion | No animation |
+| axe, in three states | No violations |
 
----
+**Not tested:** screen readers, a real phone, and whether people understand that "Favorite" is private.
 
-## Outcome
+## What Made the Difference
 
-This single microinteraction — a heart toggle — touches all four parts of the framework:
-
-- **Trigger:** Heart icon with data forward (filled/outline state), clear states
-- **Rules:** Optimistic UI, debounce, login handling, error recovery
-- **Feedback:** Asymmetric animation (celebratory favorite, swift unfavorite), haptic, contextual errors
-- **Loops/Modes:** No modes (good). Long loop with first-use education and pattern recognition
-
-Total specification: ~2 pages. Implementation: ~1 day. Impact: the difference between a product users tolerate and one they love.
+- The difficult part wasn't the animation. It was pressing twice
+- Each "what if" became a rule before anyone wrote code
+- Not showing a message was also a decision

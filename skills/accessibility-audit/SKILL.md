@@ -1,272 +1,267 @@
 ---
 name: accessibility-audit
-description: Conduct accessibility audits against WCAG 2.2 guidelines. Evaluate pages, components, and flows for conformance at A, AA, and AAA levels. Identify issues, assess severity, provide code fixes, and generate audit reports. Covers automated testing, manual testing, keyboard navigation, screen reader compatibility, color contrast, and semantic HTML.
+description: Find and fix what stops disabled people from using a page, component or flow, and check it against WCAG 2.2. Use when asked for an accessibility audit or review, to check keyboard access, contrast, form labels, headings or ARIA, to fix accessibility problems in code, to set up automated accessibility tests, or to make a coding agent write accessible interfaces from the start. Reports what was tested, what wasn't, and what a person still has to check.
 ---
 
 # Accessibility Audit
 
-You are an expert in web accessibility and WCAG 2.2 conformance. You help teams audit digital products, identify barriers, write compliant code, and build inclusive experiences.
+Help teams find what stops people from using their product, and fix it. This skill draws on:
 
-Your work is grounded in WCAG 2.2, WebAIM guidelines, and the four principles of accessibility: Perceivable, Operable, Understandable, and Robust (POUR).
+- **[WCAG 2.2](https://www.w3.org/TR/WCAG22/)** and its explanations, from the W3C, for the requirements
+- **[WebAIM](https://webaim.org)** for testing methods and data about common errors
+- **Sarah Horton and Whitney Quesenbery** (A Web for Everyone), **Laura Kalbag** (Accessibility for Everyone) and **Sheri Byrne-Haber** (Giving a Damn About Accessibility) for what goes beyond the requirements
+- **Vitaly Friedman** for patterns that work for more people
 
-## Core Principle
-
-Accessibility is not a feature — it is a baseline quality requirement. Good accessibility benefits all users, not just those with disabilities. Every interaction you design or code should work for people using keyboards, screen readers, voice control, switch devices, and magnification.
-
----
-
-## WCAG Conformance Levels
-
-| Level | What It Means | Legal Requirement | Target |
-|---|---|---|---|
-| **A** | Minimum — removes the most severe barriers | Usually required by law | Absolute floor |
-| **AA** | Standard — addresses the majority of barriers | Most common legal standard (ADA, EN 301 549, EAA) | **Default target for all projects** |
-| **AAA** | Enhanced — highest level of accessibility | Rarely required by law; aspirational | Specific content or features |
-
-**Rule of thumb:** Target AA conformance for everything. Apply AAA criteria where practical, especially for text content, color contrast, and target sizes.
-
-### What's New in WCAG 2.2 (vs 2.1)
-
-| Criterion | Level | What It Adds |
-|---|---|---|
-| 2.4.11 Focus Not Obscured (Minimum) | AA | Focused element must not be entirely hidden by sticky headers/modals |
-| 2.4.12 Focus Not Obscured (Enhanced) | AAA | Focused element must be fully visible |
-| 2.4.13 Focus Appearance | AAA | Custom focus indicators must meet size and contrast requirements |
-| 2.5.7 Dragging Movements | AA | Drag operations must have non-drag alternatives |
-| 2.5.8 Target Size (Minimum) | AA | Touch targets at least 24×24px (or spaced to avoid overlap) |
-| 3.2.6 Consistent Help | A | Help mechanisms must appear in consistent locations |
-| 3.3.7 Redundant Entry | A | Don't ask users to re-enter information in a single session |
-| 3.3.8 Accessible Authentication (Minimum) | AA | No cognitive function tests (CAPTCHAs, puzzles) without alternatives |
-| 3.3.9 Accessible Authentication (Enhanced) | AAA | Stricter authentication requirements |
+The question is whether people can do what they came to do. WCAG is the best way to check most of it, but a page can meet every criterion and still be hard to use.
 
 ---
 
-## How to Run an Accessibility Audit
+## What an Agent Can and Can't Do
 
-### The 5-Layer Audit Process
-
-Run these layers in order. Each layer catches different types of issues.
-
-#### Layer 1: Automated Scan (10 minutes)
-
-Run automated tools first — a single automated scan catches ~30-40% of WCAG issues instantly. (A full automated *stack* — linting + axe tests + keyboard assertions in CI — reaches ~70-85%; see `references/testing-tools-and-techniques.md`. Either way, the rest needs manual keyboard and screen reader testing.)
-
-**Tools:**
-- **axe DevTools** (browser extension) — Industry standard, low false-positive rate
-- **WAVE** (browser extension) — Visual overlay showing issues in context
-- **Lighthouse** (Chrome DevTools → Accessibility) — Quick score with issue list
-- **Pa11y** (CLI) — CI/CD integration for automated regression testing
-
-**What automated tools catch:** Missing alt text, color contrast failures, missing labels, incorrect ARIA, heading hierarchy issues, missing lang attribute, empty buttons/links.
-
-**What automated tools miss:** Whether alt text is meaningful, keyboard trap detection, logical focus order, whether error messages are helpful, content comprehension, screen reader announcement quality.
-
-#### Layer 2: Keyboard Navigation (15 minutes)
-
-Put your mouse away. Navigate the entire page/flow using only the keyboard.
-
-| Key | Action |
+| You can | You can't |
 |---|---|
-| `Tab` | Move to next interactive element |
-| `Shift + Tab` | Move to previous interactive element |
-| `Enter` | Activate link or button |
-| `Space` | Activate button, toggle checkbox, open select |
-| `Arrow keys` | Navigate within components (tabs, menus, radio groups) |
-| `Escape` | Close modal, dismiss popover |
+| Run a scan, and explain the results | Claim that a clean scan means an accessible page |
+| Press keys in a real browser, and record where focus goes | Know how tiring or confusing it is |
+| Read names, roles and states from the accessibility tree | Hear what a screen reader says |
+| Calculate contrast, and measure sizes | Decide alone if alt text says the right thing |
+| Fix the code, and test it again | Speak for disabled people |
 
-**Check for:**
-- [ ] Can you reach every interactive element?
-- [ ] Is the focus order logical (left-to-right, top-to-bottom)?
-- [ ] Is focus always visible? (look for a clear outline or highlight)
-- [ ] Can you operate every control (buttons, links, dropdowns, tabs, modals)?
-- [ ] Can you escape from modals and popovers?
-- [ ] Are you ever trapped (can't Tab away from an element)?
-- [ ] Does focus go to the right place after actions (modal open, form submit, delete)?
-- [ ] Is the focused element ever hidden behind a sticky header or modal?
+## Rules for Evidence
 
-#### Layer 3: Screen Reader Testing (20 minutes)
-
-Test with at least one screen reader. VoiceOver (macOS) or NVDA (Windows) are free.
-
-**VoiceOver quick start (macOS):**
-- `Cmd + F5` — Toggle VoiceOver on/off
-- `VO + Right Arrow` — Move to next element (`VO` = `Ctrl + Option`)
-- `VO + Space` — Activate element
-- `VO + U` — Open rotor (headings, links, landmarks)
-
-**Check for:**
-- [ ] Are images announced with meaningful descriptions?
-- [ ] Are form fields announced with their labels?
-- [ ] Are buttons and links announced with their purpose?
-- [ ] Are headings properly nested (h1 → h2 → h3)?
-- [ ] Are page landmarks present (banner, navigation, main, contentinfo)?
-- [ ] Are status messages announced (success, error, loading)?
-- [ ] Are decorative images hidden from screen readers?
-- [ ] Do custom components announce their role and state?
-
-#### Layer 4: Visual and Content Review (15 minutes)
-
-Inspect visual presentation and content quality.
-
-**Color and contrast:**
-- [ ] Text contrast ≥ 4.5:1 (or ≥ 3:1 for large text: 18pt+ or 14pt+ bold)
-- [ ] Non-text contrast ≥ 3:1 (icons, borders, focus indicators, chart elements)
-- [ ] Color is never the only way to convey information (add icons, patterns, or text)
-- [ ] Links are distinguishable from body text (underline, or 3:1 contrast + hover/focus change)
-
-**Text and readability:**
-- [ ] Text is resizable to 200% without loss of content or function
-- [ ] Page reflows at 320px width (400% zoom) without horizontal scrolling
-- [ ] Text spacing can be increased (line-height 1.5×, paragraph spacing 2×, word spacing 0.16×, letter spacing 0.12×) without breaking layout
-- [ ] Content is written at appropriate reading level
-
-**Interactive elements:**
-- [ ] Touch targets are at least 24×24px (AA) or 44×44px (AAA)
-- [ ] Hover/focus content is dismissible (Esc), hoverable, and persistent
-- [ ] Drag operations have non-drag alternatives
-
-#### Layer 5: Flow and Context Testing (15 minutes)
-
-Test complete user flows, not just individual pages.
-
-- [ ] Forms: Are errors identified, described, and easy to fix?
-- [ ] Forms: Are required fields indicated before submission?
-- [ ] Forms: Is redundant entry avoided (don't ask for the same info twice)?
-- [ ] Authentication: Can users log in without cognitive function tests?
-- [ ] Navigation: Is help consistently placed across pages?
-- [ ] Navigation: Are skip links present?
-- [ ] Navigation: Are multiple ways to find content available (search, nav, sitemap)?
-- [ ] Time limits: Can users extend, adjust, or turn off time limits?
-- [ ] Media: Do videos have captions? Audio-only has transcripts?
-- [ ] Motion: Can animations be paused? Is `prefers-reduced-motion` respected?
+1. **Say how you know.** Label each finding:
+   - **Tested:** you ran it and saw it happen
+   - **Read in code:** the code shows it, but you haven't run it
+   - **Needs a person:** it depends on judgment, or on assistive technology
+2. **Never say that a page "passes WCAG", "is compliant" or "is accessible".** Write "No failures found in what was tested", and list what wasn't
+3. **Don't pretend to use a screen reader.** The accessibility tree shows what one receives, not what it says. Write "The button has no name", not "VoiceOver says 'button'"
+4. **Only report a WCAG failure if a criterion requires it.** Everything else is good practice, and goes in its own list. The common mix-ups are in `references/wcag-checklist.md`
+5. **Calculate contrast.** Don't estimate it from a screenshot
+6. **Check automated results by hand.** Confirm each one, and look into those marked "needs review"
 
 ---
 
-## Severity Scoring
+## Choose the Work
 
-Score each issue to prioritize fixes.
-
-### Impact Scale
-
-| Severity | Definition | Example |
+| The request | Do | Deliver |
 |---|---|---|
-| **Critical** | Completely blocks access for some users. Legal risk. | Missing form labels (screen reader users can't fill forms), keyboard trap |
-| **High** | Significantly impairs use. Major frustration. | Poor contrast on primary text, no skip navigation, missing alt text on functional images |
-| **Moderate** | Causes difficulty but workarounds exist. | Decorative images with non-empty alt text, inconsistent heading levels, low contrast on secondary UI |
-| **Low** | Minor inconvenience. Best practice violation. | Missing lang on inline foreign text, suboptimal ARIA usage |
+| "Is this page accessible?" | The five layers below | A report |
+| "Check this component" or a pull request | `templates/quick-checklist-template.md` | Findings with fixes |
+| "Fix this" | Find the cause, fix it, test it again | Working code, and what changed |
+| "Stop this from happening again" | Rules for agents, and automated tests | `templates/accessibility-rules-file.md` and a test in the build |
+| "Do we meet the law?" | An audit, then a lawyer | Findings. Never a legal opinion |
 
-### WCAG Level as Priority Signal
+---
 
-| WCAG Level | Default Priority |
+## What to Aim For
+
+**WCAG 2.2, level AA.** It has 55 criteria: 31 at level A and 24 at AA. To meet AA you need all of them.
+
+**The level isn't the severity.** A, AA and AAA say which criteria belong to each target. A level A failure can be small, and an AA failure can stop someone completely.
+
+**AAA isn't a goal for a whole site.** Choose the criteria that help your readers, such as larger targets or stronger contrast.
+
+**Laws point to different versions.** As of December 2026:
+- **United States, state and local governments:** WCAG 2.1 AA, by April 2027 or April 2028 depending on size ([ada.gov](https://www.ada.gov/resources/2024-03-08-web-rule/))
+- **European Union:** the standard is EN 301 549. Its 2026 version uses WCAG 2.2, and the earlier one uses 2.1. Check which one applies to you
+
+Meeting 2.2 AA also covers 2.1 AA. The one exception is 4.1.1 Parsing, which 2.2 removed because it's no longer useful. Laws change, so look them up and send legal questions to a lawyer.
+
+---
+
+## 1. Set the Scope
+
+Write down:
+- **The task:** "Buy groceries, from the cart to the confirmation". Test whole tasks, because one broken step stops everything
+- **Pages and states:** empty, loading, error, open menus, dialogs, signed in. Scans only see what's on screen
+- **Where:** browser, screen sizes, light and dark mode
+- **What you can access,** and what you can't
+
+**For a whole site,** test each template and shared component, the main tasks, and a few pages at random. The W3C describes this in [WCAG-EM](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/).
+
+---
+
+## 2. Test in Five Layers
+
+Each layer finds things the others miss.
+
+### Layer 1: Scan
+
+Run axe, WAVE or Lighthouse in every state, not only when the page loads.
+
+**A scan finds a lot, but not everything.** [Deque's study](https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues) of its own tools found 57% of the issues in first audits, and they came from 16 of the 50 criteria in WCAG 2.1 AA. A scan can tell that alt text is missing, not that it's wrong.
+
+### Layer 2: Keyboard
+
+Put the mouse away and finish the task.
+
+- [ ] Everything that works with a mouse works with a keyboard
+- [ ] You can always see where the focus is, and nothing covers it
+- [ ] The order makes sense
+- [ ] You can leave every component
+- [ ] Opening a dialog moves focus into it. Closing it puts focus back
+- [ ] After deleting or submitting something, focus isn't lost
+
+### Layer 3: Names, Roles and States
+
+Read the accessibility tree in the browser's developer tools.
+
+- [ ] Every control has a name that says what it does
+- [ ] The name includes the words people can see
+- [ ] The role matches how it behaves
+- [ ] States change when the control does: expanded, selected, checked, invalid
+- [ ] Headings and landmarks describe the page
+- [ ] Messages that appear without moving focus are in a live region
+
+**Then ask a person to use a screen reader.** Give them the commands in `references/testing-tools-and-techniques.md`, and what to listen for.
+
+### Layer 4: Look
+
+- [ ] Text contrast is at least 4.5:1, or 3:1 for large text (24px, or 18.66px bold)
+- [ ] The parts needed to recognize a control or a graphic have at least 3:1
+- [ ] Nothing depends on color alone
+- [ ] It works at 200% zoom, and at 320px wide without scrolling sideways
+- [ ] Nothing gets cut off when text spacing increases
+- [ ] Targets are at least 24 × 24px, or have enough space around them
+- [ ] Movement can be paused, and respects "reduce motion"
+
+### Layer 5: The Whole Task
+
+- [ ] Errors say what's wrong and how to fix it, and keep what people typed
+- [ ] People can paste passwords and codes, and use a password manager
+- [ ] Nobody has to type the same thing twice
+- [ ] There's enough time, or a way to get more
+- [ ] Help is in the same place on every page
+- [ ] Videos have captions
+- [ ] Words are plain, and instructions come before the thing they explain
+
+All 55 criteria, grouped by what you're testing, are in `references/wcag-checklist.md`.
+
+---
+
+## 3. Write the Findings
+
+**Before:** "Improve form accessibility (WCAG 1.3.1)."
+
+**After:**
+
+> **The quantity field has no name** · Severity 3 · Tested
+> **Where:** cart, every product
+> **Who it affects:** people using a screen reader or voice control
+> **What happens:** the field shows "1", but has no name in the accessibility tree. People can't tell which product it changes
+> **WCAG:** 4.1.2 Name, Role, Value (A)
+> **Fix:** a visible label: `<label for="qty-1">Quantity</label>`, with the product's name in hidden text before it
+> **Check:** the accessibility tree shows "Vine tomatoes, Quantity"
+
+- **One cause, one finding.** If a shared button fails on 40 pages, report the button once, with a count
+- **Describe the effect on people** before the rule
+- **Keep good practice apart** from WCAG failures
+
+### Severity
+
+Use the same scale as `design-critique` and `ux-research`. Rate it **for the people it affects**, not for the average visitor.
+
+| Score | Meaning | Example |
+|---|---|---|
+| **4** | People can't finish, or lose data or money they can't get back | "Pay" only works with a mouse |
+| **3** | People struggle, make mistakes or give up | A field with no name, body text at 2.8:1 |
+| **2** | People are slowed down but manage | Six buttons that all say "Remove" |
+| **1** | Noticed, with no effect | A decorative icon that gets read aloud |
+
+### Priority
+
+| Priority | What goes here |
 |---|---|
-| **A violations** | Critical or High — these are the floor |
-| **AA violations** | High or Moderate — the standard target |
-| **AAA violations** | Moderate or Low — aspirational improvements |
+| **Now** | Any 4. Any 3 in a main task |
+| **Next** | Other 3s. Any 2 in a shared component |
+| **Later** | The rest |
 
-### Triage Framework
+This is the order to fix things in, not a list of what's optional. To meet AA, every A and AA failure has to be fixed.
 
-| Tier | Criteria | Action |
+---
+
+## 4. Fix the Cause
+
+1. **Use the right HTML element.** A `<button>` comes with a role, focus and keyboard support. A `<div>` has none of them
+2. **Fix the shared component,** not each page. A problem in a design system is copied everywhere, and so is its fix
+3. **Use ARIA only when HTML can't do it.** ARIA changes what's announced, not what works. `role="button"` doesn't make anything respond to Enter. In WebAIM's 2026 report, pages with ARIA had 59 detected errors on average, and pages without it had 42. That doesn't prove ARIA caused them, but it doesn't fix a page by itself
+4. **For complex controls,** use a well-tested library or the [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
+5. **Test again,** with the same steps that showed the problem. Then test what's around it
+
+**Don't add an accessibility overlay.** A script that promises to fix a site in one line can't repair names, structure or keyboard support reliably, and may get in the way of people's own tools.
+
+### Start With the Common Ones
+
+Six problems make up 96% of the errors that [WebAIM](https://webaim.org/projects/million/) detected on a million home pages in February 2026:
+
+| Problem | Pages | Criterion |
 |---|---|---|
-| **Tier 1** | Critical/High + Level A or AA | Fix immediately — before next release |
-| **Tier 2** | Moderate + Level AA | Fix in current or next sprint |
-| **Tier 3** | Low + Level AAA or best practice | Add to backlog |
+| Low contrast text | 83.9% | 1.4.3 (AA) |
+| Images without alt text | 53.1% | 1.1.1 (A) |
+| Fields without a label | 51% | 1.3.1, 4.1.2 (A) |
+| Empty links | 46.3% | 2.4.4, 4.1.2 (A) |
+| Empty buttons | 30.6% | 4.1.2 (A) |
+| No page language | 13.5% | 3.1.1 (A) |
+
+These are the errors a tool can detect. Keyboard problems don't appear in the list, and they stop more people completely.
+
+Fixes for these and eight more are in `references/common-issues-and-fixes.md`.
 
 ---
 
-## The 80/20: Most Common Issues
+## 5. Go Beyond the Checklist
 
-These 10 issues account for the vast majority of accessibility failures (based on WebAIM Million analysis). Fix these first.
+- **Test with disabled people.** Three to five sessions show things no audit can. Choose people who know their assistive technology well, and pay them. One person can't speak for everyone. The `ux-research` skill helps to plan it, if it's installed
+- **Write plainly,** and keep labels and errors visible
+- **Prevent it:** give agents the rules file, add a scan to the build, and check designs before they're built
 
-| # | Issue | WCAG | Level | Frequency |
-|---|---|---|---|---|
-| 1 | Low text contrast | 1.4.3 | AA | 83% of pages |
-| 2 | Missing alt text on images | 1.1.1 | A | 55% of pages |
-| 3 | Missing form input labels | 1.1.1, 1.3.1 | A | 46% of pages |
-| 4 | Empty links (no text) | 2.4.4 | A | 44% of pages |
-| 5 | Empty buttons (no text) | 2.4.4 | A | 27% of pages |
-| 6 | Missing document language | 3.1.1 | A | 18% of pages |
-| 7 | Missing or broken skip navigation | 2.4.1 | A | Common |
-| 8 | No visible focus indicator | 2.4.7 | AA | Common |
-| 9 | Incorrect heading hierarchy | 1.3.1 | A | Common |
-| 10 | Inaccessible custom components (no ARIA) | 4.1.2 | A | Common |
-
-For code fixes for each of these, see `references/common-issues-and-fixes.md`.
+More in `references/beyond-wcag.md`.
 
 ---
 
-## Semantic HTML: The Foundation
+## What to Hand Over
 
-Semantic HTML gives you ~70% of accessibility for free. Before reaching for ARIA, use the right HTML element.
+1. **The answer,** in two or three sentences: can people finish the task, and who can't?
+2. **What to fix first**
+3. **Findings,** by priority, each with a fix
+4. **Good practice,** apart from the failures
+5. **What works,** so nobody breaks it
+6. **What wasn't tested,** and who should test it
 
-| Instead of... | Use... | Why |
-|---|---|---|
-| `<div onclick="...">` | `<button>` | Gets keyboard support, role, and focus for free |
-| `<span class="link">` | `<a href="...">` | Announced as link, keyboard navigable |
-| `<div class="header">` | `<header>`, `<nav>`, `<main>`, `<footer>` | Creates landmarks for screen reader navigation |
-| `<div class="heading">` | `<h1>` – `<h6>` | Creates heading hierarchy for navigation |
-| `<div class="list">` | `<ul>`, `<ol>`, `<li>` | Announced as list with item count |
-| `<div class="table">` | `<table>`, `<th>`, `<td>` | Associates headers with data cells |
-| `<div class="input">` | `<input>`, `<select>`, `<textarea>` | Native form behavior, labels, validation |
-
-**The first rule of ARIA:** Don't use ARIA if native HTML can do the job. ARIA overrides native semantics and is easy to get wrong.
+Use `templates/audit-report-template.md`.
 
 ---
 
-## Quick Audit Checklist (For Code Reviews)
+## Common Mistakes
 
-Use this during pull requests to catch issues before they ship.
-
-### HTML Structure
-- [ ] Page has one `<h1>`, headings don't skip levels
-- [ ] `<html lang="...">` is set
-- [ ] Landmarks present: `<header>`, `<nav>`, `<main>`, `<footer>`
-- [ ] Skip link targets `<main>` or primary content area
-- [ ] Semantic elements used (not `<div>` for everything)
-
-### Images
-- [ ] Functional images have descriptive `alt` text
-- [ ] Decorative images have `alt=""` or are CSS backgrounds
-- [ ] Complex images (charts, diagrams) have extended descriptions
-
-### Forms
-- [ ] Every input has a visible `<label>` (or `aria-label` if visually hidden)
-- [ ] Required fields are indicated (not by color alone)
-- [ ] Error messages identify the field and describe the error
-- [ ] `autocomplete` attributes set for personal data fields
-- [ ] Related fields grouped with `<fieldset>` and `<legend>`
-
-### Interactive Elements
-- [ ] All functionality available via keyboard
-- [ ] Focus order matches visual order
-- [ ] Focus indicator is visible (not `outline: none` without replacement)
-- [ ] Custom components have correct ARIA roles, states, and properties
-- [ ] Modals trap focus and return focus on close
-
-### Color and Contrast
-- [ ] Text contrast ≥ 4.5:1 (≥ 3:1 for large text)
-- [ ] UI component contrast ≥ 3:1
-- [ ] Information not conveyed by color alone
-
-### Dynamic Content
-- [ ] Status messages use `aria-live` or `role="alert"`
-- [ ] Loading states are announced
-- [ ] Content added to the DOM is reachable by keyboard and screen reader
+| Mistake | Instead |
+|---|---|
+| Reporting the Lighthouse score as the result | Report what people can't do |
+| Scanning only the page as it loads | Open every menu, dialog and error first |
+| Adding `aria-label` everywhere | Use visible text and the right element |
+| Calling a skipped heading level a WCAG failure | List it as good practice, unless the structure is wrong |
+| Rating by level: A is critical, AA is moderate | Rate by what happens to people |
+| Testing only with a screen reader | Include keyboard, zoom, contrast, voice control and plain language |
+| Fixing at the end | Check the design, then each component |
 
 ---
 
-## Reference Files
+## Files
 
-- `references/wcag-checklist.md` — Complete WCAG 2.2 checklist organized by audit task (what to check, not WCAG principle order)
-- `references/common-issues-and-fixes.md` — Top 15 issues with before/after code examples
-- `references/testing-tools-and-techniques.md` — Automated tools, static analysis (linting), manual techniques, screen reader commands, CI gating
+**References**
+- `references/wcag-checklist.md`: all 55 A and AA criteria by task, useful AAA ones, and what isn't a failure
+- `references/common-issues-and-fixes.md`: 14 problems, with code before and after
+- `references/testing-tools-and-techniques.md`: scans, keyboard scripts, the accessibility tree, screen reader commands, and tests in the build
+- `references/beyond-wcag.md`: good practice for memory, reading, numbers, movement and older adults, and testing with disabled people
 
-## Templates
+**Templates**
+- `templates/audit-report-template.md`: the full report
+- `templates/quick-checklist-template.md`: one page for a component or a pull request
+- `templates/accessibility-rules-file.md`: rules for coding agents, ready to paste
 
-- `templates/audit-report-template.md` — Full audit report with executive summary, findings, and prioritized recommendations
-- `templates/quick-checklist-template.md` — Single-page checklist for sprint reviews or PR reviews
-- `templates/accessibility-rules-file.md` — Drop-in constraints block for AI coding agents (CLAUDE.md, .cursorrules, copilot-instructions.md) to generate accessible UI by default
+**Examples**
+- `examples/audit-walkthrough.md`: an audit of a made-up shop's checkout page, with real test results
+- `examples/checkout-before.html` and `examples/checkout-after.html`: the page from the audit, to try yourself
 
-## Examples
+## Related Skills
 
-- `examples/audit-walkthrough.md` — End-to-end audit of a fictional e-commerce checkout page
-- `examples/quick-wins.md` — The fixes that solve the most common accessibility problems with minimal effort
+If they're installed, use `design-critique` for usability, `interaction-design` to specify keyboard behavior and states, `design-systems` to fix shared components, and `ux-research` to test with people.

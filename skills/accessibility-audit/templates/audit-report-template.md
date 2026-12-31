@@ -1,199 +1,85 @@
-# Accessibility Audit Report
+# Accessibility Audit: [Product and task]
 
-## Audit Overview
+**Date:** [Date] · **Audited by:** [Person, agent, or both]
+**Compared with:** WCAG 2.2, level AA
+**Tested on:** [Version or link, browser, sizes, light and dark mode]
 
-- **Product/Page:** [What was audited]
-- **URL(s):** [Specific URLs tested]
-- **Date:** [Audit date]
-- **Auditor:** [Name]
-- **Target conformance:** WCAG 2.2 Level [A / AA / AAA]
-- **Testing methods:** [Automated scan, keyboard testing, screen reader testing, visual review]
-- **Tools used:** [axe DevTools, WAVE, VoiceOver, NVDA, Chrome DevTools, etc.]
-- **Browsers/devices:** [Chrome on macOS, Safari on iOS, etc.]
+## The Answer
 
----
+[Two or three sentences. Can people finish the task? Who can't, and where do they get stuck?]
 
-## Executive Summary
+**Fix first:** [One to three things]
 
-> 3-5 bullet points that a stakeholder can read in 30 seconds.
+| | Severity 4 | 3 | 2 | 1 |
+|---|---|---|---|---|
+| WCAG failures | | | | |
 
-- **Overall conformance:** [Passes / Does not pass] WCAG 2.2 Level [AA]
-- **Total issues found:** [#] ([#] Critical, [#] High, [#] Moderate, [#] Low)
-- **Top finding:** [Most impactful issue — one sentence]
-- **Biggest quick win:** [Easiest high-impact fix — one sentence]
-- **Recommendation:** [Overall next step]
+*This audit describes what was tested on that date. It isn't a certificate or legal advice.*
 
----
+## What Was Tested
 
-## Score Summary
+| Page or state | Scan | Keyboard | Names and states | Look | Whole task |
+|---|---|---|---|---|---|
+| [Cart] | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Cart, dialog open] | ✓ | ✓ | Not tested | | |
 
-### By Severity
+**Tools:** [Name and version]
 
-| Severity | Count | % of Total |
-|---|---|---|
-| Critical | _ | _% |
-| High | _ | _% |
-| Moderate | _ | _% |
-| Low | _ | _% |
-| **Total** | **_** | **100%** |
-
-### By WCAG Principle
-
-| Principle | Issues | Most Common |
-|---|---|---|
-| Perceivable | _ | [Top issue] |
-| Operable | _ | [Top issue] |
-| Understandable | _ | [Top issue] |
-| Robust | _ | [Top issue] |
-
-### Automated Tool Score
-
-| Tool | Score | Notes |
-|---|---|---|
-| Lighthouse Accessibility | _/100 | [Brief note] |
-| axe DevTools | _ violations, _ passes | [Brief note] |
-
----
+**Not tested:**
+- [Screen readers. Someone should follow the script in this order: ...]
+- [Pages we couldn't open]
+- **With disabled people:** [Yes, how many / No]
 
 ## Findings
 
-### Finding 1: [Issue title]
+By priority. One finding for each cause.
 
-**Severity:** Critical / High / Moderate / Low
-**WCAG Criterion:** [Number] — [Name] (Level [A/AA/AAA])
-**Principle:** Perceivable / Operable / Understandable / Robust
-**Location:** [Page, component, or element where the issue occurs]
-**Affects:** [Screen reader users / Keyboard users / Low vision users / Cognitive disabilities / All users]
+### 1. [What's wrong, in plain words]
 
-**Description:**
-[What the issue is and why it matters]
+**Severity:** [4] · **Priority:** [Now] · **Evidence:** [Tested / Read in code / Needs a person]
+**Where:** [Page, component, how many times]
+**Who it affects:** [People who ...]
+**WCAG:** [Number, name and level]
 
-**Steps to reproduce:**
-1. [Step]
-2. [Step]
-3. [Observe: description of the problem]
+**What happens:** [What people try, and what they get. Add the steps to see it]
 
-**Current code:**
-```html
-[Code showing the issue]
-```
+**Fix:**
 
-**Recommended fix:**
-```html
-[Code showing the fix]
-```
-
-**Effort:** Small / Medium / Large
-
----
-
-### Finding 2: [Issue title]
-
-**Severity:** Critical / High / Moderate / Low
-**WCAG Criterion:** [Number] — [Name] (Level [A/AA/AAA])
-**Principle:** Perceivable / Operable / Understandable / Robust
-**Location:** [Page, component, or element]
-**Affects:** [User groups]
-
-**Description:**
-[What and why]
-
-**Steps to reproduce:**
-1. [Step]
-
-**Current code:**
 ```html
 [Code]
 ```
 
-**Recommended fix:**
-```html
-[Code]
-```
+**How to check it:** [Step, and what should happen]
+**Effort:** [Small / Medium / Large, from someone who knows the code]
 
-**Effort:** Small / Medium / Large
+### 2. [ … ]
 
----
+## Good Practice
 
-### Finding 3: [Issue title]
+Not WCAG failures. They'd still help.
 
-[Same structure as above]
+- [Suggestion, and who it helps]
 
----
+## What Works
 
-## Prioritized Remediation Plan
+- [Keep this, and why]
 
-| Priority | Finding | WCAG | Severity | Effort | Tier | Owner |
-|---|---|---|---|---|---|---|
-| 1 | [Finding title] | [Criterion] | Critical | Small | 1 | [Team] |
-| 2 | [Finding title] | [Criterion] | High | Medium | 1 | [Team] |
-| 3 | [Finding title] | [Criterion] | High | Small | 1 | [Team] |
-| 4 | [Finding title] | [Criterion] | Moderate | Medium | 2 | [Team] |
-| 5 | [Finding title] | [Criterion] | Low | Small | 2 | [Team] |
-| 6 | [Finding title] | [Criterion] | Low | Large | 3 | [Team] |
+## Plan
 
-**Tier definitions:**
-- **Tier 1:** Fix before next release — Critical/High severity or Level A violations
-- **Tier 2:** Fix within current quarter — Moderate severity or Level AA violations
-- **Tier 3:** Add to backlog — Low severity or Level AAA aspirational improvements
-
----
-
-## What Passed
-
-> Highlight what's working well. This encourages teams and identifies patterns to replicate.
-
-- [Positive finding 1 — e.g., "All form inputs have programmatic labels"]
-- [Positive finding 2 — e.g., "Keyboard navigation order is logical throughout"]
-- [Positive finding 3 — e.g., "Error messages are descriptive and linked to fields"]
-- [Positive finding 4 — e.g., "Skip navigation is present and functional"]
-
----
-
-## Testing Details
-
-### Pages/Flows Tested
-
-| # | Page/Flow | URL | Issues Found |
-|---|---|---|---|
-| 1 | [Page name] | [URL] | [#] |
-| 2 | [Page name] | [URL] | [#] |
-| 3 | [Page name] | [URL] | [#] |
-
-### Keyboard Testing Results
-
-| Page | All elements reachable? | Focus visible? | Focus order logical? | No traps? | Notes |
+| Priority | Finding | Severity | Owner | When | Checked again |
 |---|---|---|---|---|---|
-| [Page] | Yes / No | Yes / No | Yes / No | Yes / No | [Notes] |
+| Now | | | | | [ ] |
+| Next | | | | | [ ] |
+| Later | | | | | [ ] |
 
-### Screen Reader Testing Results
+**Severity:** 4 people can't finish, or lose data or money they can't get back · 3 they struggle, make mistakes or give up · 2 they're slowed down but manage · 1 noticed, with no effect
 
-| Page | Headings logical? | Landmarks present? | Labels announced? | Errors announced? | Notes |
-|---|---|---|---|---|---|
-| [Page] | Yes / No | Yes / No | Yes / No | Yes / No | [Notes] |
+**Priority:** Now is any 4, or a 3 in a main task. Next is any other 3, or a 2 in a shared component. Later is the rest. To meet AA, every WCAG failure has to be fixed.
 
----
+## So It Doesn't Come Back
 
-## Recommendations for Ongoing Compliance
-
-- [ ] **Add automated testing to CI/CD** — Use axe-core in Playwright/Cypress/Jest to prevent regressions
-- [ ] **Include accessibility in design reviews** — Check contrast, focus states, and heading hierarchy in Figma
-- [ ] **Include accessibility in code reviews** — Use the Quick Audit Checklist (see SKILL.md)
-- [ ] **Test with screen reader monthly** — Assign rotating responsibility
-- [ ] **Re-audit after fixes** — Verify Tier 1 fixes before release
-- [ ] **Schedule full re-audit** — [Recommended date, typically quarterly]
-
----
-
-## Appendix
-
-### Tools Used
-
-- [Tool 1]: [Version, settings]
-- [Tool 2]: [Version, settings]
-
-### Standards Reference
-
-- [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- [WebAIM WCAG Checklist](https://webaim.org/standards/wcag/checklist)
-- [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
+- [ ] Fixed in the shared component or the design system
+- [ ] A test in the build that would have caught it
+- [ ] Rules for coding agents
+- [ ] A session with disabled people, on [date]
+- [ ] Next audit: [date, or after which change]

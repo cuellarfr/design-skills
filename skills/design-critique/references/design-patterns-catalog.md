@@ -32,7 +32,7 @@ A reference of common interaction patterns organized by function. For each patte
 ### Categorization
 **Use when:** Content has a natural hierarchical structure; users browse by topic
 **Don't use when:** Content is flat or highly cross-referenced (use tagging instead)
-**Misapplication:** Too many categories (>7 top-level); overlapping categories; deep nesting (>3 levels)
+**Misapplication:** Too many categories to scan; overlapping categories; deep nesting (>3 levels)
 **Also called:** Sections
 **UX Laws:** Chunking, Law of Proximity
 
@@ -182,7 +182,7 @@ A reference of common interaction patterns organized by function. For each patte
 **UX Laws:** Selective Attention (compete for limited attention), Von Restorff (should stand out)
 
 ### Modal
-**Use when:** User confirmation required; focused task that shouldn't be interrupted; urgent information
+**Use when:** A permanent action needs confirming; focused task that shouldn't be interrupted; urgent information
 **Don't use when:** Content that doesn't require immediate action; newsletter signups on page load; non-blocking information
 **Misapplication:** Modal on page entry (before user has context); content that could be inline; no close button; can't dismiss with Escape
 **UX Laws:** User Control (H3 — must be closable), Selective Attention (forces focus)
@@ -210,7 +210,7 @@ A reference of common interaction patterns organized by function. For each patte
 ### Undo vs. Confirm
 **Undo — Use when:** Action is reversible; fast recovery is important; action is frequent
 **Confirm — Use when:** Action is irreversible; consequences are significant; action is infrequent
-**Misapplication:** Confirm dialogs for reversible actions (slows users down); no undo for destructive actions
+**Misapplication:** Confirm dialogs for reversible actions, which people learn to dismiss without reading; no undo where one was possible
 **UX Laws:** User Control (H3), Error Prevention (H5)
 
 ### Autosave
@@ -321,7 +321,7 @@ Patterns used in ways that harm the user experience:
 
 | Anti-Pattern | What Happens | Root Cause |
 |---|---|---|
-| **Dark pattern modal** | Pop-up on entry begging for newsletter signup | Business goal overrides user need |
+| **Entry modal** | Pop-up on entry begging for newsletter signup | Business goal overrides user need |
 | **Confirm-shaming** | "No thanks, I don't like saving money" as dismiss option | Manipulative copy |
 | **Hidden unsubscribe** | 12 clicks to cancel a subscription | Intentional friction |
 | **Roach motel** | Easy to sign up, impossible to delete account | Asymmetric ease |

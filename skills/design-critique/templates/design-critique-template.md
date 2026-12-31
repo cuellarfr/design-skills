@@ -1,125 +1,72 @@
-# Design Critique Report
+# Design Critique: [Screen, feature or flow]
 
-## Context
-
-- **Design:** [Page/feature/component being reviewed]
-- **Designer:** [Name]
-- **Reviewer:** [Name]
-- **Date:** [Date]
-- **Fidelity:** Wireframe / Low-fi mockup / High-fi mockup / Prototype / Live product
-- **Persona:** [Target user]
-- **Primary task:** [What the user is trying to accomplish]
-- **Review type:** Quick review / Heuristic evaluation / Full critique
+**Reviewed:** [Live page, prototype, mockup or screenshot, with link]
+**Date:** [Date]
+**Audience:** [Who uses it] [given / assumed]
+**Main task:** [What they're trying to do] [given / assumed]
 
 ---
 
-## First Impression (5-Second Scan)
+## Verdict
 
-- **What is this page about?** [Answer]
-- **What is the primary action?** [Answer]
-- **Where would you click first?** [Answer]
-- **Anything confusing?** [Answer]
-
-**Overall first impression:** Clear / Mostly clear / Unclear
+[One or two sentences: does it work for its purpose, and what holds it back most?]
 
 ---
 
-## Findings
+## Top Findings
 
-### Finding 1: [Issue title]
+Three to five, most severe first.
 
-**Severity:** 0-Cosmetic / 1-Minor / 2-Moderate / 3-Major / 4-Catastrophe
-**Principle:** [Heuristic or UX law violated]
-**Location:** [Where in the design]
+### 1. [The problem, in a few words]
 
-**What's wrong:**
-[Description of the issue]
+**Severity:** [4 Catastrophe / 3 Major / 2 Minor / 1 Cosmetic]
+**Evidence:** [Seen / Inferred]
+**Where:** [Screen and element]
+**Principle:** [Heuristic, law or pattern]
 
-**Why it matters for the user:**
-[Impact on the user's task or experience]
+[What's wrong, and what it does to the person trying to finish the task.]
 
-**Recommendation:**
-[Specific, actionable fix]
+**Fix:** [The smallest change that solves it]
 
----
+### 2. [The problem]
 
-### Finding 2: [Issue title]
+[Same fields]
 
-**Severity:** 0 / 1 / 2 / 3 / 4
-**Principle:** [Heuristic or UX law]
-**Location:** [Where]
+### 3. [The problem]
 
-**What's wrong:**
-[Description]
-
-**Why it matters:**
-[Impact]
-
-**Recommendation:**
-[Fix]
+[Same fields]
 
 ---
 
-### Finding 3: [Issue title]
+## Smaller Findings
 
-**Severity:** 0 / 1 / 2 / 3 / 4
-**Principle:** [Heuristic or UX law]
-**Location:** [Where]
-
-**What's wrong:**
-[Description]
-
-**Why it matters:**
-[Impact]
-
-**Recommendation:**
-[Fix]
+| Finding | Where | Severity | Fix |
+|---|---|---|---|
+| [Problem] | [Element] | [2 or 1] | [Fix] |
 
 ---
 
-## What's Working Well
+## What Works
 
-> Always call out what works. This reinforces good patterns and keeps the critique constructive.
-
-- [Positive observation 1]
-- [Positive observation 2]
-- [Positive observation 3]
+- [A choice that works, and what it does for people]
+- [Another]
 
 ---
 
-## Missing States Check
+## Questions for the Designer
 
-| State | Present? | Notes |
-|---|---|---|
-| Default | Yes / No | |
-| Hover | Yes / No | |
-| Focus | Yes / No | |
-| Disabled | Yes / No | |
-| Loading | Yes / No | |
-| Error | Yes / No | |
-| Success | Yes / No | |
-| Empty | Yes / No | |
+- [Something you couldn't tell, such as a state that isn't shown]
 
 ---
 
-## Summary
+## Not Checked
 
-| Severity | Count |
-|---|---|
-| 4 — Catastrophe | _ |
-| 3 — Major | _ |
-| 2 — Moderate | _ |
-| 1 — Minor | _ |
-| 0 — Cosmetic | _ |
+- [What you couldn't see or run, such as keyboard use or phone width]
 
-### Top 3 Priorities
+---
 
-1. [Most critical finding — what to fix first]
-2. [Second priority]
-3. [Third priority]
+## Next Steps
 
-### Suggested Next Steps
-
-- [ ] [Immediate action]
-- [ ] [Follow-up action]
-- [ ] [Research or testing needed]
+1. [The first fix]
+2. [The second fix]
+3. [What to test with real people, and what the test would settle]

@@ -1,100 +1,90 @@
-# Accessibility Rules File (for AI Coding Agents)
+# Accessibility Rules for Coding Agents
 
-A drop-in constraints block that teaches an AI coding agent to generate accessible UI **by default**, instead of producing visually-correct-but-semantically-broken markup.
+Rules to paste into your project, so agents write accessible interfaces from the start. Without them, they often write markup that looks right but doesn't work with a keyboard or a screen reader.
 
-**Why this exists:** General-purpose code models produce inaccessible UI by default — they model what code *looks like*, not what it *means*. CSS can make a `<div>` *look* like a button; only HTML semantics make it *be* one. This file closes that gap at generation time, which costs ~3–8 minutes per component versus ~45–90 minutes of post-hoc remediation.
+## Where It Goes
 
-## Where to put it
-
-Paste the block below into whichever file your agent reads as standing instructions:
-
-| Agent / Tool | File |
+| Agent | File |
 |---|---|
-| Claude Code | `CLAUDE.md` (project root or `.claude/`) |
-| Cursor | `.cursor/rules/accessibility.mdc` (or legacy `.cursorrules`) |
-| GitHub Copilot | `.github/copilot-instructions.md` |
-| Codex / AGENTS.md-based agents | `AGENTS.md` |
-| Windsurf | `.windsurfrules` |
-| Zed | `.rules` |
+| **Codex, and many others** | `AGENTS.md` |
+| **Grok Build** (formerly Cursor) | `AGENTS.md`, or `.cursor/rules/accessibility.mdc` |
+| **Claude Code** | `CLAUDE.md`. If you already have `AGENTS.md`, add a line with `@AGENTS.md` |
+| **GitHub Copilot** | `.github/copilot-instructions.md` or `AGENTS.md` |
 
-Keep it in version control so every contributor's agent inherits the same constraints. Trim any sections that don't apply to your stack (e.g., drop the React-library guidance for a Vue project).
+Agents change where they look, so check their documentation. Keep one copy, and remove what doesn't apply to your project.
 
----
-
-## The rules block (copy from here)
+## The Rules
 
 ```markdown
-## Accessibility requirements (non-negotiable)
+## Accessibility
 
-Generate UI that conforms to WCAG 2.2 AA. These are hard constraints, not
-suggestions. When a requirement conflicts with brevity, choose accessibility.
+Interfaces must meet WCAG 2.2 AA. If a request conflicts with these rules,
+say so and suggest an accessible way to do it.
 
-### HTML semantics — use the right element first
-- Actions use `<button type="button">`. NEVER `<div onClick>` or `<span onClick>`.
-- Navigation uses `<a href>`. NEVER a `<div>` with a click handler.
-- Use landmarks: `<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`.
-- Use real headings `<h1>`–`<h6>` in order; never skip a level. One `<h1>` per page.
-- Lists use `<ul>`/`<ol>`/`<li>`. Tabular data uses `<table>`/`<th scope>`/`<td>`.
-- Forms use `<input>`/`<select>`/`<textarea>` with an associated `<label>`.
-- Reach for ARIA only when no native element fits. Prefer semantics over ARIA.
+### HTML first
+- `<button type="button">` for actions, `<a href>` for navigation. Never a
+  clickable `<div>` or `<span>`.
+- Real headings, lists, tables and landmarks. Choose heading levels by
+  structure, not by size.
+- ARIA only when HTML can't do it. A role doesn't add keyboard support.
+- For dialogs, use `<dialog>` with `showModal()`. For comboboxes, tabs, menus
+  and date pickers, use the project's component library or a tested one.
 
-### Accessible names — every interactive element must have one
-- Icon-only buttons: add `aria-label` (e.g. `aria-label="Close dialog"`), and
-  put `aria-hidden="true"` on the decorative SVG/icon inside.
-- Images: meaningful `alt` for functional images; `alt=""` for decorative ones.
-- Inputs: a visible `<label>`, or `aria-label`/`aria-labelledby` if none is shown.
-- Links: descriptive text — never "click here" or "read more" alone.
+### Names
+- Every field has a visible `<label>`. A placeholder isn't a label.
+- Every button and link has a name. An icon alone needs `aria-label`, and
+  `aria-hidden="true"` on the icon.
+- The name includes the visible text.
+- Images have `alt`. Use `alt=""` if they're decorative. If you don't know what
+  an image is for, ask.
 
-### State and relationships — expose state to assistive tech, not just CSS
-- Disclosures/accordions: `aria-expanded` on the trigger, `aria-controls`
-  pointing to the panel. A chevron rotation is NOT a state.
-- Toggles: `aria-pressed` (button) or `role="switch"` + `aria-checked`.
-- Selected items: `aria-selected` / `aria-current` as appropriate.
-- Dialogs: `role="dialog"` (or native `<dialog>`), `aria-modal="true"`, an
-  `aria-labelledby` title, a focus trap, and Escape-to-close.
+### Keyboard and focus
+- Everything works with a keyboard, in an order that makes sense.
+- Never remove the focus outline without a visible replacement.
+- Never use a `tabindex` above 0.
+- Opening a dialog moves focus into it. Closing it puts focus back.
+- When the focused element is removed, move focus somewhere useful.
 
-### Keyboard — everything works without a mouse
-- Every interactive element is focusable and operable by keyboard.
-- If you must attach a click handler to a non-button element, also handle
-  `onKeyDown` for Enter and Space and give it `tabindex="0"` and a `role`.
-  (Prefer just using a `<button>`.)
-- Composite widgets (menus, tabs, listboxes, radio groups) support arrow keys.
-- Modals/overlays trap focus, close on Escape, and return focus to the trigger.
-- Never remove focus outlines without providing a visible replacement.
+### States and messages
+- Update `aria-expanded`, `aria-selected`, `aria-pressed` and `aria-invalid`
+  when the state changes.
+- Messages that appear without moving focus go in a `role="status"` that's
+  already on the page.
+- Errors are in text, next to the field, connected with `aria-describedby`.
+  Keep what people typed.
 
-### Color, contrast, and motion
-- Text contrast ≥ 4.5:1 (≥ 3:1 for large text). UI/graphics contrast ≥ 3:1.
-  This includes placeholder text — do not ship faint gray placeholders.
-- Never convey information by color alone; add text, icon, or pattern.
-- Wrap non-essential animation in `prefers-reduced-motion` (or use Tailwind's
-  `motion-safe:` / `motion-reduce:` variants).
-- Interactive targets are ≥ 24×24px (or spaced to avoid overlap).
+### Looks
+- Contrast: 4.5:1 for text, 3:1 for large text and for the parts of controls.
+  Calculate it. Include placeholders, hover and dark mode.
+- Never use color alone.
+- Targets are at least 24 x 24px. Prefer 44 x 44px for touch.
+- Works at 320px wide and at 200% zoom.
+- Respect `prefers-reduced-motion`. Nothing starts moving or playing alone.
 
-### Prefer accessible primitives over hand-rolled ARIA
-For any complex widget (dialog, menu, combobox, listbox, tabs, tooltip,
-disclosure, date picker), use a battle-tested headless library instead of
-building ARIA from scratch: Radix UI, Headless UI, or React Aria. These encode
-correct roles, states, and keyboard behavior into the component contract.
+### Forms
+- `autocomplete` on fields about the person.
+- Never block pasting, or password managers.
+- Don't ask twice for the same thing.
+- Anything done by dragging also works with buttons.
 
-### Write testable markup
-- Tests query by role and accessible name (`getByRole('button', { name })`),
-  never by `data-testid`. If a `getByRole` query is hard to write, the markup
-  is probably not accessible — fix the markup, not the test.
+### Before you finish
+- Press Tab through what you changed, or say that you didn't.
+- Run the project's accessibility tests in every state you added.
+- In tests, find elements by role and name.
+- Never say that it "is accessible" or "passes WCAG". Say what you tested, and
+  what a person still has to check.
 ```
 
----
+## Rules Aren't Enough
 
-## After you add the rules
+Agents forget rules in long sessions. Add a check that doesn't:
 
-Rules files raise the floor but don't guarantee compliance — models still drift. Back them with the automated layers so violations get caught mechanically:
+1. **Lint,** on every change
+2. **axe tests,** in every state
+3. **A person,** for alt text, reading, and screen readers
 
-1. **Lint** — `eslint-plugin-jsx-a11y` at error level (see `references/testing-tools-and-techniques.md`).
-2. **Runtime tests** — `jest-axe` / `@axe-core/playwright` on rendered components.
-3. **CI gate** — fail the build on lint or axe violations.
-4. **Manual pass** — automation covers ~70–85% of issues; the rest needs keyboard + real screen reader testing (see SKILL.md, Layers 2–3).
+The setup is in `references/testing-tools-and-techniques.md`.
 
-## When the agent ignores the rules
+## If the Agent Ignores a Rule
 
-- **Targeted follow-up:** "This button is a `<div>` — make it a real `<button>` with keyboard support."
-- **Audit prompt:** "Review this component for WCAG 2.2 AA violations and list each one with the criterion it breaks."
-- **Escalate to a primitive:** "Rebuild this custom select using Headless UI's `Listbox`."
+Say what's wrong and what you expect: "The filter is a `<div>`. Make it a `<button>`, and show me where Tab goes before and after." If it keeps happening, fix the shared component, so there's a right one to copy.

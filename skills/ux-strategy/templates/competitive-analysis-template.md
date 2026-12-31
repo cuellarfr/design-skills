@@ -4,6 +4,8 @@
 **Analyst(s):** [Names]
 **Scope:** [What job or product category is being analyzed]
 
+This is the working document. To share the results, use `competitive-brief-template.md`.
+
 ---
 
 ## 1. Competitor Inventory
@@ -55,13 +57,13 @@
 | Top praise theme | [Theme] | | | | |
 | Top complaint theme | [Theme] | | | | |
 
-Color-code: Green = strong, Yellow = adequate, Red = weak, Gray = N/A
+Mark each cell as strong, adequate, weak or not found. Give a source and date for every fact.
 
 ---
 
 ## 3. Job Performance Comparison
 
-Rate each competitor on how well they perform each stage of the main job (1-5 scale):
+Rate each competitor on how well they perform each stage of the main job (1-5 scale). These are judgments, so note who scored them and why:
 
 **Main job:** [Statement]
 
@@ -135,7 +137,7 @@ Low  [Y]  │
 
 ---
 
-## 6. Value Innovation Opportunity
+## 6. What to Do Differently
 
 ### Four Actions
 
@@ -148,29 +150,7 @@ Low  [Y]  │
 
 ---
 
-## 7. Competitive Findings Brief
-
-### Market Landscape Summary
-[2-3 sentences: what is the overall state of competition? Blue/red/purple ocean?]
-
-### Key Findings
-
-1. [Finding with strategic implication]
-2. [Finding with strategic implication]
-3. [Finding with strategic implication]
-
-### Threats to Monitor
-
-| Threat | Competitor | Signal to Watch | Timeframe |
-|--------|-----------|----------------|-----------|
-| [Description] | [Who] | [What would indicate this is happening] | [When to re-evaluate] |
-
-### Strategic Recommendation
-[Take a clear stand. What should we do based on this analysis? 2-3 sentences.]
-
----
-
-## 8. Appendix
+## 7. Appendix
 
 ### Individual Competitor Profiles
 
@@ -185,6 +165,11 @@ Low  [Y]  │
 [Repeat for each competitor]
 
 ### Sources
-- [Source 1]
-- [Source 2]
-- [Source 3]
+
+| Fact | Source | Date checked |
+|------|--------|--------------|
+| [Price, rating, feature...] | [Link] | [Date] |
+| [Fact] | [Link] | [Date] |
+
+### Not Found
+- [What you looked for and couldn't confirm]

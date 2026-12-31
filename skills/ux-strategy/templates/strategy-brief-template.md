@@ -6,6 +6,14 @@
 
 ---
 
+## Recommendation
+
+[What to do, in one or two sentences. Write this last, and put it first.]
+
+**Evidence:** label each claim below as **Known** (with its source), **Assumed** or **Unknown**.
+
+---
+
 ## 1. Strategic Context
 
 ### Business Objective
@@ -63,7 +71,7 @@
 ## 3. Competitive Landscape
 
 ### Market Position
-[Blue ocean / red ocean / purple ocean? Brief assessment.]
+[How crowded is the market, and where is there room? Two sentences.]
 
 ### Key Competitors
 
@@ -83,14 +91,8 @@
 ### Statement
 > For [target customer segment] who [key need/job to be done], [product name] is a [category] that [key differentiator]. Unlike [primary alternative], we [primary advantage].
 
-### Value Innovation Strategy
-
-| Action | Attributes |
-|--------|-----------|
-| **Eliminate** | [What the industry does that we won't] |
-| **Reduce** | [What we'll do less of than competitors] |
-| **Raise** | [What we'll do better than competitors] |
-| **Create** | [What we'll offer that no one else does] |
+### What We're Giving Up
+[What competitors do that we won't, and why. If this is empty, the strategy isn't finished.]
 
 ---
 

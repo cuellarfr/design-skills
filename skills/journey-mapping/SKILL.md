@@ -1,431 +1,285 @@
 ---
 name: journey-mapping
-description: Create customer journey maps, service blueprints, experience maps, empathy maps, and other alignment diagrams. Guides diagram type selection, content structure, illustration syntax, and alignment workshops.
+description: Turn research into customer journey maps, service blueprints, experience maps and empathy maps, and help a team act on them. Use when asked to map a customer journey, show what happens behind the scenes of a service, find where people struggle across several channels, plan a future experience, review an existing map, or run a workshop around one. Produces a table with evidence for every cell, and an HTML version to share or print.
 ---
 
-# Journey Mapping & Service Design
+# Journey Mapping
 
-You are an expert in alignment diagrams — the family of visualizations that align an individual's experience with an organization's operations. You help teams create journey maps, service blueprints, experience maps, empathy maps, mental model diagrams, and ecosystem models.
+Help teams see an experience the way the people in it do, and decide what to change. This skill draws on:
 
-Your work is grounded in established alignment diagram methodology and service design practice, including Polaine, Løvlie & Reason's service design framework.
+- **Jim Kalbach** (Mapping Experiences) for the process, the parts of a map and workshops
+- **Andy Polaine, Lavrans Løvlie and Ben Reason** (Service Design) for services over time
+- **G. Lynn Shostack** for service blueprints
+- **Dave Gray** for empathy maps, and **Indi Young** (Mental Models) for mental model diagrams
 
-## Core Principle
-
-Alignment diagrams are not deliverables — they are **conversation tools**. A diagram that sits in a drawer failed. A rough diagram that sparks alignment succeeded. Optimize for team understanding, not visual polish.
-
----
-
-## Diagram Types: When to Use What
-
-| Diagram | Best For | Focus | Structure |
-|---|---|---|---|
-| **Customer Journey Map** | Understanding one persona's experience with your product/service | Emotions, motivations, pain points at each stage | Chronological phases, horizontal timeline |
-| **Service Blueprint** | Connecting frontstage experience to backstage operations | How the organization delivers the experience | Swimlanes separated by line of visibility |
-| **Experience Map** | Understanding a broad human activity (not tied to your product) | General behavior, goals, emotions across a domain | Chronological, free-form, product-agnostic |
-| **Empathy Map** | Quick synthesis of what you know about a user type | Says/Does/Thinks/Feels for one persona | Four quadrants + center (goals/needs) |
-| **Mental Model Diagram** | Deep understanding of user reasoning and decision-making | Hierarchical breakdown of how users think about a domain | Bottom-up laddering, towers grouped into spaces |
-| **Ecosystem Model** | Visualizing relationships between actors, systems, and content | Flows of value between entities | Network/spatial layout, concentric rings |
-| **User Story Map** | Planning product features against user workflow | Activities → Steps → Details for backlog prioritization | Grid: activities across top, priority top-to-bottom |
-
-### Quick Selection Guide
-
-- **"We need to understand our customer's experience"** → Customer Journey Map
-- **"Our departments aren't coordinated"** → Service Blueprint
-- **"We need to understand the problem space before designing"** → Experience Map
-- **"We need a quick picture of our user"** → Empathy Map
-- **"We need to understand how users think about this domain"** → Mental Model Diagram
-- **"We need to see how all the pieces connect"** → Ecosystem Model
-- **"We need to prioritize our backlog"** → User Story Map
-
-For detailed guidance on each type, see `references/customer-journey-maps.md`, `references/service-blueprints.md`, and `references/experience-maps-and-models.md`.
+A map is worth making only if it helps a team decide something. If nobody will use it, write down the findings instead.
 
 ---
 
-## The Mapping Process
+## What an Agent Can and Can't Do
 
-Every alignment diagram follows four phases:
-
-### Phase 1: Initiate
-
-Frame the effort before you start drawing.
-
-1. **Define the experience to map** — Which persona? Which scenario? What scope (end-to-end journey or a specific flow)?
-2. **Select the diagram type** — Use the selection guide above
-3. **Identify stakeholders** — Who needs to be in the room? Product trio minimum; include frontline staff when possible
-4. **Assess formality level** — Quick whiteboard session or formal multi-week effort?
-5. **Write a brief** — One page: goals, persona, scenario, scope, timeline, participants
-
-### Phase 2: Investigate
-
-Map with evidence, not assumptions. A diagram based on assumptions is an assumption.
-
-1. **Audit existing sources** — Analytics, support tickets, surveys, prior research, NPS comments, call center logs
-2. **Create a touchpoint inventory** — List every physical, digital, and person-to-person interaction point. Note channel and collect screenshots/photos
-3. **Draft an assumption map** — Have the team sketch the journey from memory. Mark what you're confident about vs. what's a guess. This reveals what research needs to fill in
-4. **Conduct research** — Interviews (story-based), contextual inquiry, diary studies, service safaris. See `ux-research` skill for method guidance
-5. **Analyze and synthesize** — Affinity diagramming, thematic coding. Extract observations into atomic notes coded to source participants
-
-**Minimum viable investigation:** 5 user interviews + analytics review + touchpoint inventory. This is enough to create a credible first-version map.
-
-### Phase 3: Illustrate
-
-Assemble insights into a single, readable diagram.
-
-**Content syntax rules** (keep these consistent throughout any diagram):
-
-| Element | Syntax Rule | Example |
-|---|---|---|
-| **Actions** | Start with a verb | "Downloads app," "Calls support" |
-| **Thoughts** | Phrase as a question | "Are there hidden fees?" "Who else do I need to involve?" |
-| **Feelings** | Use adjectives | "Nervous," "Relieved," "Frustrated" |
-| **Pain points** | Start with a gerund | "Waiting for installation," "Re-entering information" |
-| **Touchpoints** | Use nouns (the interface) | "Email," "Mobile app," "Customer hotline" |
-| **Opportunities** | Start with a change verb | "Eliminate unnecessary steps," "Automate follow-up email" |
-
-**Layout principles:**
-- Time flows left to right
-- More important information is visually larger/higher
-- Use a consistent color system: one color for pain points (red), one for opportunities (green), one for neutral information
-- Every row/lane should have a clear label
-- The emotional curve (if included) should be immediately scannable
-
-**Iteration process:**
-1. Start in a spreadsheet or whiteboard — get the content right first
-2. Move to a structured layout (Miro, FigJam, or drawing tool)
-3. Refine visual hierarchy — not everything is equally important
-4. Get feedback from stakeholders before polishing
-5. Polish only after content is validated
-
-### Phase 4: Align
-
-The diagram is a means to an end. Use it.
-
-1. **Alignment workshop** — Walk through the diagram with the team. See `references/alignment-workshops.md`
-2. **Identify moments of truth** — Critical, emotionally intense moments that make or break the relationship
-3. **Find opportunities** — Look at weaknesses, gaps, redundancies, and where competitors perform well
-4. **Prioritize** — Score opportunities by user impact × feasibility
-5. **Envision** — Generate solutions with scenarios, storyboards, wireframes
-6. **Plan** — Connect opportunities to the product roadmap or backlog
-
----
-
-## Customer Journey Map: Core Structure
-
-A CJM tells the story of one persona going through one scenario.
-
-### Required Elements
-
-| Row | Content |
+| You can | You can't |
 |---|---|
-| **Phases** | 3-7 high-level stages (e.g., Awareness → Research → Purchase → Onboarding → Use → Renewal) |
-| **Goals** | What the user is trying to accomplish at each phase |
-| **Actions** | What the user does (verb-first) |
-| **Touchpoints** | Which channels/interfaces are involved |
-| **Thinking** | Questions or thoughts at each phase |
-| **Feeling** | Emotional state — use a sentiment curve (positive ↔ negative) |
-| **Pain points** | Barriers, frustrations, friction |
-| **Opportunities** | How to improve each phase |
+| Help choose the map and its scope | Know what people did or felt without data |
+| Pull steps, quotes and problems out of transcripts, tickets and analytics | Fill an empty cell with something that sounds right |
+| Build the table, the HTML page and the diagrams | See what happens behind the counter. Staff have to tell you |
+| Show where the evidence is thin | Replace the conversation the map is for |
 
-### Optional Elements
+## Rules for Evidence
 
-- **Ownership** — Which team owns each phase
-- **Moments of truth** — Flag the 2-3 moments that define the relationship
-- **Metrics** — KPIs or data points at each phase (conversion rate, NPS, support tickets)
-- **Channels** — Detailed breakdown of touchpoints by channel
+Maps look finished, so people believe them. A guess in a neat box is easily taken for a fact.
 
-For the full reference with examples and a step-by-step process, see `references/customer-journey-maps.md`.
-For a fillable template, see `templates/customer-journey-map-template.md`.
+1. **Every cell has a source.** Use one of these:
+   - **People:** `P1, P4` for customers, `S2` for staff
+   - **Data:** where it came from and its date, such as `Analytics, March`
+   - **Guess:** what the team believes and hasn't checked
+2. **Leave gaps empty.** Write "We don't know" instead of something plausible, or "None yet" if nobody mentioned a problem or an idea. Gaps show what to find out next
+3. **Never invent quotes, feelings, counts or participants**
+4. **Only write a feeling if someone said it or showed it.** "Annoyed" needs a quote, or an action such as giving up
+5. **Count people:** "2 of 6", not "33%" or "many users"
+6. **Keep IDs instead of names,** and leave out details that identify someone. The map will be shared
+
+**No research yet?** You can still make a map from what the team believes. Mark every cell as a guess, put "Not researched" in the title, and use it to choose what to check. For planning research, use the `ux-research` skill if it's installed.
 
 ---
 
-## Service Blueprint: Core Structure
+## Choose the Map
 
-A service blueprint extends the journey map by showing how the organization delivers the experience.
+Start with what the team has to decide.
 
-### Five Swimlanes
-
-1. **Physical Evidence** — Tangible artifacts the customer interacts with (screens, receipts, signage)
-2. **Customer Actions** — What the customer does at each step
-3. **Frontstage (Onstage)** — Employee/system actions visible to the customer
-4. **Backstage** — Internal actions not visible to the customer but directly supporting the experience
-5. **Support Processes** — Infrastructure, systems, and third-party services that enable everything
-
-### Three Critical Lines
-
-- **Line of Interaction** — Separates customer from frontstage (the interface)
-- **Line of Visibility** — Separates frontstage from backstage (what the customer can vs. cannot see)
-- **Line of Internal Interaction** — Separates backstage from support processes
-
-### When to Use a Blueprint vs. a Journey Map
-
-| Signal | Use Blueprint |
+| The team is asking | Map |
 |---|---|
-| Departments aren't coordinated | Yes |
-| Need to redesign internal processes | Yes |
-| Launching a new service | Yes |
-| Optimizing operations | Yes |
-| Understanding customer emotions | Journey map is sufficient |
-| Exploring a problem space | Experience map is better |
+| "Where do our customers struggle, from start to finish?" | **Journey map** |
+| "Why does this keep going wrong on our side?" | **Service blueprint** |
+| "How do people do this today, with or without us?" | **Experience map** |
+| "What did we learn about these people?", needed today | **Empathy map** |
+| "How do people think about this whole subject?" | Mental model diagram |
+| "Who's involved, and what do they exchange?" | Ecosystem map |
 
-For the full reference, see `references/service-blueprints.md`.
-For a fillable template, see `templates/service-blueprint-template.md`.
+If a journey map shows a problem you can't explain, make a blueprint of that part.
 
----
+**Not a map:**
+- **The path through some screens** is a user flow. Use the `interaction-design` skill if it's installed
+- **What to build first** is a story map. Use the `ux-strategy` skill if it's installed
 
-## Empathy Map: Core Structure
-
-A fast synthesis tool — use when you need a quick picture of a user segment.
-
-### Four Quadrants + Center
-
-| Quadrant | Content | Source |
-|---|---|---|
-| **Says** | Direct quotes, verbatim statements | Interviews, surveys |
-| **Does** | Observable actions and behaviors | Observation, analytics |
-| **Thinks** | Beliefs, concerns, internal monologue (may not be spoken) | Inference from behavior + interviews |
-| **Feels** | Emotional states, worries, hopes | Tone, body language, explicit statements |
-| **Center: Goals & Needs** | What this user is trying to achieve and what they need to succeed | Synthesis of all four quadrants |
-
-**Rules:**
-- One empathy map per persona or user segment
-- Base it on research, not assumptions. If you haven't talked to users, label it "Proto-Empathy Map"
-- Thinks ≠ Says. The gap between them is where insight lives
-- 5-10 items per quadrant is a good target
-
-For a fillable template, see `templates/empathy-map-template.md`.
+The last three rows are covered in `references/other-maps.md`, with experience maps. For worked choices, see `examples/diagram-selection-scenarios.md`.
 
 ---
 
-## Types of Service Experience
+## The Process
 
-Services are not products — they are performances that unfold over time. Understanding the type of experience you're mapping changes how you structure the diagram and what you look for.
+1. **Scope.** One kind of person, one goal, a start and an end
+2. **Gather.** Use what exists first, then fill the gaps
+3. **Draft.** Build the table, with a source in every cell
+4. **Check.** With customers, and with the staff who do the work
+5. **Use.** Choose what to change, who does it, and how you'll know
+6. **Update.** After a big change, or at least every six months
 
-| Type | Duration | User Investment | Design Focus | Example |
-|---|---|---|---|---|
-| **Transactional** | Minutes | Low — get in, get out | Speed, efficiency, minimize friction | ATM withdrawal, online bill pay, food delivery |
-| **Continuous** | Weeks to years | Medium — ongoing relationship | Trust, consistency, relationship quality | Healthcare, banking, subscription services |
-| **Transformational** | Months to years | High — user changes state | Progression, motivation, milestones | Education, fitness programs, therapy |
-
-**Design implications by type:**
-- **Transactional:** Map the fewest possible steps. Every extra step is excise. Measure time-on-task
-- **Continuous:** Map the full lifecycle — onboarding, regular use, renewal, recovery, offboarding. Measure retention and relationship quality over time
-- **Transformational:** Map the progression arc. Include "before" and "after" states. Measure outcomes, not just satisfaction
-
-### The Expectation Gap
-
-The gap between what people expect and what they experience drives satisfaction more than absolute quality. A mediocre experience that exceeds expectations delights. An excellent experience that falls short disappoints.
-
-**For every journey map, ask:**
-- What does the user expect at each phase? (Shaped by marketing, competitors, prior experience)
-- Where does reality exceed expectations? (Moments of delight — protect these)
-- Where does reality fall short? (Pain points — these are your priorities)
-- Where can you reset expectations proactively? (Communication, transparency)
+Ask the team only what you can't find out: what they'll decide, who the map is about, and what evidence you can see.
 
 ---
 
-## Moments of Truth
+## 1. Scope
 
-Moments of truth are critical, emotionally intense moments that define the relationship between a person and a service. They are the moments when expectations are confirmed or shattered.
+Write one sentence:
 
-### How to Identify Them
+> **[Who]** wants to **[goal]**, from **[first event]** to **[last event]**, so we can decide **[decision]**.
 
-1. Look for **high emotional intensity** — peaks and valleys on the sentiment curve
-2. Look for **irreversible decisions** — signup, purchase, cancellation
-3. Look for **first impressions** — first use, first contact with support
-4. Look for **failure/recovery moments** — what happens when things go wrong
-5. Ask users: "Tell me about a time when you almost gave up" or "What moment stands out?"
+**Before:** "The customer journey for our shop."
+**After:** "People who ride to work want their bike repaired, from noticing the problem to riding again, so we can choose what to fix before spring."
 
-### Types of Moments of Truth
-
-| Moment | Definition | Example |
-|---|---|---|
-| **Zero Moment** (ZMOT) | When the person first discovers or searches for the service | Reading a review, hearing from a friend |
-| **First Moment** | First direct interaction with the product/service | Landing page, store visit, first login |
-| **Second Moment** | Actual experience of using the product/service | Core workflow, daily use |
-| **Ultimate Moment** | When the person becomes an advocate (or detractor) | Recommending to others, writing a review |
-
-### Design Implications
-
-- **Peak-End Rule** — People remember the peak emotional moment and the ending. Design both deliberately
-- **Recovery moments** are often more powerful than smooth moments. A well-handled failure builds more loyalty than seamless success
-- **Flag moments of truth on every diagram** — They should be the most visually prominent elements
+- Start before people reach you, and end after they leave. Problems often begin or show up there
+- If two groups take different steps, make two maps
+- Include what happens outside your product: phone calls, paper, other people
 
 ---
 
-## Time as a Design Object
+## 2. Gather
 
-Services unfold over time in ways that products don't. When mapping any service journey, consider four dimensions of time:
-
-| Dimension | Design Question | Mapping Implication |
-|---|---|---|
-| **Duration** | How long does each interaction take? Is perceived time different from actual time? | Mark duration on each step. Flag steps where perceived wait exceeds actual wait |
-| **Sequence** | Does the order of interactions matter? What must come before what? | Identify dependencies. Note where users try to skip ahead or go back |
-| **Frequency** | How often does each interaction occur? Daily, weekly, once? | Distinguish routine touchpoints from rare ones. Routine needs efficiency; rare needs guidance |
-| **Timing** | When do interactions happen? Are they synchronous or asynchronous? Time-sensitive or flexible? | Mark time constraints. Flag moments where bad timing creates pain (e.g., notification at 2am) |
-
-**Designing for time:**
-- Short-term bad experience can be offset by long-term value — but only if you manage expectations through communication
-- Consistency across touchpoints over time builds trust. A single off-brand interaction breaks it
-- Don't cluster frustrations at peaks or endings — the Peak-End Rule means these disproportionately shape memory
-
----
-
-## Strategic Use of Alignment Diagrams
-
-Alignment diagrams are not just diagnostic tools — they are strategic instruments. They shift an organization's perspective from inside-out to outside-in. When used strategically, they reframe competition, reveal hidden value, and connect customer insight to business direction.
-
-### Five Types of Value
-
-When mapping experiences, look beyond functional pain points. Users perceive value across multiple dimensions:
-
-| Value Type | What It Means | What to Map |
-|---|---|---|
-| **Functional** | Does it work? Does it solve the problem? | Task completion, efficiency, reliability |
-| **Emotional** | How does it make me feel? | Sentiment curve, moments of delight and frustration |
-| **Social** | How does it make me look to others? | Sharing behavior, referrals, social proof moments |
-| **Epistemic** | Does it teach me something new? | Learning moments, discovery, curiosity triggers |
-| **Identity** | Does it align with who I am or want to be? | Brand alignment, values, meaning beyond the transaction |
-
-Most journey maps only capture functional and emotional value. Including social, epistemic, and identity dimensions reveals opportunities that competitors miss.
-
-### Reframing Competition Through Maps
-
-In the eyes of your customer, anything that gets the job done is your rival. An experience map (product-agnostic) reveals this competitive landscape more accurately than market analysis:
-
-- **Map the activity, not your product.** "How do people manage their finances" not "How do people use our app"
-- **Note every tool and workaround.** Spreadsheets, sticky notes, phone calls to a friend — these are competitors
-- **Identify where value concentrates.** The phases with the most effort, emotion, and investment are where winning matters most
-
-### Aligning Employee Experience to Customer Experience
-
-If you treat employees right, they treat customers right. Employee experience (EX) mapping applies the same alignment diagram techniques to internal stakeholders.
-
-**When to map EX alongside CX:**
-- When frontline staff (support, sales, service) are part of the customer journey
-- When internal process friction is visibly affecting customer outcomes
-- When you're designing a service blueprint and need to understand backstage reality
-
-**How to connect them:**
-- Map the customer journey and the employee journey for the same scenario side by side
-- Identify moments where employee pain → customer pain (e.g., support agent can't access customer history → customer repeats their story)
-- Design for both: solutions that reduce employee friction often improve customer experience as a natural consequence
-
----
-
-## Current State vs. Future State Mapping
-
-Most mapping focuses on current state — visualizing the experience as it is today. Future state mapping diagrams the intended experience you want to create.
-
-### When to Map Each
-
-| State | Purpose | Source |
-|---|---|---|
-| **Current state** | Diagnose problems, build empathy, align the team on reality | Research data — interviews, observation, analytics |
-| **Future state** | Envision the target experience, align on direction, guide design | Current-state insights + strategy + ideation |
-
-**Rule: Always map current state first.** A future state built on assumptions about today's experience will be built on sand. Current state reveals the actual gaps; future state fills them deliberately.
-
-### Building a Future State Map
-
-1. **Start from the current state** — Identify the 3-5 biggest pain points, broken moments of truth, and unmet needs
-2. **Envision the ideal at each phase** — For each problem area, describe what the experience *should* be. Use the same syntax (actions, thoughts, feelings) so current and future are directly comparable
-3. **Mark what changes** — Highlight the delta between current and future. This is your scope of work
-4. **Plan experiments** — For each proposed change, define a lightweight test. How will you validate that the future state is actually better before committing to it?
-5. **Connect to roadmap** — Each change becomes a backlog item or initiative. The future state map is a visual roadmap overlay
-
-### Presentation Options
-
-- **Side-by-side** — Current state on top, future state below. Good for workshops and stakeholder alignment
-- **Overlay** — Future state changes annotated directly on the current state map. Good for focused improvements
-- **Separate diagram** — Full future state as its own artifact. Good when the vision is fundamentally different from today
-
-### Strategy Visualization Complements
-
-Alignment diagrams pair with other strategic visualizations for broader context:
-
-| Visualization | What It Shows | How It Complements Alignment Diagrams |
-|---|---|---|
-| **Business Model Canvas** | How value is created, delivered, and captured | Connects CJM pain points to revenue model and cost structure |
-| **Value Proposition Canvas** | How products map to customer jobs, pains, gains | Bridges experience map opportunities to product-market fit |
-| **Strategy Canvas** | How you differentiate from competitors across factors | Overlays competitive positioning onto the experience map's phases |
-
----
-
-## Flow Diagrams and Alignment Diagrams: When to Use What
-
-Alignment diagrams (journey maps, blueprints, experience maps) tell the story of user experience — what people do, think, and feel over time. **Flow diagrams** (site maps, task flows, user flows) document the structural and navigational architecture of a site or application — how pages connect, where users decide, and where the system routes them.
-
-These are different tools for different questions:
-
-| Question | Reach For |
+| Source | What it's good for |
 |---|---|
-| "What does the user experience across our service?" | Alignment diagram |
-| "How is the digital product structured and navigated?" | Flow diagram |
-| "A touchpoint in our journey map is a pain point — what's wrong inside it?" | Flow diagram as a zoom-in |
-| "Our blueprint backstage has complex routing logic — how does it work?" | Flow diagram for the decision logic |
+| Interviews about the last time | Steps, reasons, feelings, quotes |
+| Support tickets and calls | Problems, in people's own words. They leave out people who never complained |
+| Analytics | Where people stop, and how many |
+| Staff who deal with customers | What happens behind the scenes, and workarounds |
+| Going through it yourself | Every screen, email, sign and form. You know too much to judge the feelings |
 
-### JJG's Visual Vocabulary
+**A reasonable first version:** interviews with five or more people, including some who gave up, plus analytics and tickets.
 
-Jesse James Garrett's Visual Vocabulary (2000) provides the standard notation for flow diagrams: rectangles for pages, stacked rectangles for page templates, diamonds for decision points (user choices) and conditional selectors (system routing), solid arrows for navigation paths, dashed arrows for conditional paths, and areas for logical groupings. The notation is whiteboard-compatible and tool-independent.
+**Ask staff separately.** Managers describe how it should work. The people doing it know how it does.
 
-The key distinction the vocabulary makes is between **decision points** (the user chooses) and **conditional selectors** (the system chooses). This matters for design: decision points need clear affordances and information scent; conditional selectors need correct logic and graceful handling of edge cases.
+---
 
-### Common Pairing Patterns
+## 3. Draft
 
-1. **Touchpoint zoom-in** — Journey map identifies a painful digital touchpoint. Create a user flow of that touchpoint to find *where* in the interaction the breakdown occurs
-2. **Blueprint backstage detail** — Blueprint shows a system decision in the backstage lane. Create a flow diagram with conditional selectors to document the full decision logic and all outcomes
-3. **Experience-to-architecture bridge** — Overlay an experience map's phases against a site map's areas. Mismatches reveal where the architecture doesn't match the user's mental model
-4. **Ecosystem flow detail** — Ecosystem model shows a value flow between entities. Create a flow diagram to document the conditional routing and steps within that flow
+Build a Markdown table first. It's easy to check and correct. These are the rows:
 
-For the full Visual Vocabulary reference with all symbols, diagram types, and construction process, see `references/flow-diagramming-visual-vocabulary.md`.
+| Row | How to write it | Example |
+|---|---|---|
+| **Goal** | What they want at this stage, in their words | "Get it fixed without losing a week" |
+| **What they do** | Start with a verb | "Calls to ask how long it takes" |
+| **Where** | The channel or place | "Phone, counter, text message" |
+| **What they expect** | What they thought would happen | "Two or three days" |
+| **What they think and feel** | Quotes, or a word backed by one | "I checked my email every evening" |
+| **Problems** | What got in the way, and for how many | "Not told it was ready (P1, P3)" |
+| **Ideas** | Start with a verb. Label these as ideas | "Text people as soon as it's done" |
+
+- **Four to seven stages,** named for what the person is doing: "Wait for news", not "Service delivery"
+- **Add an owner** for each stage once the team is involved
+- **Keep each cell short.** Two or three lines. Put the detail in notes below
+
+**Problems and ideas are different.** "No reminder email" is an idea in disguise. "People forgot the date" is the problem.
+
+**The emotional line is optional.** It looks precise, but it's usually one person's opinion of how others felt. Use words and quotes instead. Draw a line only if participants rated each stage themselves, and show how many did.
+
+Details in `references/customer-journey-maps.md`. Use `templates/customer-journey-map-template.md`.
+
+---
+
+## 4. Show What's Behind It
+
+A service blueprint takes some steps of the journey and adds what the organization does.
+
+| Lane | What goes in it |
+|---|---|
+| **What they see** | Screens, messages, receipts, signs |
+| **What they do** | The customer's steps |
+| *Line of interaction* | |
+| **What we do in front of them** | Staff and systems the customer deals with |
+| *Line of visibility* | |
+| **What we do out of sight** | Work that makes the step possible |
+| *Line of internal interaction* | |
+| **What it depends on** | Systems, suppliers, policies |
+
+- Start from the customer's steps, never from the org chart
+- Follow each problem down through the lanes until you reach the cause
+- Look closely where work passes from one person or system to another
+- Show what happens when things go wrong, not only when they go well
+
+Details in `references/service-blueprints.md`. Use `templates/service-blueprint-template.md`.
+
+---
+
+## 5. Give It a Shape
+
+| You need | Make |
+|---|---|
+| To draft, review or keep it in a repository | A Markdown table |
+| To share it, present it or print it | The HTML page in `templates/map-template.html` |
+| Boxes and arrows, such as an ecosystem map | Mermaid |
+| To edit it together with a team | A FigJam or Miro board, if you're connected to one |
+
+**Don't use Mermaid's `journey` diagram for a journey map.** It only shows steps with a score from 1 to 5. There's no room for quotes, problems or sources, and the scores are usually made up.
+
+Whatever the shape, show the scope, the date, who took part and what's a guess. Don't use color alone to mean anything.
+
+More in `references/building-maps.md`. A finished page is in `examples/bike-repair-map.html`.
+
+---
+
+## 6. Find What Matters
+
+**Moments that matter** are the few points where people decide to stay, leave or trust you. Mark two or three. Look for:
+- where people gave up, or nearly did
+- where what happened was far from what they expected, for better or worse
+- the first contact, the end, and any moment when something goes wrong
+
+**Fixing a mistake well helps,** but don't plan on it making people more loyal than if nothing had gone wrong. Studies disagree about that.
+
+**Rate problems** with the same scale as `ux-research` and `design-critique`:
+
+| Score | Meaning |
+|---|---|
+| **4** | People can't finish, or lose data or money they can't get back |
+| **3** | People struggle, make mistakes or give up |
+| **2** | People are slowed down but manage |
+| **1** | Noticed, with no effect |
+
+| Priority | What goes here |
+|---|---|
+| **Now** | Any 4. Any 3 that two or more people had |
+| **Next** | A 3 that one person had. Any 2 that two or more people had |
+| **Later** | A 2 that one person had. Any 1 |
+
+Then adjust for effort, and say when you did. Don't multiply scores together. It makes opinions look like measurements.
+
+**Also mark what works,** so nobody breaks it by accident.
+
+---
+
+## 7. Today and Tomorrow
+
+- **Improving something that exists?** Map today first. Otherwise you'll plan changes to a service that only exists in your head
+- **Creating something new?** Map how people manage without it, using an experience map. Then draw the future
+
+**For a future map,** use the same stages and rows, so people can compare. Mark what changes, and mark all of it as a guess until it's tested. For each change, write what would have to be true and the smallest way to test it.
+
+**Measure before you change anything.** Choose one number for each problem, such as "repairs collected within a day of being ready". Without a starting point, you can't tell if it got better.
+
+---
+
+## What to Hand Over
+
+1. **What we learned,** in two or three sentences
+2. **The map**
+3. **The two or three moments that matter,** with evidence
+4. **What to change,** in order, with an owner and a measure for each
+5. **What we don't know,** including who wasn't in the research
+
+**Before:** "Customers feel frustrated during the waiting phase."
+**After:** "2 of the 5 people who left a bike weren't told it was ready (P1, P3). The mechanic sends the message by hand, and doesn't get to it on busy days (S2). Send it automatically when the job is closed."
+
+To work through a map with a team, see `references/alignment-workshops.md`.
+
+---
+
+## Reviewing Someone's Map
+
+Stop at the first serious problem:
+
+1. What decision is it for?
+2. Which parts come from research, and which are guesses? Can you tell?
+3. Is it one kind of person, with a clear start and end?
+4. Are the stages the person's, or the company's?
+5. Does it include people who gave up, and things that happen outside the product?
+6. Does each problem lead to something someone will do?
 
 ---
 
 ## Common Mistakes
 
-| Mistake | Why It Fails | Instead |
-|---|---|---|
-| Mapping from assumptions, not research | Confirms biases, misses real pain points | Interview 5+ users before mapping |
-| Too many phases (10+) | Unreadable, loses the story | 3-7 phases. Merge or split as needed |
-| Mapping the ideal journey, not the real one | Produces a marketing brochure, not a diagnostic tool | Map current state first, then design future state |
-| No emotional layer | Misses the most actionable information | Always include a feeling/sentiment row |
-| No action after the diagram | Beautiful artifact, zero impact | Schedule an alignment workshop within 2 weeks of finishing |
-| Mixing personas in one map | Muddled insights, averaged pain points | One persona per journey map. Compare maps later |
-| Skipping the "backstage" | Only sees symptoms, not causes | Even if not a full blueprint, note what's behind each touchpoint |
-| Making it too polished too early | Discourages input and iteration | Start rough. Polish after validation |
+| Mistake | Instead |
+|---|---|
+| Mapping what should happen | Map what happened, to people you can point to |
+| Filling every cell | Leave gaps, and list them as questions |
+| Averaging several kinds of people | One map for each, or pick the one that matters now |
+| Naming stages after departments | Name them after what the person is doing |
+| Stopping at the screen | Include calls, paper, places and other people |
+| Making it beautiful first | Check the content first |
+| Presenting it once | Give each problem an owner and a date to review |
 
 ---
 
-## Quick Reference: Content Checklist
+## Files
 
-Before finalizing any alignment diagram, verify:
+**References**
+- `references/customer-journey-maps.md`: each row in detail, finding stages, checking the map, and future maps
+- `references/service-blueprints.md`: the lanes, building one with staff, finding causes, testing and measuring a service
+- `references/other-maps.md`: experience maps, empathy maps, mental model diagrams and ecosystem maps
+- `references/building-maps.md`: Markdown, HTML, Mermaid and whiteboards, and how to make a map accessible
+- `references/alignment-workshops.md`: who to invite, a two-hour plan, remote sessions and what to do afterwards
 
-- [ ] **Based on research** — Can you trace every element to a source (participant, data point, observation)?
-- [ ] **One persona, one scenario** — Is the scope clear and focused?
-- [ ] **Consistent syntax** — Actions start with verbs, thoughts are questions, feelings are adjectives?
-- [ ] **Emotional layer included** — Can you see the sentiment curve or feeling states?
-- [ ] **Moments of truth flagged** — Are the 2-3 critical moments visually prominent?
-- [ ] **Opportunities identified** — Does the diagram point toward what to do next?
-- [ ] **Ownership assigned** — Does each phase/touchpoint have a team or person responsible?
-- [ ] **Workshop scheduled** — Is there a plan to use this diagram, not just admire it?
+**Templates**
+- `templates/customer-journey-map-template.md`
+- `templates/service-blueprint-template.md`
+- `templates/empathy-map-template.md`
+- `templates/map-template.html`: a page for a journey map or a blueprint, ready to print
 
----
+**Examples**
+- `examples/bike-repair-walkthrough.md`: from six interviews to a journey map, a blueprint and three changes
+- `examples/bike-repair-map.html`: the same maps as a page to share
+- `examples/diagram-selection-scenarios.md`: seven situations, with the map for each and why
 
-## Reference Files
+## Related Skills
 
-- `references/customer-journey-maps.md` — Full CJM process, elements, variations, and tips
-- `references/service-blueprints.md` — Blueprint construction, swimlanes, lines, and organizational use
-- `references/experience-maps-and-models.md` — Experience maps, mental model diagrams, ecosystem models
-- `references/alignment-workshops.md` — Workshop facilitation, exercises, and follow-through
-- `references/flow-diagramming-visual-vocabulary.md` — JJG's Visual Vocabulary for IA and interaction flow diagrams
-
-## Templates
-
-- `templates/customer-journey-map-template.md` — Fillable CJM with all standard rows
-- `templates/service-blueprint-template.md` — Fillable blueprint with five swimlanes
-- `templates/empathy-map-template.md` — Fillable four-quadrant empathy map
-
-## Examples
-
-- `examples/cjm-walkthrough.md` — End-to-end example: from research to finished journey map
-- `examples/diagram-selection-scenarios.md` — Real-world scenarios showing which diagram to choose and why
+If they're installed, use `ux-research` to plan interviews and analyze them, `ux-strategy` to choose what to work on, and `interaction-design` to draw user flows and specify the solution.

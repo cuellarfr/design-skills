@@ -165,22 +165,7 @@ Whitespace isn't empty — it's functional:
 
 ## State Design
 
-Every interactive element exists in multiple states. Missing states create confusion.
-
-### States to Design For
-
-| State | When | Visual Treatment |
-|---|---|---|
-| **Default** | Element at rest | Standard appearance |
-| **Hover** | Cursor over element | Subtle highlight (darken 5-10%, underline for links) |
-| **Focus** | Keyboard navigation | Clear outline (2px+ solid, high contrast) |
-| **Active/Pressed** | Being clicked/tapped | Brief darken or scale-down |
-| **Selected** | Currently chosen item | Distinct from hover — persistent highlight |
-| **Disabled** | Not available | Reduced opacity (40-50%), no pointer cursor, no hover |
-| **Loading** | Waiting for response | Spinner, skeleton, or shimmer |
-| **Error** | Validation failed | Red border + error text |
-| **Success** | Action completed | Green highlight + confirmation text |
-| **Empty** | No content yet | Illustration + guidance + CTA |
+Every interactive element needs a default, hover, focus, active, disabled and selected state. Anything that loads or saves also needs loading, empty, error and success.
 
 ### Common State Failures
 
@@ -188,7 +173,7 @@ Every interactive element exists in multiple states. Missing states create confu
 |---|---|---|
 | No hover state | User unsure if element is interactive | Add subtle hover change |
 | Hover but no focus | Keyboard users can't see where they are | Always pair hover and focus styles |
-| Disabled looks like default | User thinks they can click; nothing happens | Reduce opacity significantly; change cursor |
+| Disabled looks like default | User thinks they can click; nothing happens | Make the difference obvious, and say why it's unavailable |
 | No loading state | User thinks click didn't register; clicks again | Show spinner or skeleton immediately |
 | No empty state | User sees blank screen; thinks it's broken | Add helpful empty state with guidance |
 | No error state | User submits and nothing happens | Show inline error with explanation |

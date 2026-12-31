@@ -1,20 +1,12 @@
 # Outcomes and Opportunities
 
-How to set meaningful outcomes, map the opportunity space, and run continuous discovery. Grounded in Teresa Torres's Continuous Discovery Habits and Jeff Gothelf & Josh Seiden's Lean UX.
+How to set outcomes, map opportunities, choose one, and share the reasoning. Grounded in Teresa Torres's Continuous Discovery Habits and Jeff Gothelf & Josh Seiden's Lean UX.
 
 ---
 
-## The Product Trio
+## Who Decides
 
-The ideal discovery unit is the **product trio** (Torres): a product manager, a designer, and a software engineer making decisions collaboratively.
-
-| Role | Brings | Evaluates |
-|------|--------|-----------|
-| **Product manager** | Business context, stakeholder alignment | Viability — will this sustain the business? |
-| **Designer** | User understanding, experience craft | Desirability and usability — do people want and can they use this? |
-| **Engineer** | Technical knowledge, feasibility awareness | Feasibility — can we build this? At what cost? |
-
-The trio should make product decisions together, not in sequential handoffs. All three participate in interviews, ideation, and assumption testing.
+Outcomes and opportunities work best when a product manager, a designer and an engineer choose them together (Torres calls this the **product trio**). Each one sees different risks: whether it works for the business, whether people want it and can use it, and whether it can be built.
 
 ---
 
@@ -58,9 +50,9 @@ Learning goals are not weaker than performance goals. They're the appropriate fi
 State the desired product outcome at the top. One tree per outcome. If the team has two outcomes, build two trees.
 
 **Layer 2 — Opportunities:**
-Customer needs, pain points, and desires discovered through weekly interviews. Structure as a hierarchy:
+What people need, struggle with or wish for, taken from interviews. Arrange them as a hierarchy:
 
-- **Top-level branches**: Distinct moments in the customer journey
+- **Top-level branches**: Steps of the customer journey that don't overlap
 - **Child opportunities**: Specific needs within each moment
 - **Leaf nodes**: Specific enough to address directly
 
@@ -82,15 +74,15 @@ Outcome: Reduce time-to-first-value for enterprise users
 ```
 
 **Layer 3 — Solutions:**
-For the prioritized leaf-node opportunity, generate 15-20 ideas individually (Torres), then share as a trio. Select **3 diverse solutions** for further exploration — not 1 (too narrow), not 10 (too scattered).
+For the prioritized leaf-node opportunity, generate ideas individually, then share them (see Ideation below). Select **3 diverse solutions** for further exploration — not 1 (too narrow), not 10 (too scattered).
 
 **Layer 4 — Assumption tests:**
-For each solution, identify assumptions across all five types (desirability, viability, feasibility, usability, ethical). Map them on importance × evidence. Test "leap of faith" assumptions first.
+For each solution, identify assumptions across all five types (desirability, viability, feasibility, usability, ethical). Test the ones with high importance and little evidence first. See `value-proposition.md` for types of tests.
 
 ### Maintaining the Tree
 
 The OST is a **living artifact**, not a one-time deliverable:
-- Update after every customer interview
+- Update when interviews or tests teach you something new
 - Add new opportunities as they emerge
 - Archive opportunities that turn out to be less important than expected
 - Move between branches as evidence accumulates
@@ -99,75 +91,21 @@ The OST is a **living artifact**, not a one-time deliverable:
 
 | Anti-pattern | Signal | Fix |
 |-------------|--------|-----|
-| **Solutions in the opportunity layer** | "I need a dashboard" | Reframe: "I can't see how my project is tracking" |
-| **Feelings as opportunities** | "I feel frustrated" | Ask: What specifically causes the frustration? |
-| **Vertical tree** (no branching) | One parent → one child → one grandchild | Explore more breadth in interviews |
+| **Solutions in the opportunity layer** | "I need a dashboard" | Ask what it would let them do: "I find out too late that a project is behind" |
+| **Feelings as opportunities** | "I feel frustrated" | Find the cause: what happened just before they felt that way? |
+| **Vertical tree** (no branching) | Every opportunity has a single child | Go back to the interviews and look for other needs at the same level |
 | **Flat tree** (everything at one level) | 15 opportunities with no hierarchy | Group by moments in time or themes |
-| **Tree not updated in 2+ weeks** | Same tree from last month | Schedule weekly tree maintenance after synthesis |
+| **Tree not updated in 2+ weeks** | Same tree from last month | Update it together after each round of interviews |
 
 ---
 
-## Continuous Interviewing
+## Where Opportunities Come From
 
-### Why Weekly
+Opportunities come from stories about what customers really did, not from opinions or feature requests. Ask "Tell me about the last time you...", then "What happened next?"
 
-Traditional research is project-based — commission a study, wait weeks, get a report. By the time insights arrive, context has changed. Weekly interviewing makes customer understanding a habit, not an event.
+For each opportunity on the tree, note **who said it and when**. An opportunity without a source is an assumption, so label it as one.
 
-**Minimum cadence:** One customer interview per week, conducted by the product trio (not delegated to a separate research team).
-
-### Story-Based Interviewing
-
-The core technique: ask customers to share **specific stories about past behavior**, not opinions, preferences, or hypothetical futures.
-
-Why stories work:
-- People confabulate reasons for their behavior (the "left brain interpreter" phenomenon). Asking "Why did you...?" triggers rationalization, not truth
-- Stories about specific instances reveal actual behavior, workarounds, and pain points
-- Stories provide context that abstract questions miss
-
-**Key practices:**
-
-| Practice | How |
-|----------|-----|
-| **Separate research questions from interview questions** | Research questions guide your agenda but are never asked directly. Design interview questions that elicit stories revealing answers |
-| **Excavate stories** | "Tell me about the last time you..." → "What happened next?" → "What was that like?" |
-| **Stay in the past** | "Tell me about a time when..." not "What would you do if..." |
-| **Follow the energy** | When the participant's voice changes (frustration, excitement), dig deeper |
-
-### Interview Snapshots
-
-After each interview, create a one-page summary:
-
-```
-Participant: [Name/ID]
-Date: [Date]
-Context: [Role, how they use the product, relevant circumstances]
-
-Key stories:
-1. [Story summary — what happened, what they did, how it went]
-2. [Story summary]
-
-Opportunities identified:
-- [Need/pain point/desire, in customer's language]
-- [Need/pain point/desire]
-
-Notable quotes:
-- "[Direct quote]"
-- "[Direct quote]"
-
-Surprises:
-- [Anything that challenged the team's assumptions]
-```
-
-### Automated Recruiting
-
-Set up a continuous pipeline rather than scrambling before each session:
-
-| Method | How | Best For |
-|--------|-----|----------|
-| **In-product intercept** | Trigger a scheduling tool after key actions | Active users |
-| **Customer success referrals** | CS team flags interesting conversations | Engaged customers |
-| **Customer panel** | Regular draws from an opt-in pool | Broad coverage |
-| **Post-support survey** | "Would you chat with our product team?" | Users with recent pain points |
+To plan interviews, recruit people and keep a weekly habit, use the `ux-research` skill if it's installed.
 
 ---
 
@@ -177,29 +115,29 @@ Set up a continuous pipeline rather than scrambling before each session:
 
 Group brainstorming has well-documented problems (Torres): social loafing, group conformity, production blocking, downward norm setting. The fix:
 
-1. Each trio member generates ideas **individually** — aim for 15-20 each
-2. Share all ideas with the group
-3. Build on each other's ideas to create new combinations
+1. Everyone lists ideas **alone** first, and keeps going after the obvious ones run out
+2. Read them all out, without judging them yet
+3. Go back to working alone, and combine or extend what you heard
 4. **Dot-vote** to select roughly 3 diverse solutions for further exploration
 
 ### Getting Unstuck
 
 When ideas dry up:
 - **Incubation** — Take a break. Let the subconscious work
-- **Analogous products** — How do other industries solve similar problems?
-- **Extreme users** — What would a power user need? A complete novice?
-- **Wild ideas** — Deliberately suggest impractical ideas to break mental constraints
+- **Other industries** — Who else has this problem? A hospital and an airport both manage waiting
+- **People at the edges** — Design for someone who does this all day, then for someone doing it once
+- **Impossible ideas** — Drop a real limit, such as cost or time, then see which part of the idea survives
 - **Reverse the problem** — "How would we make this problem worse?" Then invert
 
 ### Why Three Solutions
 
-Exploring three solutions (not one, not ten) forces **compare and contrast**, which produces better evaluation than a "whether or not" decision about a single idea. Three is enough for diversity while remaining manageable for assumption testing.
+Take three solutions forward. With one, the only question is yes or no, and it's easy to talk yourself into yes. With three you have to say why one is better, and you can still test them all.
 
 ---
 
 ## Co-Evolution of Problem and Solution
 
-An important insight from Torres: the problem space and solution space **evolve together**. Learning about opportunities suggests solutions. Exploring solutions reveals new opportunities.
+Torres points out that you don't finish the problem and then start on the solution. Testing a solution often shows that you misread the need, so expect to update both sides of the tree.
 
 This means:
 - Don't finish mapping all opportunities before ideating solutions
@@ -213,19 +151,19 @@ This means:
 
 ### Why It Matters
 
-Product trios don't operate in isolation. They need buy-in from leadership, sales, marketing, engineering managers. Making discovery visible builds trust and prevents stakeholder surprises.
+Leadership, sales, marketing and engineering managers all have a say in what gets built. If they first see the work at the end, they'll question all of it. Show them the tree as it changes.
 
 ### How to Show the OST
 
 1. **Walk through the reasoning** — Don't present conclusions. Show the outcome, opportunities discovered, solutions explored, and evidence gathered
-2. **When stakeholders disagree** — Don't argue about who's right. Frame the disagreement as different assumptions and design tests to resolve them
-3. **Slow down** — The trio has weeks of context that stakeholders lack. Take time to build shared understanding
+2. **When stakeholders disagree** — Ask what each side believes would have to be true, then test the belief that matters most
+3. **Go one step at a time** — They haven't seen the interviews you have. Show the evidence before the conclusion
 
 ### Anti-patterns in Stakeholder Communication
 
 | Anti-pattern | Problem | Fix |
 |-------------|---------|-----|
 | Telling, not showing | Stakeholders can't evaluate reasoning they can't see | Walk through the tree, not just the conclusion |
-| Curse of knowledge | Assuming stakeholders have the trio's context | Start from the outcome, build up layer by layer |
+| Curse of knowledge | Forgetting that others weren't in the interviews | Begin with the outcome, then explain each level of the tree in order |
 | Overwhelming with details | 47 interview findings in one meeting | Focus on 3-5 key insights that drive the recommendation |
 | Arguing about ideas | Opinion-based debates with no resolution | Design an experiment to resolve the disagreement |

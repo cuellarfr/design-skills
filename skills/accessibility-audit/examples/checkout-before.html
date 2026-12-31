@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<!-- Broken on purpose. This is the page audited in audit-walkthrough.md. Don't copy it. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Corner Grocery</title>
+<style>
+  * { box-sizing: border-box; }
+  *:focus { outline: none; }
+  body { max-width: 40rem; margin: 0 auto; padding: 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #fff; }
+  .title { margin: 1.5rem 0 .5rem; font-size: 1.5rem; font-weight: 700; }
+  .item { display: flex; gap: .75rem; align-items: center; padding: .5rem 0; }
+  .item span { flex: 1; }
+  .help { color: #999; font-size: .875rem; }
+  input { padding: .5rem; border: 1px solid #767676; font: inherit; }
+  .qty { width: 4rem; }
+  .remove { width: 16px; height: 16px; padding: 0; border: 0; background: none; font-size: 12px; line-height: 1; }
+  .link { color: #1a5fb4; text-decoration: underline; cursor: pointer; }
+  .pay { display: inline-block; margin-top: 1rem; padding: .75rem 1.5rem; color: #fff; background: #1a5fb4; cursor: pointer; }
+  .bad { border-color: #c00; }
+  .modal { display: none; position: fixed; inset: 20% 10% auto; padding: 1rem; background: #fff; border: 2px solid #222; }
+  .toast { position: fixed; right: 1rem; bottom: 1rem; padding: .5rem 1rem; color: #fff; background: #222; }
+  .toast:empty { display: none; }
+</style>
+</head>
+<body>
+<div class="title">Your cart</div>
+<div class="item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='26' r='18' fill='%23c0392b'/%3E%3C/svg%3E"><span>Vine tomatoes, $4</span><input class="qty" value="1"><button class="remove" onclick="removeItem(this)">✕</button><button class="remove" onclick="save()">♡</button></div>
+<div class="item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cellipse cx='24' cy='24' rx='20' ry='12' fill='%23d9a441'/%3E%3C/svg%3E"><span>Sourdough bread, $6</span><input class="qty" value="1"><button class="remove" onclick="removeItem(this)">✕</button><button class="remove" onclick="save()">♡</button></div>
+
+<div class="title">Delivery</div>
+<p>12 Hill Street <span class="link" onclick="openModal()">Edit address</span></p>
+<p class="help">We deliver between 9 am and noon.</p>
+
+<div class="title">Contact</div>
+<input id="email" placeholder="Email">
+
+<div><div class="pay" onclick="pay()">Pay $10</div></div>
+
+<div class="modal" id="modal">
+  <div class="title">Edit address</div>
+  <input placeholder="Street">
+  <button onclick="document.getElementById('modal').style.display='none'">Save</button>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+  function toast(t) { document.getElementById('toast').textContent = t; setTimeout(() => document.getElementById('toast').textContent = '', 2000); }
+  function removeItem(b) { b.parentElement.remove(); toast('Removed'); }
+  function save() { toast('Saved for later'); }
+  function openModal() { document.getElementById('modal').style.display = 'block'; }
+  function pay() {
+    const e = document.getElementById('email');
+    if (!e.value.includes('@')) e.classList.add('bad');
+    else document.body.innerHTML = '<div class="title">Thank you</div>';
+  }
+</script>
+</body>
+</html>

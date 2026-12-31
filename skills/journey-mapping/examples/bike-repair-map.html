@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting a bike repaired: journey map and blueprint</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --soft: #f4f4f2; --text: #1c1c1a; --muted: #595955; --line: #c9c9c4; --key: #8a3b00; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #171716; --soft: #232321; --text: #eeeeea; --muted: #b3b3ac; --line: #4a4a46; --key: #ffb27a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem clamp(1rem, 4vw, 3rem); background: var(--bg); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
+  h1 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.2; }
+  h2 { margin: 2.5rem 0 .5rem; font-size: 1.25rem; }
+  p, ul, ol { max-width: 45rem; }
+  .meta, caption { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  .scroll:focus-visible { outline: 3px solid var(--key); outline-offset: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.45; }
+  caption { padding: 0 0 .75rem; text-align: left; }
+  th, td { padding: .625rem .75rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  td { min-width: 10rem; }
+  thead th { background: var(--soft); font-size: 1rem; }
+  tbody th { width: 8rem; min-width: 7rem; background: var(--soft); }
+  td p { margin: 0 0 .5rem; }
+  td p:last-child { margin: 0; }
+  .src { color: var(--muted); white-space: nowrap; }
+  .guess { font-weight: 700; font-style: italic; }
+  .gap { color: var(--muted); font-style: italic; }
+  .key { display: block; margin-bottom: .25rem; color: var(--key); }
+  .boundary td { padding: .25rem .75rem; border-block: 2px dashed var(--muted); color: var(--muted); }
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    :root { --bg: #fff; --soft: #f4f4f2; --text: #000; --muted: #444; --line: #999; --key: #8a3b00; }
+    body { padding: 0; font-size: 9pt; }
+    table { font-size: 7.5pt; } th, td { padding: 1.2mm 1.5mm; } td { min-width: 0; } tbody th { width: 20mm; min-width: 0; }
+    thead th { font-size: 8pt; } .scroll { overflow: visible; } tr, li { break-inside: avoid; } h2 { margin: 1.25rem 0 .25rem; break-after: avoid; } .new-page { break-before: page; margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Getting a bike repaired</h1>
+<p>People who ride to work want their bike repaired, from noticing the problem to riding again, so we can choose what to fix before spring.</p>
+<p class="meta">Today · 6 customers, 2 staff and booking page analytics · March 2026 · Next review September 2026</p>
+<p><strong>This is a made-up example.</strong> The shop, the people and the quotes don’t exist.</p>
+<p>Letters and numbers in parentheses show where something comes from: P for customers, S for staff.</p>
+
+<h2>What we learned</h2>
+<p>The repairs are good, but the shop goes quiet while people wait. 2 of the 5 people who left a bike weren’t told it was ready, and 2 paid for extra work nobody had asked them about. Both depend on someone remembering to get in touch.</p>
+
+<h2 class="new-page">The journey</h2>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="journey">
+<table>
+  <caption id="journey">What people do and what happens to them, stage by stage. Numbers after a problem show how bad it is, from 1 to 4. Ideas haven’t been tested.</caption>
+  <thead>
+    <tr>
+      <td></td>
+      <th scope="col">Notice the problem</th>
+      <th scope="col">Book</th>
+      <th scope="col">Drop off</th>
+      <th scope="col">Wait for news</th>
+      <th scope="col">Collect and pay</th>
+      <th scope="col">Ride again</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Goal</th>
+      <td><p>“Find out if it was worth fixing” <span class="src">(P6)</span></p></td>
+      <td><p>“Know how long I’d be without it” <span class="src">(P4)</span></p></td>
+      <td><p>“Hand it over and get to work” <span class="src">(P3)</span></p></td>
+      <td><p>“Know when I can have it back” <span class="src">(P1)</span></p></td>
+      <td><p>“Pay what we said and go” <span class="src">(P5)</span></p></td>
+      <td class="gap">We don’t know</td>
+    </tr>
+    <tr>
+      <th scope="row">What they do</th>
+      <td><p>Looks for a shop online <span class="src">(P1, P6)</span></p><p>Goes to the usual shop <span class="src">(P2)</span></p></td>
+      <td><p>Books online <span class="src">(P1, P3, P5)</span></p><p>Calls to ask how long it takes <span class="src">(P4)</span></p><p>Walks in <span class="src">(P2)</span></p><p>Goes to another shop <span class="src">(P6)</span></p></td>
+      <td><p>Leaves the bike <span class="src">(P1–P5)</span></p><p>Explains the problem again <span class="src">(P3, P5)</span></p></td>
+      <td><p>Gets a text and plans the day <span class="src">(P2, P4, P5)</span></p><p>Calls to ask <span class="src">(P1)</span></p><p>Checks email every evening, then goes in <span class="src">(P3)</span></p></td>
+      <td><p>Pays and leaves with the bike <span class="src">(P1–P5)</span></p><p>Asks why it costs more <span class="src">(P1)</span></p></td>
+      <td><p>Rides to work the next day <span class="src">(P2, P4)</span></p></td>
+    </tr>
+    <tr>
+      <th scope="row">Where</th>
+      <td><p>Search, maps <span class="src">(P1, P6)</span></p></td>
+      <td><p>Website <span class="src">(P1, P3, P5, P6)</span></p><p>Phone <span class="src">(P4)</span></p><p>Shop <span class="src">(P2)</span></p></td>
+      <td><p>Shop counter <span class="src">(P1–P5)</span></p></td>
+      <td><p>Text message <span class="src">(P2, P4, P5)</span></p><p>Phone <span class="src">(P1)</span></p><p>Email, shop <span class="src">(P3)</span></p></td>
+      <td><p>Shop counter <span class="src">(P1–P5)</span></p></td>
+      <td class="gap">We don’t know</td>
+    </tr>
+    <tr>
+      <th scope="row">What they expect</th>
+      <td class="gap">We don’t know</td>
+      <td><p>A date, or a rough idea <span class="src">(P4, P6)</span></p></td>
+      <td><p>That the shop has read the online form <span class="src">(P3, P5)</span></p></td>
+      <td><p>A message when it’s ready <span class="src">(P1, P3)</span></p></td>
+      <td><p>The price they agreed to <span class="src">(P1, P5)</span></p></td>
+      <td class="gap">We don’t know</td>
+    </tr>
+    <tr>
+      <th scope="row">What they think and feel</th>
+      <td class="gap">We don’t know</td>
+      <td><p>“It said ‘we’ll be in touch’. I need it on Monday, so I went somewhere that gave me a day.” <span class="src">(P6)</span></p></td>
+      <td><p>“I’d already typed all of this.” <span class="src">(P5)</span></p></td>
+      <td><p>“I rang on day four, and it had been ready since Tuesday.” <span class="src">(P1)</span></p><p>“Got a text at lunch. Perfect.” <span class="src">(P2)</span></p></td>
+      <td><p>“Nobody asked me. I paid it, but I won’t go back.” <span class="src">(P5)</span></p></td>
+      <td><p>“It shifts like new.” <span class="src">(P2)</span></p></td>
+    </tr>
+    <tr>
+      <th scope="row">Problems</th>
+      <td class="gap">None yet</td>
+      <td><p>Can’t tell when it’ll be ready · 3 <span class="src">(P4, P6)</span></p></td>
+      <td><p>Has to repeat what they typed · 2 <span class="src">(P3, P5)</span></p></td>
+      <td><p><strong class="key">Moment that matters</strong>Not told that it’s ready · 3 <span class="src">(P1, P3)</span></p></td>
+      <td><p><strong class="key">Moment that matters</strong>Charged for extra work without being asked · 3 <span class="src">(P1, P5)</span></p></td>
+      <td class="gap">None yet</td>
+    </tr>
+    <tr>
+      <th scope="row">What works</th>
+      <td class="gap">None yet</td>
+      <td class="gap">None yet</td>
+      <td class="gap">None yet</td>
+      <td><p>The text, when it’s sent <span class="src">(P2, P4, P5)</span></p></td>
+      <td class="gap">None yet</td>
+      <td><p>The quality of the repair <span class="src">(P2, P4)</span></p></td>
+    </tr>
+    <tr>
+      <th scope="row">Ideas</th>
+      <td class="gap">None yet</td>
+      <td><p>Show the next free day before people book</p></td>
+      <td><p>Print the online form with the job card</p></td>
+      <td><p>Send the text when the job is closed</p></td>
+      <td><p>Ask before any extra work, by text</p></td>
+      <td class="gap">None yet</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="new-page">Behind the scenes</h2>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="blueprint">
+<table>
+  <caption id="blueprint">What the shop does, from the moment the bike is dropped off until it’s collected.</caption>
+  <thead>
+    <tr>
+      <td></td>
+      <th scope="col">Drops off the bike</th>
+      <th scope="col">Extra work is found</th>
+      <th scope="col">Waits for news</th>
+      <th scope="col">Collects and pays</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">What they see</th>
+      <td><p>A paper ticket with a number <span class="src">(P3)</span></p></td>
+      <td><p>Nothing <span class="src">(P1, P5)</span></p></td>
+      <td><p>A text, if someone sends it <span class="src">(P2, P4, P5)</span></p><p>Nothing <span class="src">(P1, P3)</span></p></td>
+      <td><p>A bill that’s higher than agreed <span class="src">(P1, P5)</span></p></td>
+    </tr>
+    <tr>
+      <th scope="row">What they do</th>
+      <td><p>Explains the problem again <span class="src">(P3, P5)</span></p></td>
+      <td><p>Doesn’t know, so does nothing <span class="src">(P1, P5)</span></p></td>
+      <td><p>Calls or goes in to ask <span class="src">(P1, P3)</span></p></td>
+      <td><p>Pays <span class="src">(P1–P5)</span></p></td>
+    </tr>
+    <tr class="boundary"><td colspan="5">Line of interaction</td></tr>
+    <tr>
+      <th scope="row">What we do in front of them</th>
+      <td><p>Writes a job card by hand <span class="src">(S1)</span></p></td>
+      <td><p>“We always call first” <span class="src">(S1)</span></p></td>
+      <td><p>Goes to the back to ask if it’s done <span class="src">(S1)</span></p></td>
+      <td><p>Takes the payment and explains the bill <span class="src">(S1)</span></p></td>
+    </tr>
+    <tr class="boundary"><td colspan="5">Line of visibility</td></tr>
+    <tr>
+      <th scope="row">What we do out of sight</th>
+      <td><p>Works from the job card, and never sees the online form <span class="src">(S2)</span></p></td>
+      <td><p>“If it’s a cheap part, I just do it” <span class="src">(S2)</span></p></td>
+      <td><p>Sends the text by hand, when there’s time <span class="src">(S2)</span></p></td>
+      <td class="gap">We don’t know</td>
+    </tr>
+    <tr class="boundary"><td colspan="5">Line of internal interaction</td></tr>
+    <tr>
+      <th scope="row">What it depends on</th>
+      <td><p>Online forms arrive by email, apart from the job cards <span class="src">(S1)</span></p></td>
+      <td><p>No written rule for when to ask <span class="src">(S1, S2)</span></p></td>
+      <td><p>The booking system doesn’t know when a job is done <span class="src">(S1, S2)</span></p></td>
+      <td><p>The price written on the job card <span class="src">(S1)</span></p></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>What to change</h2>
+<ol>
+  <li><strong>Send the text when the job is closed.</strong> 2 of 5 weren’t told that their bike was ready (P1, P3). Owner: Shop manager. Measure: repairs collected within a day of being ready. Not measured yet.</li>
+  <li><strong>Ask before any extra work, by text, whatever it costs.</strong> 2 of 5 were charged without being asked (P1, P5). Owner: Mechanics. Measure: extra work approved before it starts. Not measured yet.</li>
+  <li><strong>Show the next free day before people book.</strong> 2 of 6 couldn’t tell when they’d get the bike back, and one went elsewhere (P4, P6). Owner: Whoever runs the website. Measure: people who open the booking page and finish. 52 of 140 in March.</li>
+</ol>
+
+<h2>What we don’t know</h2>
+<ul>
+  <li>What happens after people get the bike back. Only two talked about it</li>
+  <li>How often the text isn’t sent. Count it for two weeks before changing anything</li>
+  <li>Why 88 of the 140 people who opened the booking page didn’t finish. P6 gave one reason</li>
+  <li>What people without a phone or email do. Nobody like that took part</li>
+</ul>
+</main>
+</body>
+</html>

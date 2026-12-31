@@ -1,193 +1,62 @@
-# Customer Journey Map
+# Journey Map: [Who and what]
 
-## Context
+**Scope:** [Who] wants to [goal], from [first event] to [last event], so we can decide [decision].
+**Type:** [Today / Future] · **Research:** [6 interviews, tickets from March / Not researched]
+**Date:** [Date] · **Next review:** [Within six months] · **Owner:** [Role]
 
-- **Persona:** [Name, role, key characteristics]
-- **Scenario:** [What is this persona trying to accomplish?]
-- **Scope:** [Starting trigger] → [End state]
-- **Map type:** Current state / Future state
-- **Date:** [When this map was created or last updated]
-- **Based on:** [Data sources — e.g., "5 user interviews, analytics review, support ticket analysis"]
+**Who took part**
 
----
+| ID | Situation | Finished? |
+|---|---|---|
+| P1 | [Relevant facts, nothing that identifies them] | [Yes / No] |
 
-## Journey Map
+## What We Learned
 
-### Phase 1: [Phase Name]
+[Two or three sentences. Start with the most important problem.]
 
-**Goal:** [What the user is trying to accomplish at this phase]
+## The Map
 
-**Actions:**
-- [Verb-first action]
-- [Verb-first action]
-- [Verb-first action]
+Sources: `P1` for a customer, `S1` for staff, a data source with its date, or `Guess`. Write "We don't know" for gaps. After each problem, add how bad it is, from 1 to 4. With more than four stages, use two tables.
 
-**Touchpoints:**
-- [Channel/interface involved]
-- [Channel/interface involved]
-
-**Thinking:**
-- "[Question the user is asking themselves?]"
-- "[Question the user is asking themselves?]"
-
-**Feeling:** [Adjective] — Sentiment: 😄 / 🙂 / 😐 / 😟 / 😡
-
-**Pain Points:**
-- [Gerund-first pain point]
-- [Gerund-first pain point]
-
-**Opportunities:**
-- [Change-verb-first opportunity]
-- [Change-verb-first opportunity]
-
-**Ownership:** [Team/person responsible]
-
----
-
-### Phase 2: [Phase Name]
-
-**Goal:** [What the user is trying to accomplish at this phase]
-
-**Actions:**
-- [Verb-first action]
-- [Verb-first action]
-
-**Touchpoints:**
-- [Channel/interface involved]
-
-**Thinking:**
-- "[Question?]"
-- "[Question?]"
-
-**Feeling:** [Adjective] — Sentiment: 😄 / 🙂 / 😐 / 😟 / 😡
-
-**Pain Points:**
-- [Gerund-first pain point]
-
-**Opportunities:**
-- [Change-verb-first opportunity]
-
-**Ownership:** [Team/person responsible]
-
----
-
-### Phase 3: [Phase Name]
-
-**Goal:**
-
-**Actions:**
--
-
-**Touchpoints:**
--
-
-**Thinking:**
--
-
-**Feeling:** — Sentiment: 😄 / 🙂 / 😐 / 😟 / 😡
-
-**Pain Points:**
--
-
-**Opportunities:**
--
-
-**Ownership:**
-
----
-
-### Phase 4: [Phase Name]
-
-**Goal:**
-
-**Actions:**
--
-
-**Touchpoints:**
--
-
-**Thinking:**
--
-
-**Feeling:** — Sentiment: 😄 / 🙂 / 😐 / 😟 / 😡
-
-**Pain Points:**
--
-
-**Opportunities:**
--
-
-**Ownership:**
-
----
-
-### Phase 5: [Phase Name]
-
-**Goal:**
-
-**Actions:**
--
-
-**Touchpoints:**
--
-
-**Thinking:**
--
-
-**Feeling:** — Sentiment: 😄 / 🙂 / 😐 / 😟 / 😡
-
-**Pain Points:**
--
-
-**Opportunities:**
--
-
-**Ownership:**
-
----
-
-## Moments of Truth
-
-> Flag the 2-3 moments that define whether this customer stays or leaves.
-
-| # | Phase | Moment | Why It's Critical | Current Performance |
+| | [Stage 1] | [Stage 2] | [Stage 3] | [Stage 4] |
 |---|---|---|---|---|
-| 1 | [Phase] | [Description of the moment] | [Why this makes or breaks the relationship] | Good / Needs work / Failing |
-| 2 | [Phase] | [Description] | [Why critical] | Good / Needs work / Failing |
-| 3 | [Phase] | [Description] | [Why critical] | Good / Needs work / Failing |
+| **Goal** | "[In their words]" ([P1]) | | | |
+| **What they do** | [Verb first] ([P1, P2]) | | | |
+| **Where** | [Channel or place] | | | |
+| **What they expect** | [What they thought would happen] ([P3]) | | | |
+| **What they think and feel** | "[Quote]" ([P1]) | | | |
+| **Problems** | [What got in the way] ([P1, P4]) · [3] | | | |
+| **What works** | [Keep this] ([P2]) | | | |
+| **Ideas** | [Verb first. Not a finding] | | | |
 
----
+## Moments That Matter
 
-## Sentiment Curve Summary
+1. **[Moment]:** [What happened, for how many people, and why it matters] ([P1, P3])
+2. **[Moment]:** [ … ]
 
-> Quick visual representation of emotional state across the journey.
+## What to Change
 
-| Phase 1 | Phase 2 | Phase 3 | Phase 4 | Phase 5 |
-|---|---|---|---|---|
-| [😄/🙂/😐/😟/😡] | [😄/🙂/😐/😟/😡] | [😄/🙂/😐/😟/😡] | [😄/🙂/😐/😟/😡] | [😄/🙂/😐/😟/😡] |
+| Priority | Problem | Severity | People | Change | Owner | Measure, and where it is now |
+|---|---|---|---|---|---|---|
+| Now | | [3] | [2 of 6] | | | [ … ] |
+| Next | | | | | | |
 
-**Peak (best moment):** [Phase] — [Description]
-**Valley (worst moment):** [Phase] — [Description]
+**Severity:** 4 people can't finish, or lose data or money they can't get back · 3 they struggle, make mistakes or give up · 2 they're slowed down but manage · 1 noticed, with no effect
 
----
+**Priority:** Now is any 4, or a 3 that two or more people had. Next is a 3 that one person had, or a 2 that two or more had. Later is the rest.
 
-## Prioritized Opportunities
+## What We Don't Know
 
-| # | Phase | Opportunity | User Impact (1-5) | Frequency (1-5) | Business Impact (1-5) | Effort (1-5) | Score |
-|---|---|---|---|---|---|---|---|
-| 1 | [Phase] | [Change-verb opportunity] | _ | _ | _ | _ | _ |
-| 2 | [Phase] | [Change-verb opportunity] | _ | _ | _ | _ | _ |
-| 3 | [Phase] | [Change-verb opportunity] | _ | _ | _ | _ | _ |
-| 4 | [Phase] | [Change-verb opportunity] | _ | _ | _ | _ | _ |
-| 5 | [Phase] | [Change-verb opportunity] | _ | _ | _ | _ | _ |
+- [Gap in the map, and how to find out]
+- **Who wasn't included:** [ … ]
 
-**Score** = (User Impact + Frequency + Business Impact) / Effort
+## Before You Share It
 
----
+- [ ] Every cell has a source or says "We don't know"
+- [ ] Every quote is in the transcripts, word for word
+- [ ] The counts match the IDs
+- [ ] Stages are named for what people do
+- [ ] No names or details that identify someone
+- [ ] Two or three customers, and staff, have checked it
 
-## Next Steps
-
-- [ ] [Immediate action — e.g., Schedule alignment workshop]
-- [ ] [Design action — e.g., Prototype solution for top opportunity]
-- [ ] [Research action — e.g., Investigate Phase 3 pain points further]
-- [ ] [Operational action — e.g., Review handoff between Team A and Team B]
+*For a future map, keep the same stages and add three rows: what changes, what has to be true, and how to test it.*

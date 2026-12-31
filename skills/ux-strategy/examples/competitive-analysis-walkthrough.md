@@ -1,188 +1,153 @@
 # Competitive Analysis Walkthrough
 
-Full competitive analysis for a fictional market — demonstrating the research process, analysis framework, and strategic output.
+A full competitive analysis, from the list of competitors to a recommendation. The market, companies, quotes and numbers are all fictional.
 
 ---
 
 ## Context
 
-**Product:** NoteStack — a knowledge management tool for small product teams (5-20 people)
-**Main job to be done:** "Organize and retrieve team knowledge so the right information is available when decisions need to be made"
-**Trigger:** The team is preparing a UX strategy brief and needs to understand the competitive landscape before defining their value proposition.
+**Product:** NoteStack, a knowledge tool for product teams of 5 to 20 people
+**Main job:** "Organize and find team knowledge, so the right information is there when decisions are made"
+**Decision to make:** How should NoteStack position itself before its next release?
 
 ---
 
 ## Step 1: Build the Competitor List
 
-### Research Sources
-- Google: "team knowledge management tool," "internal wiki for small teams," "team documentation tool"
-- Product Hunt: searched "knowledge base," "wiki," "documentation"
-- G2: Category "Knowledge Management Software" — filtered by small business
-- Customer interviews: "What did you use before NoteStack?" and "What else did you consider?"
+**Where the team looked:** web searches for the category, two review sites, and 10 customer interviews ("What did you use before?" and "What else did you consider?").
 
-### Competitors Identified
+| Type | Alternatives |
+|---|---|
+| **Direct** | Blocksmith, Corpwiki, Clearnote, Askwell |
+| **Indirect** | Shared documents, team chat |
+| **Different product, same job** | A spreadsheet of decisions, old email threads |
+| **Doing nothing** | Asking the person who's been there longest |
 
-**Direct (6):**
-Notion, Confluence, Slite, Tettra, GitBook, Nuclino
-
-**Indirect (3):**
-Google Docs (general docs used as wiki), Slack (search replaces documentation for some teams), Loom (video replaces written docs)
-
-**JTBD (3):**
-Shared spreadsheets (tracking decisions), Email threads (institutional knowledge locked in inboxes), Human memory / asking colleagues (the "just ask Sarah" pattern)
+In the interviews, asking a colleague came up more often than any product.
 
 ---
 
-## Step 2: Research Each Competitor
+## Step 2: Research Each One
 
-### Feature Comparison Matrix
+### Facts
 
-| Attribute | Notion | Confluence | Slite | Tettra | GitBook | Nuclino |
-|-----------|--------|-----------|-------|--------|---------|---------|
-| **Founded** | 2013 | 2004 | 2016 | 2017 | 2014 | 2015 |
-| **Funding** | $275M+ | Atlassian (public) | $4M | $8M | $45M | $2M |
-| **Revenue model** | Freemium | Subscription | Freemium | Subscription | Freemium | Freemium |
-| **Free tier** | Generous | Limited | Limited | None | Generous | Limited |
-| **Price (team plan)** | $8/user/mo | $6/user/mo | $8/user/mo | $8/user/mo | $6.7/user/mo | $5/user/mo |
-| **Core metaphor** | Blocks/pages | Spaces/pages | Channels/docs | Categories/pages | Spaces/pages | Graph/cards |
-| **Search quality** | Good | Moderate | Good | Good | Good | Good |
-| **AI features** | Strong | Growing | Moderate | Strong | Growing | Basic |
-| **Templates** | 1000+ | 100+ | 50+ | 30+ | 20+ | 15+ |
-| **Integrations** | 80+ | 100+ (Atlassian) | 20+ | 50+ | 30+ | 15+ |
-| **Onboarding** | Template-first | Space setup wizard | Guided tour | Slack-first setup | Quick start guide | Instant (minimal) |
-| **Mobile** | Full app | Full app | Full app | Basic | Read-only | Full app |
-| **Real-time collab** | Strong | Moderate | Strong | Basic | Moderate | Strong |
-| **G2 rating** | 4.7 | 3.7 | 4.7 | 4.6 | 4.7 | 4.7 |
-| **Top G2 praise** | Flexibility | Atlassian integration | Simplicity | AI answers | Developer docs | Speed |
-| **Top G2 complaint** | Overwhelming | Slow, complex | Limited structure | Small feature set | Not for non-devs | Limited features |
+Each fact has a source and a date. Two examples from the full list:
 
-### Job Performance Ratings (1-5)
+| Fact | Source | Checked |
+|---|---|---|
+| Clearnote costs $8 per person each month | Its pricing page | May 6 |
+| Corpwiki's reviews complain most about speed | 40 newest reviews on one review site | May 7 |
 
-**Main job:** "Organize and retrieve team knowledge"
+| | Blocksmith | Corpwiki | Clearnote | Askwell |
+|---|---|---|---|---|
+| **Price per person each month** | $8 | $6 | $8 | Not found (sales call only) |
+| **Free plan** | Yes | Up to 10 people | Up to 50 documents | No |
+| **Setup, from signup to first page** | 14 steps | 19 steps | 9 steps | 11 steps |
+| **Most common praise** | Flexible | Works with other company tools | Simple | Answers questions |
+| **Most common complaint** | Overwhelming | Slow | Hard to organize | Few features |
 
-| Job Stage | Notion | Confluence | Slite | Tettra | GitBook | Nuclino | Google Docs | Slack |
-|-----------|--------|-----------|-------|--------|---------|---------|-------------|-------|
-| **Define** (what to document) | 3 | 3 | 4 | 4 | 3 | 3 | 2 | 1 |
-| **Locate** (find existing info) | 3 | 2 | 4 | 5 | 3 | 4 | 2 | 3 |
-| **Prepare** (create/organize) | 5 | 4 | 4 | 3 | 4 | 4 | 4 | 1 |
-| **Confirm** (verify accuracy) | 2 | 3 | 3 | 3 | 3 | 2 | 2 | 1 |
-| **Execute** (share knowledge) | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 5 |
-| **Monitor** (keep current) | 2 | 2 | 3 | 4 | 2 | 2 | 1 | 1 |
-| **Modify** (update outdated) | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
-| **Conclude** (archive/sunset) | 2 | 3 | 2 | 2 | 2 | 2 | 1 | 1 |
+### Ratings
 
-**Key insight:** No competitor scores above 3 on "Confirm" (verifying accuracy) or "Monitor" (keeping content current). The entire market under-serves knowledge maintenance.
+Two people on the team tried each product with the same five tasks, then scored it together from 1 to 5. These are judgments, not facts.
+
+| Step of the job | Blocksmith | Corpwiki | Clearnote | Askwell | Shared documents | Team chat |
+|---|---|---|---|---|---|---|
+| **Define** what to write down | 3 | 3 | 4 | 4 | 2 | 1 |
+| **Locate** existing information | 3 | 2 | 4 | 5 | 2 | 3 |
+| **Prepare** and organize it | 5 | 4 | 4 | 3 | 4 | 1 |
+| **Confirm** it's accurate | 2 | 3 | 3 | 3 | 2 | 1 |
+| **Execute:** share it | 4 | 3 | 4 | 4 | 3 | 5 |
+| **Monitor** whether it's current | 2 | 2 | 3 | 4 | 1 | 1 |
+| **Modify** what's outdated | 3 | 3 | 3 | 3 | 3 | 1 |
+| **Conclude:** archive it | 2 | 3 | 2 | 2 | 1 | 1 |
+
+**What stands out:** nobody scores above 3 for confirming that information is accurate, or for archiving it. Only Askwell scores above 3 for keeping it current. Writing and sharing are well covered.
 
 ---
 
-## Step 3: Analyze Patterns
+## Step 3: Sort the Findings
 
-### Table Stakes (every competitor has these)
-- Rich text editor with formatting
-- Page hierarchy / folder organization
-- Full-text search
-- Team sharing and permissions
-- Web-based access
+**Expected (everyone has it):** text editor, folders, search, permissions.
 
-### Differentiators
-- **Notion:** Block-based flexibility — can build anything (databases, wikis, project boards). Differentiator is power, but it's also the top complaint (overwhelming)
-- **Tettra:** AI-powered answers from your docs. Ask a question, get an answer with source citations. Differentiator is retrieval, but feature set is limited
-- **Slite:** "Ask" feature + editorial guidance ("This doc is outdated — should it be updated?"). Differentiator is proactive maintenance
+**Differentiators:**
+- **Blocksmith** can be turned into almost anything. That's also its main complaint
+- **Askwell** answers questions from a team's documents and shows its sources
+- **Clearnote** marks documents nobody has opened in a while
 
-### Gaps (from customer reviews and interviews)
+**Gaps:**
 
-| Gap | Evidence | Competitors' Current Approach |
-|-----|----------|------------------------------|
-| **Knowledge goes stale** | "Half our wiki is outdated and no one knows which half" — G2 review (Confluence). 6/10 interviewees mentioned this | Some offer "last edited" dates. None proactively surface stale content (except Slite, partially) |
-| **Hard to know what to document** | "We never know what's worth writing down until it's too late" — interview #3 | All assume the user knows what to write. No guidance on what knowledge matters |
-| **Tribal knowledge stays in people's heads** | "The real answers are in Sarah's head, not in any doc" — interview #7 | None address the capture problem — they all require someone to sit down and write |
-| **Can't verify if information is still accurate** | "I found a process doc but I don't know if it's the current process" — interview #4 | "Last edited" timestamp is the only signal. No verification or confidence indicator |
+| Gap | Evidence | What exists today |
+|---|---|---|
+| **Nobody knows if a page is still true** | 6 of 10 people interviewed. "I found the process, but I don't know if it's still the process" (interview 4) | A "last edited" date |
+| **Knowledge stays in people's heads** | 4 of 10. "The real answers are in one person's head" (interview 7) | Every product waits for someone to write |
 
-### Over-Served Areas
-
-| Area | Why Over-Served |
-|------|----------------|
-| **Template libraries** | Notion has 1000+. Most teams use 2-3. Templates help initial setup but don't address ongoing knowledge health |
-| **Formatting options** | Rich editors with dozens of block types. Customer reviews: "I just need to write and find things." Formatting rarely mentioned as a need |
-| **Integration counts** | Marketed heavily but rated low-importance in surveys. Teams use 3-5 integrations max |
+**Overbuilt:** template libraries. Blocksmith promotes hundreds. The people interviewed remembered using two or three.
 
 ---
 
-## Step 4: Positioning Map
+## Step 4: Draw the Positioning Map
 
-**Dimensions chosen based on JTBD research:**
-- X-axis: Ease of getting started (low setup effort → high setup effort)
-- Y-axis: Knowledge stays current (knowledge decays → knowledge maintained)
+The two dimensions came from what people talked about when comparing products: effort to get started, and trust in what they find.
 
 ```
-Knowledge       │
-maintained      │
-                │                  Tettra (AI answers)
-                │         Slite (stale alerts)
-                │
-                │                              ★ OPPORTUNITY
-                │
-                │  Nuclino        Notion
-                │         GitBook
-                │                    Confluence
-Knowledge       │  Google Docs
-decays          │              Slack (no structure)
-                └──────────────────────────────────────
-              Easy to                          Hard to
-              start                            start
-
-★ = Unoccupied position: Easy to start AND knowledge stays current
+Stays          │
+current        │   ★ open spot
+               │                      Askwell
+               │            Clearnote
+               │
+               │
+               │                               Corpwiki
+Goes           │   Shared documents       Blocksmith
+out of date    │   Team chat
+               └──────────────────────────────────────────
+                Easy to start               Hard to start
 ```
 
-**The opportunity:** No one occupies the "easy to start + knowledge stays maintained" quadrant. Tettra and Slite are moving toward maintenance but require moderate setup effort. Notion and Confluence are powerful but knowledge decays without dedicated wiki gardeners.
+**The open spot is top left:** easy to start, and stays current. The products that keep information current take more work to set up.
+
+**Is it empty for a good reason?** Possibly. People may complain about outdated pages without being willing to pay to fix them. That's the first thing to test.
 
 ---
 
-## Step 5: Value Innovation
+## Step 5: Decide What to Give Up
 
-### Four Actions
-
-| Action | Attribute | Rationale |
-|--------|----------|-----------|
-| **Eliminate** | Template library (beyond 10 essentials) | Templates don't solve the maintenance problem. 10 well-designed ones beat 1000 generic ones |
-| **Eliminate** | Complex formatting (50+ block types) | Teams need writing and finding, not desktop publishing |
-| **Reduce** | Integration marketplace | Support 5-8 essential integrations deeply rather than 50 shallowly |
-| **Reduce** | Manual organization (folders, tags) | Auto-organize based on content and usage patterns |
-| **Raise** | Search and retrieval | Semantic search with AI answers — don't just find docs, answer questions |
-| **Raise** | Content freshness signals | Show confidence scores based on age, edits, and verification status |
-| **Create** | Automatic stale detection | Flag docs that haven't been verified in 90 days. Assign verification to document owner |
-| **Create** | Capture prompts | After meetings, decisions, or incidents — prompt the team: "Should this be documented?" |
+| Action | What | Why |
+|---|---|---|
+| **Eliminate** | The template library, except for five | People use two or three |
+| **Reduce** | Formatting options | Hardly anyone mentioned them, and they slow down setup |
+| **Raise** | Search | Finding things is half the job |
+| **Create** | An owner and a "still true?" check for important pages | Nobody does this well |
 
 ---
 
-## Step 6: Strategic Recommendation
+## Step 6: The Recommendation
 
-### Positioning Statement
+**Position NoteStack as the knowledge tool people can trust, and stop competing on editing features.**
 
-> For small product teams who can't keep their team knowledge current, NoteStack is a knowledge management tool that **automatically surfaces and prevents stale information**. Unlike Notion and Confluence, which require a dedicated wiki gardener, NoteStack keeps knowledge healthy without manual maintenance effort.
+> For small product teams who can't tell which pages are still true, NoteStack is a knowledge tool that asks the right person to confirm them. Unlike Blocksmith and Corpwiki, it doesn't need someone to look after it.
 
-### Market Type
+**Why:**
+1. 6 of 10 people described this problem without being asked. *Known*
+2. No product scored above 3 for confirming accuracy. *Known, but it's the team's own rating*
+3. Teams will choose a product for this reason. *Assumed*
 
-**Purple ocean.** The knowledge management market is crowded (red) but the "knowledge maintenance" sub-problem is uncontested (blue). We're entering an existing market with a differentiated angle.
+**What we're not doing:** new templates, more formatting, or features for companies with over 50 people.
 
-### Strategic Bets
+**Biggest risk:** people buy tools to write things down, not to maintain them.
 
-1. **Knowledge health over knowledge creation.** The market competes on creation (editors, templates, formatting). We compete on maintenance (freshness, accuracy, confidence)
-2. **Proactive over reactive.** Don't wait for users to notice stale docs. Surface problems automatically and prompt action
-3. **Simple capture over powerful editing.** Make it trivially easy to get knowledge into the system. Rich formatting is secondary to having the right information captured at all
+**The test:** a page that offers a free check of a team's outdated documents. The pass mark is 30 sign-ups from the 600 visitors expected in two weeks. If it fails, keep the feature and look for another position.
 
-### Risks
+**What we don't know:**
+- Askwell's price
+- Whether page owners will answer the "still true?" question, or ignore it
+- How soon a new team has enough pages to need this
 
-| Risk | Likelihood | Impact | Mitigation |
-|------|-----------|--------|------------|
-| "Knowledge maintenance" isn't a strong enough buying trigger (people buy creation tools) | Medium | High | Validate with smoke test: landing page positioning around "your wiki is 50% outdated" |
-| Notion adds stale detection (fast follower) | Medium | Medium | Move fast. First-mover advantage in a specific niche beats a feature addition from a generalist |
-| Small teams don't have enough content for maintenance to matter | Low | Medium | Target teams 12+ months old — they have knowledge debt. Avoid brand-new teams |
+---
 
-### Next Steps
+## Why This Analysis Works
 
-1. Validate the "knowledge maintenance" positioning with a smoke test landing page (1 week)
-2. Conduct 5 switch interviews with users who recently moved from Confluence/Notion — understand the forces (2 weeks)
-3. Map the full job ("Organize and retrieve team knowledge") with desired outcomes from interviews (3 weeks)
-4. Prioritize underserved outcomes using the importance-satisfaction framework (4 weeks)
-5. Begin solution ideation for the top 3 underserved outcomes (5 weeks)
+- **It started from a decision,** so the team knew when to stop researching
+- **Facts have sources, and ratings have names behind them.** Anyone can check or argue with them
+- **A gap in the research is shown as a gap.** Askwell's price says "not found" instead of a guess
+- **It questions its own best idea.** The open spot is something to test, not a conclusion
+- **It gives things up**

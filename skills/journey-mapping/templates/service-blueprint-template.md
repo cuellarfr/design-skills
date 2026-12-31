@@ -1,219 +1,67 @@
-# Service Blueprint
+# Service Blueprint: [Part of the service]
 
-## Context
+**Scope:** From [first step] to [last step], for [who]. It should explain [the problem].
+**Based on:** [Journey map from March, interviews with S1 to S3, a visit]
+**Date:** [Date] · **Next review:** [Date] · **Owner:** [Role]
 
-- **Service:** [What service is being blueprinted]
-- **Persona:** [Target customer]
-- **Scenario:** [Specific journey being mapped]
-- **Scope:** [Starting point] → [End point]
-- **Blueprint type:** Current state / Future state
-- **Date:** [Created or last updated]
-- **Based on:** [Data sources]
+| ID | Role | How long they've done it |
+|---|---|---|
+| S1 | [Counter staff] | [ … ] |
 
----
+## The Blueprint
 
-## Blueprint
+Four to eight steps. Every cell needs a source. If nobody who does the work has confirmed something, write `Guess`.
 
-### Step 1: [Step Name]
-
-**Physical Evidence:**
-- [Tangible artifact the customer encounters]
-- [Screen, email, document, signage, etc.]
-
-**Customer Action:**
-- [Verb-first: what the customer does]
-
---- Line of Interaction ---
-
-**Frontstage Action:**
-- [Visible employee/system action]
-
---- Line of Visibility ---
-
-**Backstage Action:**
-- [Internal action not visible to customer]
-
---- Line of Internal Interaction ---
-
-**Support Process:**
-- [System, tool, or third-party service involved]
-
-**Annotations:**
-- ⏱ Wait time: [Duration, if applicable]
-- ⚠️ Pain point: [Description, if applicable]
-- 💡 Opportunity: [Description, if applicable]
-
----
-
-### Step 2: [Step Name]
-
-**Physical Evidence:**
--
-
-**Customer Action:**
--
-
---- Line of Interaction ---
-
-**Frontstage Action:**
--
-
---- Line of Visibility ---
-
-**Backstage Action:**
--
-
---- Line of Internal Interaction ---
-
-**Support Process:**
--
-
-**Annotations:**
--
-
----
-
-### Step 3: [Step Name]
-
-**Physical Evidence:**
--
-
-**Customer Action:**
--
-
---- Line of Interaction ---
-
-**Frontstage Action:**
--
-
---- Line of Visibility ---
-
-**Backstage Action:**
--
-
---- Line of Internal Interaction ---
-
-**Support Process:**
--
-
-**Annotations:**
--
-
----
-
-### Step 4: [Step Name]
-
-**Physical Evidence:**
--
-
-**Customer Action:**
--
-
---- Line of Interaction ---
-
-**Frontstage Action:**
--
-
---- Line of Visibility ---
-
-**Backstage Action:**
--
-
---- Line of Internal Interaction ---
-
-**Support Process:**
--
-
-**Annotations:**
--
-
----
-
-### Step 5: [Step Name]
-
-**Physical Evidence:**
--
-
-**Customer Action:**
--
-
---- Line of Interaction ---
-
-**Frontstage Action:**
--
-
---- Line of Visibility ---
-
-**Backstage Action:**
--
-
---- Line of Internal Interaction ---
-
-**Support Process:**
--
-
-**Annotations:**
--
-
----
-
-## Annotation Summary
-
-### Pain Points
-
-| # | Step | Lane | Description | Severity |
+| | [Step 1] | [Step 2] | [Step 3] | [Step 4] |
 |---|---|---|---|---|
-| 1 | [Step] | [Customer/Frontstage/Backstage/Support] | [Description] | Critical / High / Moderate / Low |
-| 2 | | | | |
-| 3 | | | | |
+| **What they see** | [Message, sign, screen] ([P1]) | | | |
+| **What they do** | [Customer's step] ([P1, P2]) | | | |
+| *— Line of interaction —* | | | | |
+| **What we do in front of them** | [ … ] ([S1]) | | | |
+| *— Line of visibility —* | | | | |
+| **What we do out of sight** | [ … ] ([S2]) | | | |
+| *— Line of internal interaction —* | | | | |
+| **What it depends on** | [System, supplier, rule] ([S1]) | | | |
+| **Time** | [Work / waiting] | | | |
 
-### Wait Times
+## Handoffs
 
-| # | Step | Who Waits | Duration | Cause |
+| From | To | What's passed on | How | What goes wrong |
 |---|---|---|---|---|
-| 1 | [Step] | Customer / Staff | [Duration] | [Why the wait occurs] |
-| 2 | | | | |
+| [Counter] | [Mechanic] | [The problem] | [Paper card] | [ … ] ([S2]) |
 
-### Failure Points
+## Causes
 
-| # | Step | What Fails | Frequency | Impact | Current Recovery |
+One table for each problem.
+
+**Problem:** [What happened to the customer] ([P1, P3]) · Severity [3]
+
+| Lane | What happened | Source |
+|---|---|---|
+| In front | | |
+| Out of sight | | |
+| Depends on | | |
+
+**What the team can change:** [ … ]
+
+## Where People Disagree
+
+- [S1] says [this]. [S2] says [that]. [How we'll find out]
+
+## What to Change
+
+| Priority | Change | Fixes | Owner | Customer measure, now | Process measure, now |
 |---|---|---|---|---|---|
-| 1 | [Step] | [What goes wrong] | [How often] | [Effect on customer] | [How it's handled now] |
-| 2 | | | | | |
+| Now | | | | | |
 
-### Handoffs Between Teams
+## What We Don't Know
 
-| # | From | To | Step | Risk | Notes |
-|---|---|---|---|---|---|
-| 1 | [Team/System] | [Team/System] | [Step] | [What can go wrong at this handoff] | |
-| 2 | | | | | |
+- [ … ]
 
----
+## Before You Share It
 
-## Systems and Tools Inventory
-
-| System/Tool | Used In Steps | Owner | Notes |
-|---|---|---|---|
-| [System name] | [Step numbers] | [Team] | [Integration status, reliability, etc.] |
-| | | | |
-| | | | |
-
----
-
-## Prioritized Improvements
-
-| # | Step | Problem | Recommendation | Impact | Effort | Owner |
-|---|---|---|---|---|---|---|
-| 1 | [Step] | [Pain point / failure point] | [What to change] | High / Medium / Low | S / M / L | [Team] |
-| 2 | | | | | | |
-| 3 | | | | | | |
-
----
-
-## Next Steps
-
-- [ ] [Validate with frontline staff — "Is this accurate?"]
-- [ ] [Present to stakeholders]
-- [ ] [Address top pain point]
-- [ ] [Investigate [specific failure point] further]
-- [ ] [Schedule follow-up review in [timeframe]]
+- [ ] It starts from customers' steps
+- [ ] People who do the work have checked it
+- [ ] It includes what happens when things go wrong
+- [ ] Causes are about the process, and don't blame a person
+- [ ] Each change has an owner and a starting number, or a plan to get one

@@ -1,260 +1,167 @@
 # Design Tokens
 
-Design tokens are the single source of truth for design decisions — named, platform-agnostic values that replace hardcoded colors, sizes, and styles throughout a product.
+How to name, write, build and change tokens. The examples are real files: `examples/tokens/`.
 
----
+## Three Levels
 
-## Why Tokens Matter
+| Level | Rule |
+|---|---|
+| **Core** | Lists what exists. Components never use it |
+| **Semantic** | Says what it's for. This is the one people learn |
+| **Component** | Only when a component has to change apart from the rest, for example for another brand |
 
-Without tokens:
-- A developer picks `#2563EB` from a mock-up. Another developer picks `#2564EA` from a different mock-up. Neither knows which is "right"
-- Changing the brand color requires finding and replacing hex codes across thousands of files
-- Dark mode, high contrast, and white-label variants each require a separate codebase
+Two levels are enough for most products. Add the third for a component that needs it, not for all of them.
 
-With tokens:
-- Everyone references `color-action-primary`. The value is defined once
-- Changing the brand color means updating one token. Every product updates automatically
-- Themes swap token values. Components don't change
+**Is a semantic token well made?** Ask: if we change the brand color, does this still make sense? If someone sees only the name, will they choose the right one?
 
----
+Two semantic tokens can have the same value. `color.action.default` and `color.border.focus` are both green today, but they have different jobs, and one may change.
 
-## Three-Tier Token Architecture
+## Names
 
-### Tier 1: Global (Reference) Tokens
+`category.role.variant.state`
 
-The raw palette — every available value in the system. These are the building blocks, not meant for direct use in components.
+| Part | Examples |
+|---|---|
+| **Category** | `color`, `space`, `font`, `radius`, `duration` |
+| **Role** | `background`, `text`, `border`, `action`, `feedback` |
+| **Variant** | `page`, `card`, `muted`, `control`, `error` |
+| **State** | `default`, `hover`, `pressed`, `disabled` |
+
+1. **Whole words.** `background`, not `bg`
+2. **Numbers for scales, words for jobs.** `space.4` is a step. `text.muted` is a decision
+3. **Leave space in scales.** 1, 2, 3, 4, 6, 8 lets you add 5 later
+4. **Name pairs together.** `action` needs `text.on-action`
+5. **The same words in the design tool and in code**
+
+## Format
+
+The [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) is the first stable version. It's a report by a W3C community group, not a W3C standard, but many tools use it.
 
 ```json
 {
   "color": {
-    "blue-50":  { "value": "#EFF6FF" },
-    "blue-100": { "value": "#DBEAFE" },
-    "blue-500": { "value": "#3B82F6" },
-    "blue-600": { "value": "#2563EB" },
-    "blue-900": { "value": "#1E3A5A" },
-    "gray-50":  { "value": "#F9FAFB" },
-    "gray-900": { "value": "#111827" }
+    "$type": "color",
+    "green": {
+      "700": {
+        "$value": { "colorSpace": "srgb", "components": [0.1216, 0.4196, 0.2275], "hex": "#1f6b3a" }
+      }
+    }
   },
   "space": {
-    "0": { "value": "0" },
-    "1": { "value": "4px" },
-    "2": { "value": "8px" },
-    "3": { "value": "12px" },
-    "4": { "value": "16px" },
-    "6": { "value": "24px" },
-    "8": { "value": "32px" },
-    "12": { "value": "48px" },
-    "16": { "value": "64px" }
+    "$type": "dimension",
+    "4": { "$value": { "value": 16, "unit": "px" } }
   },
-  "font-size": {
-    "xs":  { "value": "12px" },
-    "sm":  { "value": "14px" },
-    "md":  { "value": "16px" },
-    "lg":  { "value": "18px" },
-    "xl":  { "value": "20px" },
-    "2xl": { "value": "24px" },
-    "3xl": { "value": "30px" },
-    "4xl": { "value": "36px" }
+  "duration": {
+    "$type": "duration",
+    "quick": { "$value": { "value": 150, "unit": "ms" } }
   }
 }
 ```
 
-### Tier 2: Semantic (Alias) Tokens
-
-Purpose-mapped tokens that reference globals. These communicate **intent**, not value.
+A semantic token points to a core one:
 
 ```json
 {
-  "color-action-primary":     { "value": "{color.blue-600}" },
-  "color-action-primary-hover": { "value": "{color.blue-500}" },
-  "color-background-default": { "value": "{color.gray-50}" },
-  "color-background-surface":  { "value": "#FFFFFF" },
-  "color-text-primary":       { "value": "{color.gray-900}" },
-  "color-text-secondary":     { "value": "{color.gray-600}" },
-  "color-text-on-action":     { "value": "#FFFFFF" },
-  "color-border-default":     { "value": "{color.gray-200}" },
-  "color-feedback-error":     { "value": "{color.red-600}" },
-  "color-feedback-success":   { "value": "{color.green-600}" },
-  "color-feedback-warning":   { "value": "{color.yellow-500}" },
-  "space-inline-sm":          { "value": "{space.2}" },
-  "space-inline-md":          { "value": "{space.4}" },
-  "space-stack-sm":           { "value": "{space.2}" },
-  "space-stack-md":           { "value": "{space.4}" },
-  "space-stack-lg":           { "value": "{space.8}" },
-  "font-size-body":           { "value": "{font-size.md}" },
-  "font-size-heading":        { "value": "{font-size.2xl}" }
-}
-```
-
-### Tier 3: Component Tokens
-
-Component-specific tokens referencing semantic tokens. These are optional — use them when a component needs to deviate from semantic defaults or when theming complexity justifies the indirection.
-
-```json
-{
-  "button-bg-primary":        { "value": "{color-action-primary}" },
-  "button-bg-primary-hover":  { "value": "{color-action-primary-hover}" },
-  "button-text-primary":      { "value": "{color-text-on-action}" },
-  "button-padding-x":         { "value": "{space-inline-md}" },
-  "button-padding-y":         { "value": "{space-inline-sm}" },
-  "button-border-radius":     { "value": "{border-radius.md}" },
-  "card-bg":                  { "value": "{color-background-surface}" },
-  "card-padding":             { "value": "{space-stack-md}" },
-  "card-border":              { "value": "{color-border-default}" },
-  "card-border-radius":       { "value": "{border-radius.lg}" }
-}
-```
-
----
-
-## Naming Convention
-
-### Structure
-
-```
-{category}-{property}-{element}-{variant}-{state}
-```
-
-Not every segment is required. Use only what's needed:
-
-| Segment | Values | Examples |
-|---------|--------|----------|
-| **Category** | `color`, `space`, `font`, `border`, `shadow`, `motion`, `size`, `opacity` | `color-...`, `space-...` |
-| **Property** | `background`, `text`, `border`, `padding`, `margin`, `size`, `weight`, `radius`, `duration` | `color-background-...` |
-| **Element** | `surface`, `action`, `input`, `heading`, `body`, `caption` | `color-background-surface` |
-| **Variant** | `primary`, `secondary`, `tertiary`, `inverse`, `subtle`, `bold` | `color-action-primary` |
-| **State** | `default`, `hover`, `active`, `focus`, `disabled`, `error` | `color-action-primary-hover` |
-
-### Naming Rules
-
-1. **Use kebab-case**: `color-text-primary`, not `colorTextPrimary` (token names are platform-agnostic; case conversion happens at build time)
-2. **Describe purpose, not value**: `color-feedback-error`, not `color-red-600`
-3. **Be predictable**: Anyone should be able to guess a token name. If `color-action-primary` exists, `color-action-secondary` should too
-4. **Avoid abbreviations**: `background` not `bg`, `typography` not `typo` — clarity over brevity in token names (code aliases can abbreviate)
-5. **Match scales consistently**: If spacing uses t-shirt sizes (sm, md, lg), typography should too — don't mix t-shirt sizes with numbers
-
----
-
-## W3C Design Tokens Format
-
-The W3C Design Tokens Community Group is standardizing token format. Key aspects:
-
-### File Structure
-```json
-{
-  "$name": "My Design System",
-  "$description": "Design tokens for...",
   "color": {
-    "primary": {
-      "$type": "color",
-      "$value": "#2563EB",
-      "$description": "Primary brand color"
+    "$type": "color",
+    "action": {
+      "default": { "$value": "{color.green.700}", "$description": "Links and main buttons" }
     }
   }
 }
 ```
 
-### Supported Types
-- `color` — CSS color values
-- `dimension` — Sizes with units (px, rem, em)
-- `fontFamily` — Font stack
-- `fontWeight` — Numeric weight (100-900)
-- `duration` — Time values (ms, s)
-- `cubicBezier` — Easing curves [x1, y1, x2, y2]
-- `number` — Unitless numbers (line-height, opacity)
-- `shadow` — Box shadow definitions
-- `border` — Border shorthand
-- `transition` — Combined duration + delay + easing
-- `gradient` — Color gradients
-- `typography` — Composite type (family + size + weight + line-height + letter-spacing)
+| Rule | Detail |
+|---|---|
+| **`$value` makes it a token** | Older files use `value`, without the `$` |
+| **`$type`** | On the token or on a group above it |
+| **Types** | `color`, `dimension`, `fontFamily`, `fontWeight`, `duration`, `cubicBezier`, `number`, `strokeStyle`, `border`, `transition`, `shadow`, `gradient`, `typography` |
+| **Color** | An object with a color space and components. `hex` is an optional fallback |
+| **Dimension** | A number and `px` or `rem` |
+| **Duration** | A number and `ms` or `s` |
+| **Names** | Can't start with `$`, or contain `.`, `{` or `}` |
+| **Old tokens** | `"$deprecated": "Use color.action.default"` |
+| **Files** | `.tokens` or `.tokens.json` |
 
-### Aliases
-```json
-{
-  "action-primary": {
-    "$type": "color",
-    "$value": "{color.primary}"
-  }
+**A name can't be a token and a group.** If you need `action` and `action.hover`, call the first one `action.default`.
+
+**Check your tools first.** Not all of them read every part of this version. [Style Dictionary](https://styledictionary.com/info/dtcg/) says its support for 2025.10 isn't complete. It does build the files in `examples/tokens/`. Build one token of each type before you convert everything.
+
+## Themes
+
+One set of core tokens, and one semantic file for each theme with the same names:
+
+```
+core.tokens.json    every value
+light.tokens.json   color.text.default → gray.900
+dark.tokens.json    color.text.default → gray.50
+```
+
+The specification also has a [Resolver Module](https://www.designtokens.org/tr/2025.10/resolver/) to describe how the files combine. Use it if your tools support it.
+
+**Dark isn't light upside down:**
+
+- Raised surfaces get lighter. Shadows are hard to see
+- Strong colors need a lighter version. In the example, green goes from 700 to 400
+- Text on that lighter green has to be dark. That's why `text.on-action` exists
+
+**Measure every pair, in every theme:**
+
+| Pair | At least |
+|---|---|
+| Text on its background, including muted text and text on hover | 4.5:1 |
+| Large text: 24px, or 18.5px in bold | 3:1 |
+| The edge of a field, an icon, the focus outline | 3:1 |
+| Lines that only separate, and disabled controls | No minimum in WCAG |
+
+**Before:** white text on a button passes at 5.2:1, and drops to 3.7:1 on hover, because the hover color is lighter. Nobody measured it.
+**After:** the button gets darker on hover: 6.5:1, then 9.5:1.
+
+## Build
+
+Write tokens once, and generate the rest. Never edit a generated file.
+
+```js
+// build-tokens.mjs, with Style Dictionary 5
+import StyleDictionary from 'style-dictionary';
+
+for (const theme of ['light', 'dark']) {
+  const sd = new StyleDictionary({
+    include: ['tokens/core.tokens.json'],
+    source: [`tokens/${theme}.tokens.json`],
+    platforms: {
+      css: {
+        transformGroup: 'css',
+        buildPath: 'dist/',
+        files: [{
+          destination: `${theme}.css`,
+          format: 'css/variables',
+          filter: (token) => theme === 'light' || token.isSource, // core only once
+          options: { selector: theme === 'light' ? ':root' : '[data-theme="dark"]' },
+        }],
+      },
+    },
+  });
+  await sd.buildAllPlatforms();
 }
 ```
 
-Curly braces `{}` denote references to other tokens — this is the standard alias syntax.
+Decide where changes start, in the design tool or in the code, and go in one direction. If both can change, they'll disagree.
 
----
+A small product can keep its tokens as CSS custom properties, without a build. The names and the levels matter more than the files.
 
-## Theming with Tokens
+## Change or Remove a Token
 
-Themes work by swapping token values at the semantic tier while keeping component code identical.
+1. **Find where it's used:** `grep -rn 'color-brand' src`
+2. **Add the new name,** and make the old one point to it
+3. **Mark the old one** with `$deprecated` and what to use now
+4. **Replace the uses.** Look at each one. The same old token may have had two jobs
+5. **Remove it** when the search finds nothing. In a shared system, wait for a major version
 
-### Light/Dark Example
+## Check
 
-```json
-// light.tokens.json
-{
-  "color-background-default": { "value": "#FFFFFF" },
-  "color-text-primary":       { "value": "#111827" },
-  "color-border-default":     { "value": "#E5E7EB" }
-}
-
-// dark.tokens.json
-{
-  "color-background-default": { "value": "#1F2937" },
-  "color-text-primary":       { "value": "#F9FAFB" },
-  "color-border-default":     { "value": "#374151" }
-}
-```
-
-Components reference `color-background-default`. They never know which theme is active.
-
-### Theme Checklist
-
-- [ ] Contrast ratios meet WCAG AA (4.5:1 for text, 3:1 for large text/UI) in **every** theme
-- [ ] Semantic colors (error, success, warning) are distinguishable in every theme
-- [ ] Shadows and elevation are visible in every theme (dark mode may need reduced or inverted shadows)
-- [ ] Images and illustrations adapt or remain legible across themes
-- [ ] Focus indicators are visible against every background color in every theme
-- [ ] No information conveyed by color alone (WCAG 1.4.1)
-
----
-
-## Platform Delivery
-
-Tokens are authored once and transformed for each platform:
-
-| Platform | Output Format | Tool |
-|----------|--------------|------|
-| Web (CSS) | CSS custom properties: `--color-action-primary: #2563EB` | Style Dictionary, Tokens Studio |
-| Web (JS) | ES module: `export const colorActionPrimary = '#2563EB'` | Style Dictionary |
-| iOS | Swift asset catalog or `UIColor` extension | Style Dictionary |
-| Android | XML resources or Compose theme | Style Dictionary |
-| Figma | Figma Variables (synced via Tokens Studio or API) | Tokens Studio, Figma Plugin API |
-
-### Build Pipeline
-
-```
-tokens.json (source of truth)
-    ↓ Style Dictionary / token transformer
-    ├── css/variables.css
-    ├── js/tokens.js
-    ├── ios/Colors.swift
-    ├── android/colors.xml
-    └── figma/ (via Tokens Studio sync)
-```
-
-**Critical rule**: The token JSON file is the single source of truth. All platform outputs are generated artifacts. Never edit generated files directly.
-
----
-
-## Token Audit Checklist
-
-When reviewing an existing token system:
-
-- [ ] Every raw value in component code traces back to a token
-- [ ] No orphaned tokens (defined but never used)
-- [ ] No duplicate semantic tokens pointing to the same value (consolidate)
-- [ ] Naming is consistent and predictable across all categories
-- [ ] Every color token meets contrast requirements in all themes
-- [ ] Spacing scale is consistent (base unit × multiplier, no arbitrary gaps)
-- [ ] Typography scale follows a mathematical progression (1.25x, 1.333x, or 1.5x ratio)
-- [ ] Token deprecation process exists for removing old tokens
-- [ ] Token documentation includes purpose, not just value
+- [ ] Components use semantic tokens, with no core tokens or fixed values
+- [ ] Every theme has the same names
+- [ ] Each pair of colors is measured
+- [ ] No token is unused, and none points to one that doesn't exist
+- [ ] Someone who doesn't know the system chooses the right token from its name
