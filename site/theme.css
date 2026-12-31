@@ -1,0 +1,421 @@
+/* Copied from puchero 0.7.1, https://puchero.cuellar.fr. Don't edit it here: copy it again from there. */
+/*
+ * puchero theme
+ *
+ * Plain CSS custom properties, with no Tailwind syntax, so any project can
+ * load this file: React apps through tailwind.css, other sites with a <link>.
+ *
+ * Light values sit on :root. Dark values apply when the page sets
+ * data-theme="dark" or the class "dark" on <html>. There is deliberately no
+ * prefers-color-scheme rule: each project sets the marker itself, so a reader
+ * who picks light on a computer set to dark gets light.
+ *
+ * The look is ink and paper: warm paper, dark ink and thin rules. The colors
+ * are from Flexoki by Steph Ango (MIT), https://stephango.com/flexoki, except
+ * the light --muted-foreground, which is a little darker.
+ * - --marker, the orange, marks what's current and nothing else. --ring and
+ *   --chart-1 use the same orange. Links are ink with an underline.
+ * - Text reaches 4.5:1 on the surfaces it's used on. Field borders and orange
+ *   marks reach 3:1.
+ * - --chart-1 to 3 stay apart for every pair, including for color-blind
+ *   readers. 4 to 8 stay apart from their neighbours. Keep the order.
+ */
+
+/*
+ * The palette: Flexoki's full set. These are the same in light and dark, so
+ * use the roles further down when there is one, and these only when there isn't.
+ */
+:root {
+  /* Base: paper, greys and ink */
+  --paper: #fffcf0;
+  --base-50: #f2f0e5;
+  --base-100: #e6e4d9;
+  --base-150: #dad8ce;
+  --base-200: #cecdc3;
+  --base-300: #b7b5ac;
+  --base-400: #9f9d96;
+  --base-500: #878580;
+  --base-600: #6f6e69;
+  --base-700: #575653;
+  --base-800: #403e3c;
+  --base-850: #343331;
+  --base-900: #282726;
+  --base-950: #1c1b1a;
+  --ink: #100f0f;
+
+  /* Red */
+  --red-50: #ffe1d5;
+  --red-100: #ffcabb;
+  --red-150: #fdb2a2;
+  --red-200: #f89a8a;
+  --red-300: #e8705f;
+  --red-400: #d14d41;
+  --red-500: #c03e35;
+  --red-600: #af3029;
+  --red-700: #942822;
+  --red-800: #6c201c;
+  --red-850: #551b18;
+  --red-900: #3e1715;
+  --red-950: #261312;
+
+  /* Orange */
+  --orange-50: #ffe7ce;
+  --orange-100: #fed3af;
+  --orange-150: #fcc192;
+  --orange-200: #f9ae77;
+  --orange-300: #ec8b49;
+  --orange-400: #da702c;
+  --orange-500: #cb6120;
+  --orange-600: #bc5215;
+  --orange-700: #9d4310;
+  --orange-800: #71320d;
+  --orange-850: #59290d;
+  --orange-900: #40200d;
+  --orange-950: #27180e;
+
+  /* Yellow */
+  --yellow-50: #faeec6;
+  --yellow-100: #f6e2a0;
+  --yellow-150: #f1d67e;
+  --yellow-200: #eccb60;
+  --yellow-300: #dfb431;
+  --yellow-400: #d0a215;
+  --yellow-500: #be9207;
+  --yellow-600: #ad8301;
+  --yellow-700: #8e6b01;
+  --yellow-800: #664d01;
+  --yellow-850: #503d02;
+  --yellow-900: #3a2d04;
+  --yellow-950: #241e08;
+
+  /* Green */
+  --green-50: #edeecf;
+  --green-100: #dde2b2;
+  --green-150: #cdd597;
+  --green-200: #bec97e;
+  --green-300: #a0af54;
+  --green-400: #879a39;
+  --green-500: #768d21;
+  --green-600: #66800b;
+  --green-700: #536907;
+  --green-800: #3d4c07;
+  --green-850: #313d07;
+  --green-900: #252d09;
+  --green-950: #1a1e0c;
+
+  /* Cyan */
+  --cyan-50: #ddf1e4;
+  --cyan-100: #bfe8d9;
+  --cyan-150: #a2dece;
+  --cyan-200: #87d3c3;
+  --cyan-300: #5abdac;
+  --cyan-400: #3aa99f;
+  --cyan-500: #2f968d;
+  --cyan-600: #24837b;
+  --cyan-700: #1c6c66;
+  --cyan-800: #164f4a;
+  --cyan-850: #143f3c;
+  --cyan-900: #122f2c;
+  --cyan-950: #101f1d;
+
+  /* Blue */
+  --blue-50: #e1eceb;
+  --blue-100: #c6dde8;
+  --blue-150: #abcfe2;
+  --blue-200: #92bfdb;
+  --blue-300: #66a0c8;
+  --blue-400: #4385be;
+  --blue-500: #3171b2;
+  --blue-600: #205ea6;
+  --blue-700: #1a4f8c;
+  --blue-800: #163b66;
+  --blue-850: #133051;
+  --blue-900: #12253b;
+  --blue-950: #101a24;
+
+  /* Purple */
+  --purple-50: #f0eaec;
+  --purple-100: #e2d9e9;
+  --purple-150: #d3cae6;
+  --purple-200: #c4b9e0;
+  --purple-300: #a699d0;
+  --purple-400: #8b7ec8;
+  --purple-500: #735eb5;
+  --purple-600: #5e409d;
+  --purple-700: #4f3685;
+  --purple-800: #3c2a62;
+  --purple-850: #31234e;
+  --purple-900: #261c39;
+  --purple-950: #1a1623;
+
+  /* Magenta */
+  --magenta-50: #fee4e5;
+  --magenta-100: #fccfda;
+  --magenta-150: #f9b9cf;
+  --magenta-200: #f4a4c2;
+  --magenta-300: #e47da8;
+  --magenta-400: #ce5d97;
+  --magenta-500: #b74583;
+  --magenta-600: #a02f6f;
+  --magenta-700: #87285e;
+  --magenta-800: #641f46;
+  --magenta-850: #4f1b39;
+  --magenta-900: #39172b;
+  --magenta-950: #24131d;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces and text */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --page: var(--paper); /* behind the cards */
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+
+  /* Roles */
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--base-100);
+  --secondary-foreground: var(--ink);
+  --muted: var(--base-50);
+  --muted-foreground: #66645f;
+  --accent: var(--base-50);
+  --accent-foreground: var(--ink);
+  --destructive: var(--red-600);
+  /* For dots and icons; too light for small text, which takes a tint below */
+  --success: var(--green-600);
+  --warning: var(--yellow-600);
+  --info: var(--blue-600);
+
+  /* Links and what's current */
+  --link: var(--ink);
+  --link-underline: #66645f;
+  --marker: var(--orange-600); /* what's current, and nothing else */
+  --highlight: var(--orange-50); /* a selected row */
+  --highlight-foreground: var(--ink);
+
+  /*
+   * Tints: a quiet background and the text on it, to tell groups or states
+   * apart. No orange, because orange means "current" (see --highlight).
+   */
+  --red-subtle: var(--red-50);
+  --red-subtle-foreground: var(--red-800);
+  --yellow-subtle: var(--yellow-50);
+  --yellow-subtle-foreground: var(--yellow-800);
+  --green-subtle: var(--green-50);
+  --green-subtle-foreground: var(--green-800);
+  --cyan-subtle: var(--cyan-50);
+  --cyan-subtle-foreground: var(--cyan-800);
+  --blue-subtle: var(--blue-50);
+  --blue-subtle-foreground: var(--blue-800);
+  --purple-subtle: var(--purple-50);
+  --purple-subtle-foreground: var(--purple-800);
+  --magenta-subtle: var(--magenta-50);
+  --magenta-subtle-foreground: var(--magenta-800);
+
+  /* Lines and focus */
+  --border: var(--base-200);
+  --input: var(--base-500); /* field borders; too dark for a fill */
+  --ring: var(--orange-600); /* focus outline */
+
+  /* Charts */
+  --chart-1: var(--orange-600);
+  --chart-2: var(--ink); /* ink, for the comparison line */
+  --chart-3: var(--blue-600);
+  --chart-4: var(--green-600);
+  --chart-5: var(--magenta-600);
+  --chart-6: var(--yellow-600);
+  --chart-7: var(--cyan-600);
+  --chart-8: var(--purple-600);
+
+  /* Sidebar */
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--base-50);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--base-200);
+  --sidebar-ring: var(--orange-600);
+
+  /*
+   * Type: names only. Each project loads the font files itself.
+   * Newsreader, in bold, is for titles, and heavier for an app's logo.
+   * Everything else is IBM Plex Sans, and so is the page title in the top bar.
+   * Lilex is only for code. It joins signs such as => into one.
+   */
+  --font-sans:
+    "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-heading: "Newsreader Variable", Newsreader, Georgia, serif;
+  --font-mono: "Lilex Variable", Lilex, ui-monospace, Menlo, monospace;
+
+  /*
+   * Sizes keep Tailwind's names, with values that suit IBM Plex Sans and Newsreader.
+   * Almost all component text is text-xs.
+   */
+  --text-xs: 0.875rem; /* 14px: interface text, tables, labels */
+  --text-xs--line-height: 1.5;
+  --text-sm: 1rem; /* 16px: fields on a phone */
+  --text-sm--line-height: 1.5;
+  --text-base: 1.125rem; /* 18px: smaller titles; the top bar's, sans */
+  --text-base--line-height: 1.4;
+  --text-lg: 1.375rem; /* 22px: card and section titles, serif */
+  --text-lg--line-height: 1.25;
+  --text-xl: 1.75rem; /* 28px: smaller page titles, serif */
+  --text-xl--line-height: 1.2;
+  --text-2xl: 2.125rem; /* 34px: page title, serif; key numbers, sans */
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 2.5rem; /* 40px: larger page titles, serif */
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3.375rem; /* 54px: article titles, serif */
+  --text-4xl--line-height: 1.06;
+  /* text-xl and larger are set slightly tighter */
+  --heading-tracking: -0.01em;
+
+  /* For articles, in Fideo and the blog */
+  --reading-size: clamp(1.0625rem, 1rem + 0.3vw, 1.125rem); /* 17 to 18px */
+  --reading-leading: 1.6;
+  --reading-measure: 38rem; /* about 70 characters */
+
+  /* Corners: one size for everything */
+  --radius: 2px;
+
+  /* Spacing unit: Tailwind multiplies it, so p-4 is 4 × --spacing */
+  --spacing: 0.25rem;
+}
+
+:root[data-theme="dark"],
+:root.dark {
+  color-scheme: dark;
+
+  --background: var(--ink);
+  --foreground: var(--base-200);
+  --page: var(--ink);
+  --card: var(--ink);
+  --card-foreground: var(--base-200);
+  --popover: var(--base-950);
+  --popover-foreground: var(--base-200);
+
+  --primary: var(--base-200);
+  --primary-foreground: var(--ink);
+  --secondary: var(--base-850);
+  --secondary-foreground: var(--base-200);
+  --muted: var(--base-900);
+  --muted-foreground: var(--base-400);
+  --accent: var(--base-900);
+  --accent-foreground: var(--base-200);
+  --destructive: var(--red-300);
+  --success: var(--green-400);
+  --warning: var(--yellow-400);
+  --info: var(--blue-400);
+
+  --link: var(--base-200);
+  --link-underline: var(--base-400);
+  --marker: var(--orange-400);
+  --highlight: var(--orange-950);
+  --highlight-foreground: var(--base-200);
+
+  --red-subtle: var(--red-900);
+  --red-subtle-foreground: var(--red-300);
+  --yellow-subtle: var(--yellow-900);
+  --yellow-subtle-foreground: var(--yellow-300);
+  --green-subtle: var(--green-900);
+  --green-subtle-foreground: var(--green-300);
+  --cyan-subtle: var(--cyan-900);
+  --cyan-subtle-foreground: var(--cyan-300);
+  --blue-subtle: var(--blue-900);
+  --blue-subtle-foreground: var(--blue-300);
+  --purple-subtle: var(--purple-900);
+  --purple-subtle-foreground: var(--purple-300);
+  --magenta-subtle: var(--magenta-900);
+  --magenta-subtle-foreground: var(--magenta-300);
+
+  --border: var(--base-800);
+  --input: var(--base-600);
+  --ring: var(--orange-400);
+
+  --chart-1: var(--orange-400);
+  --chart-2: var(--base-200);
+  --chart-3: var(--blue-400);
+  --chart-4: var(--green-400);
+  --chart-5: var(--magenta-400);
+  --chart-6: var(--yellow-400);
+  --chart-7: var(--cyan-400);
+  --chart-8: var(--purple-500); /* one step darker, away from cyan */
+
+  --sidebar: var(--ink);
+  --sidebar-foreground: var(--base-200);
+  --sidebar-primary: var(--base-200);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--base-900);
+  --sidebar-accent-foreground: var(--base-200);
+  --sidebar-border: var(--base-800);
+  --sidebar-ring: var(--orange-400);
+}
+
+/*
+ * High contrast mode, such as Windows contrast themes: the reader picks a few
+ * colors and the browser drops all others, so a state drawn with a fill would
+ * vanish. These names point to the reader's own colors, which the browser
+ * keeps. They're the same in light and dark. Charts keep their colors, in
+ * steps that reach 3:1 on both a white and a dark background.
+ */
+@media (forced-colors: active) {
+  :root,
+  :root[data-theme="dark"],
+  :root.dark {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --page: Canvas;
+    --card: Canvas;
+    --card-foreground: CanvasText;
+    --popover: Canvas;
+    --popover-foreground: CanvasText;
+
+    --primary: Highlight;
+    --primary-foreground: HighlightText;
+    --secondary: Canvas;
+    --secondary-foreground: CanvasText;
+    --muted: Canvas;
+    --muted-foreground: CanvasText;
+    --accent: Canvas;
+    --accent-foreground: CanvasText;
+    --destructive: CanvasText;
+    --success: CanvasText;
+    --warning: CanvasText;
+    --info: CanvasText;
+
+    --link: LinkText;
+    --link-underline: LinkText;
+    --marker: Highlight;
+    --highlight: Canvas;
+    --highlight-foreground: CanvasText;
+
+    --border: CanvasText;
+    --input: CanvasText;
+    --ring: Highlight;
+
+    --chart-1: var(--orange-400);
+    --chart-2: CanvasText;
+    --chart-3: var(--blue-400);
+    --chart-4: var(--green-400);
+    --chart-5: var(--magenta-400);
+    --chart-6: var(--yellow-600);
+    --chart-7: var(--cyan-500);
+    --chart-8: var(--purple-400);
+
+    --sidebar: Canvas;
+    --sidebar-foreground: CanvasText;
+    --sidebar-primary: Highlight;
+    --sidebar-primary-foreground: HighlightText;
+    --sidebar-accent: Canvas;
+    --sidebar-accent-foreground: CanvasText;
+    --sidebar-border: CanvasText;
+    --sidebar-ring: Highlight;
+  }
+}

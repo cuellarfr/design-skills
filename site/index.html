@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design skills for AI agents</title>
+  <meta name="description" content="Seven skills that help AI agents with the design work before and after the screen. For Claude Code, Codex, Grok Build and many others.">
+  <meta name="author" content="Carlos Cuellar">
+  <link rel="canonical" href="https://skills.cuellar.fr/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://skills.cuellar.fr/">
+  <meta property="og:title" content="Design skills for AI agents">
+  <meta property="og:description" content="Seven skills that help AI agents with the design work before and after the screen. For Claude Code, Codex, Grok Build and many others.">
+  <meta property="og:image" content="https://skills.cuellar.fr/social.png">
+  <meta property="og:image:alt" content="The logo of skills, a pocket knife in a dark circle, and the words: Design skills for AI agents">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Before the page draws, so it never flashes: the reader's choice, or the computer's setting
+    (function (root) {
+      var saved
+      try { saved = localStorage.getItem("theme") } catch (e) {}
+      root.classList.add("js")
+      root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    })(document.documentElement)
+  </script>
+  <!-- Counts visits with pilota, without cookies -->
+  <script defer src="https://pilota.cuellar.fr/s.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap top">
+    <a class="logo" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v1c0 1 2 1 2 2S3 6 3 7s2 1 2 2-2 1-2 2 2 1 2 2"/><path d="M18 6h.01"/><path d="M6 18h.01"/><path d="M20.83 8.83a4 4 0 0 0-5.66-5.66l-12 12a4 4 0 1 0 5.66 5.66Z"/><path d="M18 11.66V22a4 4 0 0 0 4-4V6"/></svg></span>skills</a>
+    <nav aria-label="Main">
+      <a class="wide" href="#skills">Skills</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/cuellarfr/design-skills">GitHub</a>
+      <button type="button" class="button js-only" id="show-example" aria-haspopup="dialog" aria-label="Example" title="Example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg><span>Example</span></button>
+      <button type="button" class="button icon js-only" id="theme" aria-label="Dark mode" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.410 1.41"/><path d="m19.070 4.93-1.410 1.41"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="hero">
+      <div>
+      <h1>Design skills for AI agents</h1>
+      <p class="lede">Your agent can already make a screen. These seven skills help it with the rest: what to build, who it’s for, and if it works.</p>
+      <div class="command"><pre><code>npx skills add cuellarfr/design-skills</code></pre><button type="button" class="button primary js-only" data-copy aria-label="Copy the install command">Copy</button></div>
+      <p class="small quiet">Works with Claude Code, Codex, Grok Build (formerly Cursor) and <a href="https://github.com/vercel-labs/skills/blob/main/docs/agents.md">many others</a>. Free and open source.</p>
+      <p class="small by">By <a href="https://cuellar.fr/about">Carlos Cuellar</a>, lead product designer</p>
+      </div>
+      <svg class="knife" id="knife" viewBox="0 0 620 400" role="group" aria-label="A pocket knife with seven tools, one for each skill">
+        <g transform="translate(310 218) rotate(-6)">
+          <g>
+            <g transform="translate(-120 0)"><a class="tool" href="#ux-research" tabindex="-1" aria-hidden="true" data-name="UX research" style="--n:0;--closed:90deg;--open:-72deg"><path d="M-7 0V-96H7V0"/><circle cy="-122" r="27"/></a></g>
+            <g transform="translate(-120 0)"><a class="tool" href="#ux-strategy" tabindex="-1" aria-hidden="true" data-name="UX strategy" style="--n:1;--closed:90deg;--open:-28deg"><path d="M-6 0V-174H6V0"/><path d="M6-168L27-149 6-130Z"/></a></g>
+            <g transform="translate(0 0)"><a class="tool" href="#journey-mapping" tabindex="-1" aria-hidden="true" data-name="Journey mapping" style="--n:2;--closed:90deg;--open:180deg"><path class="wire" d="M0 0V-46C24-50 24-62 0-66S-24-82 0-86 24-102 0-106-18-118 0-124V-134"/></a></g>
+            <g transform="translate(-120 0)"><a class="tool" href="#interaction-design" tabindex="-1" aria-hidden="true" data-name="Interaction design" style="--n:3;--closed:90deg;--open:14deg"><path d="M-7 0V-114L-25-108 0-170 25-108 7-114V0"/></a></g>
+            <g transform="translate(120 0)"><a class="tool" href="#design-systems" tabindex="-1" aria-hidden="true" data-name="Design systems" style="--n:4;--closed:-90deg;--open:-14deg"><path d="M-15 0V-164H15V0M15-144H3M15-122H-3M15-100H3M15-78H-3"/></a></g>
+            <g transform="translate(120 0)"><a class="tool" href="#design-critique" tabindex="-1" aria-hidden="true" data-name="Design critique" style="--n:5;--closed:-90deg;--open:28deg"><path d="M-14 0V-120C-14-150 0-168 14-176V0M-3-66V-96"/></a></g>
+            <g transform="translate(120 0)"><a class="tool" href="#accessibility-audit" tabindex="-1" aria-hidden="true" data-name="Accessibility audit" style="--n:6;--closed:-90deg;--open:72deg"><path d="M-7 0V-164H7V-154H23V-138H7V-126H23V-110H7V0"/></a></g>
+          </g>
+          <g class="handle" id="handle" role="button" tabindex="0" aria-label="Fold the knife">
+            <rect x="-152" y="-30" width="304" height="60" rx="30"/>
+            <circle class="pin" cx="-120" r="4"/><circle class="pin" cx="120" r="4"/>
+          </g>
+          <text id="handle-text" y="7" text-anchor="middle" aria-hidden="true">Pick a tool</text>
+        </g>
+      </svg>
+    </div>
+
+    <section class="section" aria-labelledby="skills">
+      <div class="intro">
+        <h2 id="skills">The seven skills</h2>
+        <p class="small quiet">Ask for what you need, and your agent picks the skill. You don’t have to remember their names.</p>
+      </div>
+      <div>
+          <section class="group">
+            <h3>Decide what to build</h3>
+            <ul class="rows">
+              <li class="skill" id="ux-research">
+                <h4><a href="https://github.com/cuellarfr/design-skills/tree/main/skills/ux-research">UX research</a></h4>
+                <div>
+                  <p>Choose a method, prepare the questions, and turn real interviews and tests into findings. Every finding shows who said it.</p>
+                  <p class="small">Try: “Write a test plan for our new checkout, for five people.”</p>
+                </div>
+              </li>
+              <li class="skill" id="ux-strategy">
+                <h4><a href="https://github.com/cuellarfr/design-skills/tree/main/skills/ux-strategy">UX strategy</a></h4>
+                <div>
+                  <p>Decide what to build, why, and what to leave out, and keep what you know apart from what you’re guessing.</p>
+                  <p class="small">Try: “Should we build a mobile app? Tell me what we’d have to believe.”</p>
+                </div>
+              </li>
+              <li class="skill" id="journey-mapping">
+                <h4><a href="https://github.com/cuellarfr/design-skills/tree/main/skills/journey-mapping">Journey mapping</a></h4>
+                <div>
+                  <p>Turn research into a map the team can act on. Gaps stay empty instead of being filled with something that sounds right.</p>
+                  <p class="small">Try: “Turn these six interviews into a journey map.”</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="group">
+            <h3>Work out how it behaves</h3>
+            <ul class="rows">
+              <li class="skill" id="interaction-design">
+                <h4><a href="https://github.com/cuellarfr/design-skills/tree/main/skills/interaction-design">Interaction design</a></h4>
+                <div>
+                  <p>Plan what happens when people wait, make mistakes, lose their connection or change their mind.</p>
+                  <p class="small">Try: “Use my site, make it fail on purpose, and tell me what breaks.”</p>
+                </div>
+              </li>
+              <li class="skill" id="design-systems">
+                <h4><a href="https://github.com/cuellarfr/design-skills/tree/main/skills/design-systems">Design systems</a></h4>
+                <div>
+                  <p>Sort out the components you have, write down the rules, and help agents use them instead of making new ones.</p>
+                  <p class="small">Try: “Find every button in this project, and tell me which ones to merge.”</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="group">
+            <h3>Check if it works</h3>
+            <ul class="rows">
+              <li class="skill" id="design-critique">
+                <h4><a href="https://github.com/cuellarfr/design-skills/tree/main/skills/design-critique">Design critique</a></h4>
+                <div>
+                  <p>Get the three to five problems that matter most on a page, with the evidence and a fix for each.</p>
+                  <p class="small">Try: “Critique this page. What should I fix first?”</p>
+                </div>
+              </li>
+              <li class="skill" id="accessibility-audit">
+                <h4><a href="https://github.com/cuellarfr/design-skills/tree/main/skills/accessibility-audit">Accessibility audit</a></h4>
+                <div>
+                  <p>Find what stops disabled people from using a page, and learn what a person still has to test.</p>
+                  <p class="small">Try: “Can someone finish this form with only a keyboard?”</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="expect">
+      <div class="intro">
+        <h2 id="expect">What to expect</h2>
+      </div>
+      <ul class="rows">
+        <li><h3>They show their evidence</h3><p>What the agent saw, what it worked out and what it’s assuming are kept apart.</p></li>
+        <li><h3>They say what wasn’t checked</h3><p>An audit ends with what a person still has to test, and never says that a page “passes”.</p></li>
+        <li><h3>They don’t replace people</h3><p>An agent can’t interview anyone. The skills help you prepare and make sense of research, and never invent the participants.</p></li>
+        <li><h3>They come from books</h3><p>They started as my notes on the design books I’ve read. Each skill names its authors, so you can read the originals.</p></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="install">
+      <div class="intro">
+        <h2 id="install">Install</h2>
+      </div>
+      <ul class="rows install">
+        <li>
+          <h3>In any agent</h3>
+          <p>Run this in your project. It finds the agents you have, and lets you choose the skills. You need <a href="https://nodejs.org">Node.js</a>.</p>
+          <div class="command"><pre><code>npx skills add cuellarfr/design-skills</code></pre><button type="button" class="button js-only" data-copy aria-label="Copy the command for any agent">Copy</button></div>
+        </li>
+        <li>
+          <h3>Only one skill</h3>
+          <p>Change the name at the end for the one you want.</p>
+          <div class="command"><pre><code>npx skills add cuellarfr/design-skills --skill design-critique</code></pre><button type="button" class="button js-only" data-copy aria-label="Copy the command for one skill">Copy</button></div>
+        </li>
+        <li>
+          <h3>As a Claude Code plugin</h3>
+          <p>All seven together, and you can update them from Claude Code. Run these one at a time.</p>
+          <div class="command"><pre><code>/plugin marketplace add cuellarfr/design-skills</code></pre><button type="button" class="button js-only" data-copy aria-label="Copy the first plugin command">Copy</button></div>
+          <div class="command"><pre><code>/plugin install design-skills@design-skills</code></pre><button type="button" class="button js-only" data-copy aria-label="Copy the second plugin command">Copy</button></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="bottom small">
+      <p>Made by <a href="https://cuellar.fr">Carlos Cuellar</a> with <a href="https://puchero.cuellar.fr">puchero</a></p>
+      <p><a href="https://github.com/cuellarfr/design-skills">GitHub</a> · <a href="https://github.com/cuellarfr/design-skills/blob/main/LICENSE">MIT License</a></p>
+    </div>
+  </footer>
+  <dialog class="terminal" id="example" aria-labelledby="example-title" closedby="any">
+    <div class="terminal-top">
+      <h2 id="example-title">Example: design critique</h2>
+      <button type="button" class="button icon" id="close-example" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="terminal-text" tabindex="0" role="region" aria-label="Request and answer">
+      <p class="ask" style="--n:0"><span class="dim" aria-hidden="true">&gt; </span>Critique this page. What should I fix first?</p>
+      <p class="gap ok" style="--n:1"><span aria-hidden="true">✓ </span>Using the design critique skill</p>
+      <p class="ok" style="--n:2"><span aria-hidden="true">✓ </span>Tried to choose a skill and install it</p>
+      <p class="ok" style="--n:3"><span aria-hidden="true">✓ </span>Checked it at the size of a small phone</p>
+      <p class="gap" style="--n:4">The page explains what’s inside the skills, but not what you’d get from using them.</p>
+      <h3 class="gap" style="--n:5">Fix first</h3>
+      <p class="item" style="--n:6">1. There’s no example of a skill at work<br><span class="dim">→ Show a real request and part of the answer</span></p>
+      <p class="item" style="--n:7">2. The list of skills is a dead end<br><span class="dim">→ Say what to ask for, and link each skill</span></p>
+      <p class="item" style="--n:8">3. On a phone, the commands are cut off<br><span class="dim">→ Let them wrap, and add a copy button</span></p>
+      <h3 class="gap" style="--n:9">Keep</h3>
+      <p style="--n:10">The title says exactly what this is</p>
+      <h3 class="gap" style="--n:11">Not checked</h3>
+      <p style="--n:12">Keyboard and screen reader use</p>
+    </div>
+    <p class="terminal-note">Shortened from a real critique of the old version of this page.</p>
+  </dialog>
+
+  <p id="status" role="status" class="visually-hidden"></p>
+
+  <script>
+    (function () {
+      var root = document.documentElement
+      var theme = document.getElementById("theme")
+      var status = document.getElementById("status")
+
+      function show() { theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark")) }
+      show()
+      theme.addEventListener("click", function () {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"
+        try { localStorage.setItem("theme", root.dataset.theme) } catch (e) {}
+        show()
+      })
+
+      // The knife: its handle folds it, and shows the name of the tool you point at.
+      // The tools only repeat the links in the list, so the keyboard skips them.
+      var knife = document.getElementById("knife")
+      var handle = document.getElementById("handle")
+      var label = document.getElementById("handle-text")
+      function name(event) {
+        var tool = event.target.closest(".tool")
+        label.textContent = tool ? tool.dataset.name : knife.classList.contains("folded") ? "Open me" : "Pick a tool"
+      }
+      function fold() {
+        var folded = knife.classList.toggle("folded")
+        handle.setAttribute("aria-label", folded ? "Open the knife" : "Fold the knife")
+        label.textContent = folded ? "Open me" : "Pick a tool"
+      }
+      knife.addEventListener("pointerover", name)
+      knife.addEventListener("pointerleave", name)
+      handle.addEventListener("click", fold)
+      handle.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); fold() }
+      })
+
+      var example = document.getElementById("example")
+      document.getElementById("show-example").addEventListener("click", function () { example.showModal() })
+      document.getElementById("close-example").addEventListener("click", function () { example.close() })
+      // For browsers without closedby: a click on the dark layer closes it
+      example.addEventListener("click", function (event) { if (event.target === example) example.close() })
+
+      document.querySelectorAll("[data-copy]").forEach(function (button) {
+        var code = button.parentElement.querySelector("code")
+        var timer
+        function say(label, message) {
+          clearTimeout(timer)
+          button.textContent = label
+          status.textContent = message
+          timer = setTimeout(function () { button.textContent = "Copy"; status.textContent = "" }, 3000)
+        }
+        button.addEventListener("click", function () {
+          Promise.resolve()
+            .then(function () { return navigator.clipboard.writeText(code.textContent) })
+            .then(function () { say("Copied", "Copied") })
+            .catch(function () {
+              // The browser said no: select the command, so the reader can copy it
+              getSelection().selectAllChildren(code)
+              say("Selected", "Couldn’t copy. The command is selected, so you can copy it yourself.")
+            })
+        })
+      })
+    })()
+  </script>
+</body>
+</html>
