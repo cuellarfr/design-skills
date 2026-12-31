@@ -6,7 +6,7 @@ They work with [Claude Code](https://code.claude.com/docs/en/overview), [Codex](
 
 Each skill has a main `SKILL.md` file that works alone, plus `references/`, `templates/` and `examples/` that the agent opens when it needs them.
 
-Made by [Carlos Cuellar](https://cuellar.fr/about), a lead product designer.
+Made by [Carlos Cuellar](https://cuellar.fr/about), a lead product designer. See them at [skills.cuellar.fr](https://skills.cuellar.fr).
 
 ## Skills
 

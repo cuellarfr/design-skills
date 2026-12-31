@@ -55,6 +55,7 @@ Skills that rate problems share one scale:
 
 - `README.md`: what each skill does and how to install it. Update it when a skill changes.
 - `site/`: the landing page, in plain HTML and CSS, with nothing to build. `site/theme.css` is a copy from [puchero](https://puchero.cuellar.fr), so don't edit it here. `netlify.toml` publishes this folder.
+- `index.html`: only sends visitors from the old GitHub Pages address to the new one. Keep it, because old links still use it.
 - `.claude-plugin/`: `plugin.json` and `marketplace.json`, and nothing else. `skills/` stays at the root of the repo. When you publish, change `version` in both files, or people won't get the update.
 - `CHANGELOG.md`: what changed in each version. Add to it when you publish.
 - `CLAUDE.md`: only imports this file. Make your changes here.
