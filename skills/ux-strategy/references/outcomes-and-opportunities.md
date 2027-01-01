@@ -113,7 +113,7 @@ To plan interviews, recruit people and keep a weekly habit, use the `ux-research
 
 ### Generate Alone, Share Together
 
-Group brainstorming has well-documented problems (Torres): social loafing, group conformity, production blocking, downward norm setting. The fix:
+Group brainstorming has well-documented problems (Torres): social loading, group conformity, production blocking, downward norm setting. The fix:
 
 1. Everyone lists ideas **alone** first, and keeps going after the obvious ones run out
 2. Read them all out, without judging them yet
