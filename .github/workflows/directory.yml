@@ -30,5 +30,7 @@ jobs:
     concurrency: directory
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the copy is joined to the history of main
       - run: python3 scripts/build-directory.py "$RUNNER_TEMP/copy"
       - run: scripts/publish-directory.sh "$RUNNER_TEMP/copy"
